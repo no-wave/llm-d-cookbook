@@ -7,6 +7,55 @@ llm-d v1.0의 검증 경로(well-lit path)를 GPU 서버 한 대 위의 쿠버�
 - **튜토리얼** — `code/chNN/README.md`: 장마다 배포 → 검증 → 벤치 → 정리 명령과 기대 결과를 적었습니다.
 - **노트북** — `notebooks/NN_*.ipynb`: 같은 절차를 셀로 담았고, 책을 쓸 때 실제로 실행한 출력이 저장돼 있습니다.
 
+## 소개
+
+### llm-d는 무엇인가
+
+[llm-d](https://github.com/llm-d/llm-d)는 쿠버네티스 위에서 대규모 언어 모델을 분산 서빙하는 오픈소스 스택입니다.
+vLLM 모델 서버 앞에 추론 인지형 라우터(EPP)를 두고, Gateway API Inference Extension(GAIE)의 `InferencePool`로 모델 서버 묶음을 다룹니다.
+라우터는 요청을 라운드로빈으로 나누지 않습니다. 접두사 캐시 적중, 대기열 길이, 예측 지연 같은 신호를 보고 파드를 고릅니다.
+그 위에 KV 캐시 계층화, 프리필·디코드 분리, 전문가 병렬, 자동 확장 같은 기능을 「검증 경로」라는 배포 레시피로 묶어 제공합니다.
+
+### 이 쿡북에서 하는 일
+
+검증 경로 하나를 장 하나로 다룹니다. 장마다 같은 순서를 밟습니다.
+
+1. 고정 커밋의 llm-d 가이드로 배포하고, 이 서버(H200×4)에 맞게 바꾼 부분은 kustomize 오버레이·values로 따로 둡니다.
+2. 스모크 테스트로 라우터와 모델 서버가 제대로 붙었는지 확인합니다.
+3. 공통 워크로드로 벤치마크를 돌리고 결과를 Benchmark Report v0.2로 남깁니다.
+4. 굿풋(SLO를 지킨 초당 요청 수)을 계산하고, 4장의 k8s Service 기준선과 Prism 공개 결과에 견줍니다.
+5. 모델 서버를 내려 GPU를 비웁니다.
+
+잘된 결과만 싣지 않았습니다. 12장 P/D 분리처럼 이 하드웨어에서 이득이 없던 구성도 원인과 함께 남겼습니다.
+
+### 이런 분께 맞습니다
+
+- vLLM은 써 봤고, 여러 레플리카 앞의 라우팅·캐시·분리 서빙이 실제로 얼마나 차이를 내는지 숫자로 보고 싶은 분
+- llm-d 공식 가이드를 GPU 8장 클러스터가 아닌 서버 한 대에서 따라 해 보려는 분
+- GPU 없이 책의 실측 기록과 그래프를 직접 다시 만들어 보고 싶은 분
+
+쿠버네티스 기본 개념(파드, 서비스, 헬름 차트)과 셸·파이썬을 읽을 수 있으면 충분합니다.
+
+## 빠른 시작 (GPU 없이 5분)
+
+저장된 실측 결과로 5장 그래프와 굿풋을 다시 만들어 봅니다. Python 3.11에서 확인했습니다.
+
+```bash
+git clone https://github.com/no-wave/llm-d-cookbook.git
+cd llm-d-cookbook
+python3 -m venv .venv && . .venv/bin/activate
+pip install -r requirements.txt
+
+# 4장 기준선과 5장 llm-d 라우팅을 한 그래프로 비교
+MPLBACKEND=Agg python3 code/compare.py --out /tmp/ch05_knee.png \
+  "k8s Service=code/ch04/results" "llm-d=code/ch05/default/results"
+
+# 5장 단계별 SLO 충족률과 굿풋 (TTFT 2000 ms, TPOT 100 ms)
+python3 code/goodput.py code/ch05/default/results/per_request.csv 2000 100
+```
+
+노트북으로 보려면 저장소 루트에서 `jupyter lab notebooks/`를 띄우고 `05_Optimized_Baseline_Routing.ipynb`를 엽니다.
+
 ## 실습 환경
 
 실측은 모두 아래 서버 한 대에서 했습니다. 다른 하드웨어에서는 숫자가 달라집니다.
@@ -50,6 +99,54 @@ bash setup/03_llmd_prereqs.sh         # vendor/ 에 고정 커밋 클론, CRD, �
 - 모델 캐시는 `/var/lib/llm-d-cookbook/model-cache`에 받고 모든 파드가 hostPath로 공유합니다. 경로를 바꾸려면 `MODEL_CACHE`를 지정하고 `code/components/host-model-cache/kustomization.yaml`, `code/ch12/2p1d/kustomization.yaml`의 hostPath도 함께 고칩니다.
 - 가이드가 `llm-d-hf-token` 시크릿을 요구해 `run.sh`가 빈 값으로 만듭니다. 쓰는 모델은 게이트 모델이 아니라서 토큰 없이 받아집니다. 토큰이 필요하면 직접 시크릿을 만들고, 파일에는 남기지 마세요.
 - 한 장이 GPU 4장을 모두 씁니다. 다음 장으로 가기 전에 `run.sh teardown`으로 모델 서버를 내리세요.
+
+## 사용법
+
+### 장 하나를 따라가는 순서
+
+1. **책의 해당 장 또는 튜토리얼을 읽습니다.** `code/chNN/README.md` 맨 위에 검증 경로, 필요한 GPU, 걸리는 시간, 네임스페이스가 있습니다.
+2. **노트북을 `RUN_GPU=0`으로 엽니다.** 저장된 출력과 그래프로 무엇을 재는지 먼저 봅니다.
+3. **GPU가 있다면 튜토리얼의 명령을 그대로 실행합니다.** 모두 저장소 루트에서 실행합니다.
+
+   ```bash
+   nvidia-smi                               # 다른 작업이 GPU를 쓰고 있지 않은지 먼저 확인
+   bash code/ch05/run.sh deploy             # 배포와 스모크 테스트
+   bash code/ch05/run.sh bench default      # 벤치 → code/ch05/default/results/
+   bash code/ch05/run.sh teardown           # 모델 서버를 내려 GPU를 비운다
+   ```
+
+   `run.sh`의 하위 명령(`deploy`, `bench`, `teardown` 등)은 장마다 조금씩 다릅니다. 장별 README의 「실행」 절을 따르세요.
+4. **결과를 비교합니다.** 새 결과는 저장된 결과와 같은 자리에 덮어씁니다. 저장본과 견주려면 실행 전에 `git stash`나 별도 브랜치를 쓰세요.
+
+### 노트북 실행 모드
+
+| 모드 | 띄우는 법 | 하는 일 |
+|---|---|---|
+| 다시 보기 (기본) | `jupyter lab notebooks/` | `code/chNN/`의 기록과 결과만 읽어 표·그래프·굿풋을 다시 만든다. GPU·클러스터 불필요 |
+| 다시 재기 | `RUN_GPU=1 jupyter lab notebooks/` | 배포·벤치 셀이 `code/chNN/run.sh`를 부른다. 셀 하나가 1~2시간 걸릴 수 있다 |
+
+노트북은 `code/nb/NN.yaml`의 셀 목록에서 만들어집니다. 셀을 고쳤다면 YAML을 고친 뒤 아래처럼 다시 만들면 전 셀을 실행해 출력까지 저장합니다.
+
+```bash
+python3 code/make_nb.py code/nb/05.yaml   # → notebooks/05_Optimized_Baseline_Routing.ipynb
+```
+
+### 결과를 직접 다루기
+
+| 도구 | 쓰임 | 예 |
+|---|---|---|
+| `code/goodput.py` | 요청별 CSV에서 단계별 SLO 충족률과 굿풋 계산. SLO 상한을 바꿔 볼 수 있다 | `python3 code/goodput.py code/ch04/results/per_request.csv 1000 50` |
+| `code/compare.py` | BR v0.2 결과 폴더와 Prism 번들(`code/prism/runs/*.json`)을 한 표·그래프로 비교 | `python3 code/compare.py --out out.png "H100x8=code/prism/runs/run-20260901-h100-standard-k8s.json" "H200x4=code/ch04/results"` |
+| `code/appendix_c.py` | 4~16장 굿풋·효율 요약표와 `figures/nb/apC_efficiency.png`를 다시 만든다 | `python3 code/appendix_c.py` |
+| `code/bench/bench.sh` | 공통 워크로드로 하네스를 돌리는 벤치 진입점. 보통은 `run.sh bench`가 부른다 | `WORKLOAD=<워크로드.yaml.in>`으로 워크로드를 바꿀 수 있다 |
+
+그래프 색·글꼴은 `code/theme.json`에서 옵니다. 다른 테마 파일을 쓰려면 `COOKBOOK_THEME=<경로>`를 지정합니다.
+
+### 다른 하드웨어에서 돌릴 때
+
+- **GPU 종류가 다르면** 숫자가 달라집니다. 특히 GPU 메모리가 작으면 KV 캐시에 쓸 자리가 줄어, 지연이 꺾이는 QPS 단계가 달라질 수 있습니다.
+- **GPU가 4장보다 적으면** 장별 kustomize 오버레이에서 레플리카 수나 텐서 병렬 크기를 줄여야 합니다. 이때는 저장된 결과와 직접 견주지 말고 같은 서버에서 4장 기준선을 다시 재서 비교하세요.
+- **k3s가 아닌 클러스터**(kubeadm, EKS 등)에서는 `setup/00`과 `setup/02`를 건너뛰고 GPU Operator와 기본 StorageClass를 직접 준비합니다. 모델 캐시는 hostPath라서 노드가 여럿이면 PVC로 바꿔야 합니다.
 
 ## 장 목록
 
@@ -109,6 +206,17 @@ notebooks/        장별 Jupyter 노트북 (실행 출력 포함)
 figures/nb/       노트북이 만든 그래프
 vendor/           (git 에 없음) setup/03 이 llm-d·llm-d-benchmark·llm-d-router 를 고정 커밋으로 받는다
 ```
+
+## 문제 해결
+
+| 증상 | 확인할 것 |
+|---|---|
+| 노트북 셀이 `code/...` 파일을 못 찾는다 | Jupyter를 저장소 루트에서 띄웠는지 확인합니다. 노트북의 작업 폴더는 저장소 루트입니다 |
+| 5·13·14장 일부 셀이 `yq`·`kubectl`이 없다며 실패한다 | `yq`는 `bash setup/01_client_tools.sh`가 `~/.local/bin`에 받습니다(PATH에 추가). `kubectl`은 `setup/00`이 설치하는 k3s에 들어 있습니다 |
+| `vendor/...`가 없다는 오류 | `bash setup/03_llmd_prereqs.sh`가 고정 커밋으로 클론합니다. GPU 실측 경로에서만 필요합니다 |
+| 모델 서버 파드가 `Pending`에 머문다 | 앞 장의 모델 서버가 GPU를 잡고 있는지 봅니다. `kubectl get pods -A`로 찾아 그 장의 `run.sh teardown`을 실행합니다 |
+| 모델 서버가 `CrashLoopBackOff`, 로그에 다운로드 오류 | `MODEL_CACHE` 경로에 모델이 받아졌는지, kustomization의 hostPath가 같은 경로인지 확인합니다 |
+| 벤치 결과가 저장본과 크게 다르다 | 하드웨어·드라이버·vLLM 이미지 태그를 [실습 환경](#실습-환경) 표와 견줍니다. 같은 서버에서도 실행마다 몇 % 흔들립니다 |
 
 ## 빠진 것
 
