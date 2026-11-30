@@ -34,7 +34,8 @@ cells:
     kubectl get crd --no-headers | awk '{print $1}' | grep -E "gateway|inference"
 - code: |
     %%bash
-    grep done setup/model_download.log; for d in .model-cache/hub/models--Qwen--*; do du -shL $d; done
+    MC=${MODEL_CACHE:-/var/lib/llm-d-cookbook/model-cache}
+    for d in $MC/hub/models--Qwen--*; do du -shL $d | sed "s|$MC/hub/||"; done
 - md: '## 3.5 시뮬레이터 스모크 테스트'
 - code: |
     %%bash

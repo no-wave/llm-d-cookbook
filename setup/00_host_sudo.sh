@@ -5,7 +5,7 @@ set -euo pipefail
 [ "$(id -u)" = 0 ] || { echo "sudo 로 실행하세요"; exit 1; }
 TARGET_USER="${SUDO_USER:-user}"
 
-echo "== 1. apt 패키지 (curl, jq, TeX, LibreOffice)"
+echo "== 1. apt 패키지 (curl, jq, git, openssl)"
 apt-get update -q
 DEBIAN_FRONTEND=noninteractive apt-get install -y -q curl jq git openssl
 
