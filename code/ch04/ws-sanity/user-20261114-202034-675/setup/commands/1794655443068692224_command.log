@@ -1,0 +1,1 @@
+---> will execute: "kubectl --kubeconfig ./code/ch04/ws-sanity/user-20261114-202034-675/environment/context.ctx --context default --namespace llm-d-bench exec access-to-harness-data-workload-pvc -- ls -1 /requests"

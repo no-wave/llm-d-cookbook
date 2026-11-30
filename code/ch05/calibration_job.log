@@ -1,0 +1,33 @@
+using seed=1794663374518872745
+endpoint=http://10.43.142.104:80 model=Qwen/Qwen3-32B-FP8 chunk=8192
+warmup=5 measurements=20
+  warmup 1: TTFT=0.6374s
+  warmup 2: TTFT=0.6303s
+  warmup 3: TTFT=0.6272s
+  warmup 4: TTFT=0.6243s
+  warmup 5: TTFT=0.6243s
+  measure 1: TTFT=0.6244s
+  measure 2: TTFT=0.6249s
+  measure 3: TTFT=0.6236s
+  measure 4: TTFT=0.6227s
+  measure 5: TTFT=0.6257s
+  measure 6: TTFT=0.6230s
+  measure 7: TTFT=0.6226s
+  measure 8: TTFT=0.6262s
+  measure 9: TTFT=0.6242s
+  measure 10: TTFT=0.6274s
+  measure 11: TTFT=0.6233s
+  measure 12: TTFT=0.6220s
+  measure 13: TTFT=0.6218s
+  measure 14: TTFT=0.6218s
+  measure 15: TTFT=0.6232s
+  measure 16: TTFT=0.6212s
+  measure 17: TTFT=0.6230s
+  measure 18: TTFT=0.6243s
+  measure 19: TTFT=0.6219s
+  measure 20: TTFT=0.6240s
+
+T(B)    = 0.6233s
+R_peak  = 13143 tokens/sec
+PEAK_PREFILL_THROUGHPUT=13143
+TAU=236585

@@ -1,0 +1,3 @@
+start 05:43:10 qps=1.0 duration=1800.0s max_tokens=300
+sent 1800  ok=1800
+ttft ms p50 90  p99 95  max 101

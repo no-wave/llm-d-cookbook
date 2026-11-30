@@ -1,0 +1,68 @@
+0, 14 MiB
+1, 14 MiB
+2, 14 MiB
+3, 14 MiB
+namespace/llm-d-optimized-baseline created
+secret/llm-d-hf-token created
+Release "optimized-baseline" does not exist. Installing it now.
+Pulled: ghcr.io/llm-d/charts/llm-d-router-standalone:v1.0.0
+Digest: sha256:c1d1af55382ef1097188d188070385c6de02b771f34681678e658a59e975024c
+NAME: optimized-baseline
+LAST DEPLOYED: Sat Nov 14 22:31:54 2026
+NAMESPACE: llm-d-optimized-baseline
+STATUS: deployed
+REVISION: 1
+TEST SUITE: None
+deployment.apps/optimized-baseline-epp restarted
+Waiting for deployment "optimized-baseline-epp" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "optimized-baseline-epp" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "optimized-baseline-epp" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "optimized-baseline-epp" rollout to finish: 0 of 1 updated replicas are available...
+deployment "optimized-baseline-epp" successfully rolled out
+serviceaccount/optimized-baseline-nvidia-gpu-vllm-sa created
+deployment.apps/optimized-baseline-nvidia-gpu-vllm-decode created
+Waiting for deployment "optimized-baseline-nvidia-gpu-vllm-decode" rollout to finish: 0 of 2 updated replicas are available...
+Waiting for deployment "optimized-baseline-nvidia-gpu-vllm-decode" rollout to finish: 1 of 2 updated replicas are available...
+deployment "optimized-baseline-nvidia-gpu-vllm-decode" successfully rolled out
+NAME                                                            READY   STATUS    RESTARTS   AGE     IP           NODE   NOMINATED NODE   READINESS GATES
+pod/optimized-baseline-epp-6568b6954-kbdjh                      2/2     Running   0          3m32s   10.42.0.41   user   <none>           <none>
+pod/optimized-baseline-nvidia-gpu-vllm-decode-95dd7c445-l2w65   1/1     Running   0          3m30s   10.42.0.43   user   <none>           <none>
+pod/optimized-baseline-nvidia-gpu-vllm-decode-95dd7c445-p7nn8   1/1     Running   0          3m30s   10.42.0.42   user   <none>           <none>
+
+NAME                                                           AGE
+inferencepool.inference.networking.k8s.io/optimized-baseline   4m14s
+Auto-discovered VLLM_ENDPOINT=http://10.43.142.104:80 (via EPP service)
+
+Calibration inputs:
+  VLLM_ENDPOINT    = http://10.43.142.104:80
+  MODEL_NAME       = Qwen/Qwen3-32B-FP8
+  CHUNK_SIZE       = 8192
+  T_MAX_SECONDS    = 18
+  NUM_WARMUP       = 5
+  NUM_MEASUREMENTS = 20
+
+Running calibration Job...
+configmap/calibrate-script created
+job.batch/calibrate-peak-throughput created
+Waiting for Job to complete (up to 5 minutes)...
+job.batch/calibrate-peak-throughput condition met
+
+========================================================================
+  Calibration complete.
+
+  Measured peakPrefillThroughput = 13143 tokens/sec
+
+  Next steps:
+    1. Set this value on the prefix-cache-affinity-filter plugin in your
+       guide's router values file:
+
+         - type: prefix-cache-affinity-filter
+           parameters:
+             peakPrefillThroughput: 13143
+
+    2. Re-apply the router release (helm upgrade ... -f <your-guide>.values.yaml)
+       and restart the EPP:
+
+         kubectl rollout restart -n llm-d-optimized-baseline deployment/optimized-baseline-epp
+========================================================================
+rc=0

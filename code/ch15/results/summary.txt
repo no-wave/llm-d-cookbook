@@ -1,0 +1,7 @@
+arm             i_ok  ttft50  ttft90  ttft99  tpot50  tpot90 run/pod   tok/s b_tok/s b_done  evict
+alone            629     137     562     993    11.2    13.7     6.1    1031     -16      0      0
+batch-only         0     nan     nan     nan     nan     nan   124.2    2957    2957   2000      0
+gw-evict         628     563    4483   20157    21.3    91.1    55.6    2098    1052    864    146
+async-evict      628    9815   31328   51713   105.9   115.0   134.3    2423    1376   1064    774
+gw-noprotect     629   18913   52936   62970   102.9   108.1   133.9    2483    1436   1157      0
+gw-holdback      629     613    1161    2271    49.2    57.9    75.5    3013    1966   1198      0

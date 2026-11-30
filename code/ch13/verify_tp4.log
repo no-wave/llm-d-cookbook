@@ -1,0 +1,3 @@
+     32 200
+variant: tp4  pod: wide-ep-gpu-vllm-decode-c8d96685d-8ds6c
+port 8000 engine 0: 32 requests

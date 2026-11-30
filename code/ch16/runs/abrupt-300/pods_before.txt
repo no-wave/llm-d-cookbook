@@ -1,0 +1,4 @@
+NAME                                                         READY   STATUS    RESTARTS   AGE     IP            NODE   NOMINATED NODE   READINESS GATES
+optimized-baseline-epp-5b66dc6b58-nhs6r                      2/2     Running   0          71m     10.42.0.198   user   <none>           <none>
+optimized-baseline-nvidia-gpu-vllm-decode-5b88667466-8jgx6   1/1     Running   0          7m49s   10.42.0.205   user   <none>           <none>
+optimized-baseline-nvidia-gpu-vllm-decode-5b88667466-mr8qb   1/1     Running   0          3m55s   10.42.0.206   user   <none>           <none>

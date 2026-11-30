@@ -1,0 +1,19 @@
+# 책 공용 — 단일 노드에서 호스트 경로 하나를 모든 장의 모델 캐시(HF_HOME)로 쓴다.
+# 운영 클러스터에서는 RWX PVC(recipes/modelserver/components/model-cache)로 바꾼다.
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+patches:
+  - target:
+      kind: Deployment
+    patch: |-
+      - op: add
+        path: /spec/template/spec/containers/0/env/-
+        value: {name: HF_HOME, value: /model-cache}
+      - op: add
+        path: /spec/template/spec/containers/0/volumeMounts/-
+        value: {mountPath: /model-cache, name: model-cache}
+      - op: add
+        path: /spec/template/spec/volumes/-
+        value:
+          name: model-cache
+          hostPath: {path: /var/lib/llm-d-cookbook/model-cache, type: Directory}

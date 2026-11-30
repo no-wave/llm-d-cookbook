@@ -1,0 +1,130 @@
+file: notebooks/14_Workload_Autoscaling.ipynb
+cwd: .
+timeout: 900
+cells:
+- md: |
+    # 14장 워크로드 자동 확장
+    KEDA·Prometheus 설치, 배포·검증과 계단 부하 실험(GPU 4장, 실험 한 번 약 한 시간)은 RUN_GPU=1 일 때만 code/ch14/run.sh 로 다시 돌린다.
+    기본값에서는 code/ch14/guide, code/ch14/fastup 에 저장된 실험 기록으로 표와 그래프를 다시 만든다. 아직 없는 결과는 「결과 없음」으로 표시하고 넘어간다.
+- md: '## 14.6 단일 노드에 맞춘 배포와 검증'
+- code: |
+    %%bash
+    if [ "${RUN_GPU:-0}" = 1 ]; then
+      cd code/ch14
+      ./run.sh keda          # KEDA 2.20.1 매니페스트 적용, keda-operator 와 metrics-apiserver 대기
+      ./run.sh monitoring    # guides/recipes/observability/install-prometheus-grafana.sh
+      helm list -n llm-d-monitoring -o json | jq -r '.[] | "\(.name) \(.chart) app \(.app_version)"' | tee monitoring-versions.txt
+      cd -
+    fi
+    f=code/ch14/monitoring-versions.txt
+    [ -f $f ] && cat $f || echo "결과 없음: $f"
+- code: |
+    %%bash
+    kubectl kustomize code/ch14/modelserver | grep -E 'replicas:|FP8|tensor-parallel|nvidia.com/gpu|HF_HOME' || echo "kustomize 실패"
+- code: |
+    %%bash
+    if [ "${RUN_GPU:-0}" = 1 ]; then cd code/ch14; ./run.sh deploy | tee deploy.log; cd -; fi
+    f=code/ch14/deploy.log
+    [ -f $f ] || { echo "결과 없음: $f"; exit 0; }
+    grep -E 'STATUS: deployed|successfully rolled out|Ready 가 되기까지|Running|inferencepool|servicemonitor' $f | cut -c1-120 || true
+- code: |
+    %%bash
+    cd code/ch14
+    kubectl kustomize scaledobject/guide | NAMESPACE=llm-d-autoscaling \
+      TARGET_DEPLOYMENT=optimized-baseline-nvidia-gpu-vllm-decode envsubst '$NAMESPACE $TARGET_DEPLOYMENT' \
+      | grep -E 'namespace:|name: optimized|maxReplica|minReplica|polling|stabilization|query|threshold' || echo "kustomize 실패"
+    echo "== fastup 이 바꾸는 값"
+    kubectl kustomize scaledobject/fastup | grep -E 'stabilization' || true
+- code: |
+    %%bash
+    if [ "${RUN_GPU:-0}" = 1 ]; then cd code/ch14; ./run.sh scaledobject guide; ./run.sh verify | tee verify.log; cd -; fi
+    f=code/ch14/verify.log
+    [ -f $f ] && cat $f || echo "결과 없음: $f"
+- md: '## 14.7 계단 부하에서의 확장과 축소 실측'
+- code: |
+    %%bash
+    # 계단 부하: 600초 0.5 QPS → 1500초 3.0 QPS → 1200초 0.5 QPS, 끝나고 120초 더 기록
+    if [ "${RUN_GPU:-0}" = 1 ]; then
+      cd code/ch14
+      ./run.sh experiment guide; ./run.sh plot guide
+      ./run.sh scaledobject fastup
+      ./run.sh experiment fastup; ./run.sh plot fastup
+      cd -
+    fi
+    for e in guide fastup; do
+      d=code/ch14/$e; echo "== $e"
+      [ -f $d/summary.txt ] || { echo "결과 없음: $d/summary.txt"; continue; }
+      grep -E '^stage [0-9]+ qps=' $d/summary.txt || true
+      echo "HPA behavior: $(cat $d/hpa_behavior.json 2>/dev/null)"
+    done
+- code: |
+    # 레플리카 시계열에서 확장·축소 지연을 읽는다. 기준 시각은 각 단계의 시작.
+    import csv, os
+    def first(rows, t_from, cond):
+        for x in rows:
+            if float(x["ts"]) >= t_from and cond(x):
+                return float(x["ts"]) - t_from
+        return None
+    fmt = lambda v: "-" if v is None else f"{v:5.0f}s"
+    n = lambda v: int(v or 0)
+    for e in ("guide", "fastup"):
+        d = f"code/ch14/{e}"
+        if not all(os.path.exists(f"{d}/{f}") for f in ("stages.csv", "replicas.csv", "requests.csv")):
+            print(f"결과 없음: {d}"); continue
+        rd = lambda f: list(csv.DictReader(open(f"{d}/{f}")))
+        st, reps, reqs = rd("stages.csv"), rd("replicas.csv"), rd("requests.csv")
+        up, down = float(st[1]["start"]), float(st[2]["start"])
+        hi = [x for x in reps if up <= float(x["ts"]) < down]
+        bad = {}
+        for x in reqs:
+            if x["status"] != "ok":
+                bad[x["status"]] = bad.get(x["status"], 0) + 1
+        print(f"{e:7} 확장: desired>=2 {fmt(first(reps, up, lambda x: n(x['desired']) >= 2))}  "
+              f"ready>=2 {fmt(first(reps, up, lambda x: n(x['ready']) >= 2))}  "
+              f"max desired {max((n(x['desired']) for x in hi), default=0)}  max ready {max((n(x['ready']) for x in hi), default=0)}")
+        print(f"{'':7} 축소: desired=1 {fmt(first(reps, down, lambda x: n(x['desired']) == 1))}  "
+              f"ready=1 {fmt(first(reps, down, lambda x: n(x['ready']) == 1))}  "
+              f"요청 {len(reqs)}  실패 {sum(bad.values())} {bad if bad else ''}")
+- code: |
+    # 3 QPS 단계 요청을 레플리카 4개가 모두 Ready 가 된 시각 앞뒤로 나눠 TTFT 2초 SLO 를 센다
+    import csv, os
+    for e in ("guide", "fastup"):
+        d = f"code/ch14/{e}"
+        if not os.path.exists(f"{d}/requests.csv"):
+            print(f"결과 없음: {d}"); continue
+        rd = lambda f: list(csv.DictReader(open(f"{d}/{f}")))
+        st, reps, reqs = rd("stages.csv"), rd("replicas.csv"), rd("requests.csv")
+        up, down = float(st[1]["start"]), float(st[2]["start"])
+        t4 = next(float(x["ts"]) for x in reps if up <= float(x["ts"]) and x["ready"] == "4")
+        s1 = [x for x in reqs if x["stage"] == "1"]
+        good = lambda x: x["status"] == "ok" and x["ttft_ms"] and float(x["ttft_ms"]) <= 2000
+        pre, post = [x for x in s1 if float(x["start"]) < t4], [x for x in s1 if float(x["start"]) >= t4]
+        print(f"{e:7} 4개 Ready +{t4 - up:.0f}s  요청 {len(s1)}  완료 {sum(x['status'] == 'ok' for x in s1)}  "
+              f"TTFT<=2s {sum(map(good, s1))}  | 앞 {len(pre)}/{sum(map(good, pre))}  뒤 {len(post)}/{sum(map(good, post))}")
+- code: |
+    %%bash
+    for e in guide fastup; do
+      d=code/ch14/$e
+      [ -f $d/replicas.csv ] || { echo "결과 없음: $d"; continue; }
+      MPLBACKEND=Agg python3 code/ch14/plot.py $d figures/nb/ch14_$e.png
+    done
+- code: |
+    import os
+    from IPython.display import Image, display
+    for e in ("guide", "fastup"):
+        p = f"figures/nb/ch14_{e}.png"
+        display(Image(p, width=720)) if os.path.exists(p) else print("그림 없음:", p)
+- code: |
+    %%bash
+    # 확장·축소 이벤트(HPA 의 SuccessfulRescale 과 파드 스케줄링)
+    for e in guide fastup; do
+      f=code/ch14/$e/events.json; echo "== $e"
+      [ -s $f ] || { echo "결과 없음: $f"; continue; }
+      jq -r 'select(.object.reason == "SuccessfulRescale" or .object.reason == "ScalingReplicaSet") |
+             "\(.object.lastTimestamp // .object.eventTime) \(.object.reason) \(.object.message)"' $f 2>/dev/null \
+        | sort -u | cut -c1-140 | head -20 || true
+    done
+- code: |
+    %%bash
+    if [ "${RUN_GPU:-0}" = 1 ]; then code/ch14/run.sh teardown; fi
+    echo done

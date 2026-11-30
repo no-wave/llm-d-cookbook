@@ -1,0 +1,97 @@
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"keda.sh/v1alpha1","kind":"ScaledObject","metadata":{"annotations":{},"name":"optimized-baseline-keda-epp","namespace":"llm-d-autoscaling"},"spec":{"advanced":{"horizontalPodAutoscalerConfig":{"behavior":{"scaleDown":{"policies":[{"periodSeconds":15,"type":"Percent","value":100}],"stabilizationWindowSeconds":300},"scaleUp":{"policies":[{"periodSeconds":15,"type":"Percent","value":100}],"stabilizationWindowSeconds":300}},"name":"keda-hpa-optimized-baseline"}},"cooldownPeriod":300,"maxReplicaCount":4,"minReplicaCount":1,"pollingInterval":15,"scaleTargetRef":{"apiVersion":"apps/v1","kind":"Deployment","name":"optimized-baseline-nvidia-gpu-vllm-decode"},"triggers":[{"metadata":{"query":"sum(llm_d_epp_inflight_requests{namespace=\"llm-d-autoscaling\",producer_name=\"inflight-load-producer\"})","serverAddress":"http://llmd-kube-prometheus-stack-prometheus.llm-d-monitoring.svc.cluster.local:9090","threshold":"16"},"metricType":"AverageValue","name":"epp-inflight-requests","type":"prometheus"}]}}
+  creationTimestamp: "2026-11-16T10:47:21Z"
+  generation: 1
+  labels:
+    app.kubernetes.io/managed-by: keda-operator
+    app.kubernetes.io/name: keda-hpa-optimized-baseline
+    app.kubernetes.io/part-of: optimized-baseline-keda-epp
+    app.kubernetes.io/version: 2.20.1
+    scaledobject.keda.sh/name: optimized-baseline-keda-epp
+  name: keda-hpa-optimized-baseline
+  namespace: llm-d-autoscaling
+  ownerReferences:
+  - apiVersion: keda.sh/v1alpha1
+    blockOwnerDeletion: true
+    controller: true
+    kind: ScaledObject
+    name: optimized-baseline-keda-epp
+    uid: 9d4ad981-9340-41cc-bbfe-e2eb8c36abe2
+  resourceVersion: "234355"
+  uid: 2a4312ba-f03c-49c1-8040-87ecd15addeb
+spec:
+  behavior:
+    scaleDown:
+      policies:
+      - periodSeconds: 15
+        type: Percent
+        value: 100
+      selectPolicy: Max
+      stabilizationWindowSeconds: 300
+    scaleUp:
+      policies:
+      - periodSeconds: 15
+        type: Percent
+        value: 100
+      selectPolicy: Max
+      stabilizationWindowSeconds: 300
+  maxReplicas: 4
+  metrics:
+  - external:
+      metric:
+        name: s0-prometheus
+        selector:
+          matchLabels:
+            scaledobject.keda.sh/name: optimized-baseline-keda-epp
+      target:
+        averageValue: "16"
+        type: AverageValue
+    type: External
+  minReplicas: 1
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: optimized-baseline-nvidia-gpu-vllm-decode
+status:
+  conditions:
+  - lastTransitionTime: "2026-11-16T10:47:21Z"
+    message: recent recommendations were lower than current one, applying the lowest
+      recent recommendation
+    reason: ScaleUpStabilized
+    status: "True"
+    type: AbleToScale
+  - lastTransitionTime: "2026-11-16T10:47:21Z"
+    message: 'the HPA was able to successfully calculate a replica count from external
+      metric s0-prometheus(&LabelSelector{MatchLabels:map[string]string{scaledobject.keda.sh/name:
+      optimized-baseline-keda-epp,},MatchExpressions:[]LabelSelectorRequirement{},})'
+    reason: ValidMetricFound
+    status: "True"
+    type: ScalingActive
+  - lastTransitionTime: "2026-11-16T11:22:52Z"
+    message: the desired count is within the acceptable range
+    reason: DesiredWithinRange
+    status: "False"
+    type: ScalingLimited
+  - lastTransitionTime: "2026-11-16T11:02:36Z"
+    message: the HPA controller did not scale the workload to zero
+    reason: NotScaledToZero
+    status: "False"
+    type: ScaledToZero
+  currentMetrics:
+  - external:
+      current:
+        averageValue: 9223372036854775807m
+      metric:
+        name: s0-prometheus
+        selector:
+          matchLabels:
+            scaledobject.keda.sh/name: optimized-baseline-keda-epp
+    type: External
+  currentReplicas: 1
+  desiredReplicas: 1
+  lastScaleTime: "2026-11-16T11:27:53Z"
+  observedGeneration: 1

@@ -1,0 +1,34 @@
+helmDefaults:
+  createNamespace: false
+---
+
+
+repositories:
+  - name: llm-d-modelservice
+    url: https://llm-d-incubation.github.io/llm-d-modelservice/
+  - name: llm-d-infra
+    url: https://llm-d-incubation.github.io/llm-d-infra/
+
+releases:
+
+  - name: qwen-qwe-1a60974c-wen3-32b-ms
+    namespace: llm-d-bench
+    chart: llm-d-modelservice/llm-d-modelservice
+    version: v0.4.16
+    installed: true
+    needs:
+      - llm-d-bench/qwen-qwe-1a60974c-wen3-32b-router
+    values:
+      - ms-values.yaml
+    labels:
+      kind: inference-stack
+
+  - name: qwen-qwe-1a60974c-wen3-32b-router
+    namespace: llm-d-bench
+    chart: oci://ghcr.io/llm-d/charts/llm-d-router-standalone
+    version: v1.0.0
+    installed: true
+    values:
+      - router-values.yaml
+    labels:
+      kind: inference-stack

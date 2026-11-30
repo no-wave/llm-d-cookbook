@@ -1,0 +1,125 @@
+LAST SEEN   TYPE      REASON              OBJECT                                                            MESSAGE
+10m         Normal    Scheduled           pod/optimized-baseline-epp-1                                      Successfully assigned llm-d-ops/optimized-baseline-epp-1 to user
+10m         Normal    Scheduled           pod/optimized-baseline-proxy-9b6dcd88c-lrkqq                      Successfully assigned llm-d-ops/optimized-baseline-proxy-9b6dcd88c-lrkqq to user
+20m         Normal    Scheduled           pod/optimized-baseline-proxy-56479c7f9f-xznn4                     Successfully assigned llm-d-ops/optimized-baseline-proxy-56479c7f9f-xznn4 to user
+10m         Normal    Scheduled           pod/optimized-baseline-epp-0                                      Successfully assigned llm-d-ops/optimized-baseline-epp-0 to user
+20m         Normal    Scheduled           pod/optimized-baseline-epp-6d5f59d49f-b6nsw                       Successfully assigned llm-d-ops/optimized-baseline-epp-6d5f59d49f-b6nsw to user
+43m         Normal    Scheduled           pod/optimized-baseline-nvidia-gpu-vllm-decode-95dd7c445-7wfq2     Successfully assigned llm-d-ops/optimized-baseline-nvidia-gpu-vllm-decode-95dd7c445-7wfq2 to user
+43m         Warning   FailedScheduling    pod/optimized-baseline-nvidia-gpu-vllm-decode-95dd7c445-7wfq2     0/1 nodes are available: 1 Insufficient nvidia.com/gpu. preemption: 0/1 nodes are available: 1 No preemption victims found for incoming pod.
+20m         Normal    Scheduled           pod/optimized-baseline-epp-67d757fbb5-rn5wc                       Successfully assigned llm-d-ops/optimized-baseline-epp-67d757fbb5-rn5wc to user
+18m         Normal    Scheduled           pod/optimized-baseline-epp-6d5f59d49f-rmt4t                       Successfully assigned llm-d-ops/optimized-baseline-epp-6d5f59d49f-rmt4t to user
+20m         Normal    Scheduled           pod/optimized-baseline-epp-6d5f59d49f-qtgql                       Successfully assigned llm-d-ops/optimized-baseline-epp-6d5f59d49f-qtgql to user
+7m25s       Normal    Scheduled           pod/optimized-baseline-epp-0                                      Successfully assigned llm-d-ops/optimized-baseline-epp-0 to user
+27m         Normal    Scheduled           pod/optimized-baseline-epp-67d757fbb5-x8chc                       Successfully assigned llm-d-ops/optimized-baseline-epp-67d757fbb5-x8chc to user
+47m         Warning   FailedScheduling    pod/optimized-baseline-nvidia-gpu-vllm-decode-95dd7c445-ggmnn     0/1 nodes are available: 1 Insufficient nvidia.com/gpu. preemption: 0/1 nodes are available: 1 No preemption victims found for incoming pod.
+47m         Normal    Scheduled           pod/optimized-baseline-nvidia-gpu-vllm-decode-95dd7c445-ggmnn     Successfully assigned llm-d-ops/optimized-baseline-nvidia-gpu-vllm-decode-95dd7c445-ggmnn to user
+47m         Normal    ScalingReplicaSet   deployment/optimized-baseline-nvidia-gpu-vllm-decode              Scaled down replica set optimized-baseline-nvidia-gpu-vllm-decode-698b585667 from 2 to 1
+47m         Normal    ScalingReplicaSet   deployment/optimized-baseline-nvidia-gpu-vllm-decode              Scaled up replica set optimized-baseline-nvidia-gpu-vllm-decode-95dd7c445 from 0 to 1
+47m         Normal    SuccessfulDelete    replicaset/optimized-baseline-nvidia-gpu-vllm-decode-698b585667   Deleted pod: optimized-baseline-nvidia-gpu-vllm-decode-698b585667-m9f5s
+47m         Normal    SuccessfulCreate    replicaset/optimized-baseline-nvidia-gpu-vllm-decode-95dd7c445    Created pod: optimized-baseline-nvidia-gpu-vllm-decode-95dd7c445-ggmnn
+47m         Normal    Killing             pod/optimized-baseline-nvidia-gpu-vllm-decode-698b585667-m9f5s    Stopping container modelserver
+47m         Normal    Created             pod/optimized-baseline-nvidia-gpu-vllm-decode-95dd7c445-ggmnn     Container created
+47m         Normal    Started             pod/optimized-baseline-nvidia-gpu-vllm-decode-95dd7c445-ggmnn     Container started
+47m         Normal    Pulled              pod/optimized-baseline-nvidia-gpu-vllm-decode-95dd7c445-ggmnn     Container image "docker.io/vllm/vllm-openai:v0.31.0" already present on machine and can be accessed by the pod
+44m         Warning   Unhealthy           pod/optimized-baseline-nvidia-gpu-vllm-decode-95dd7c445-ggmnn     Startup probe failed: Get "http://10.42.0.209:8000/v1/models": dial tcp 10.42.0.209:8000: connect: connection refused
+43m         Normal    ScalingReplicaSet   deployment/optimized-baseline-nvidia-gpu-vllm-decode              Scaled down replica set optimized-baseline-nvidia-gpu-vllm-decode-698b585667 from 1 to 0
+43m         Normal    SuccessfulDelete    replicaset/optimized-baseline-nvidia-gpu-vllm-decode-698b585667   Deleted pod: optimized-baseline-nvidia-gpu-vllm-decode-698b585667-xlls4
+43m         Normal    Killing             pod/optimized-baseline-nvidia-gpu-vllm-decode-698b585667-xlls4    Stopping container modelserver
+43m         Normal    SuccessfulCreate    replicaset/optimized-baseline-nvidia-gpu-vllm-decode-95dd7c445    Created pod: optimized-baseline-nvidia-gpu-vllm-decode-95dd7c445-7wfq2
+43m         Normal    ScalingReplicaSet   deployment/optimized-baseline-nvidia-gpu-vllm-decode              Scaled up replica set optimized-baseline-nvidia-gpu-vllm-decode-95dd7c445 from 1 to 2
+43m         Normal    Pulled              pod/optimized-baseline-nvidia-gpu-vllm-decode-95dd7c445-7wfq2     Container image "docker.io/vllm/vllm-openai:v0.31.0" already present on machine and can be accessed by the pod
+43m         Normal    Created             pod/optimized-baseline-nvidia-gpu-vllm-decode-95dd7c445-7wfq2     Container created
+43m         Normal    Started             pod/optimized-baseline-nvidia-gpu-vllm-decode-95dd7c445-7wfq2     Container started
+40m         Warning   Unhealthy           pod/optimized-baseline-nvidia-gpu-vllm-decode-95dd7c445-7wfq2     Startup probe failed: Get "http://10.42.0.210:8000/v1/models": dial tcp 10.42.0.210:8000: connect: connection refused
+38m         Normal    Pulling             pod/optimized-baseline-epp-5b66dc6b58-nhs6r                       Pulling image "busybox:1.36"
+38m         Normal    Started             pod/optimized-baseline-epp-5b66dc6b58-nhs6r                       Container started
+38m         Normal    Created             pod/optimized-baseline-epp-5b66dc6b58-nhs6r                       Container created
+38m         Normal    Pulled              pod/optimized-baseline-epp-5b66dc6b58-nhs6r                       Successfully pulled image "busybox:1.36" in 3.407s (3.407s including waiting). Image size: 2217006 bytes.
+37m         Normal    Killing             pod/optimized-baseline-epp-5b66dc6b58-nhs6r                       Container epp failed liveness probe, will be restarted
+37m         Warning   Unhealthy           pod/optimized-baseline-epp-5b66dc6b58-nhs6r                       Liveness probe failed: service unhealthy (responded with "NOT_SERVING")
+37m         Normal    Started             pod/optimized-baseline-epp-5b66dc6b58-nhs6r                       Container started
+37m         Normal    Created             pod/optimized-baseline-epp-5b66dc6b58-nhs6r                       Container created
+37m         Normal    Pulled              pod/optimized-baseline-epp-5b66dc6b58-nhs6r                       Container image "ghcr.io/llm-d/llm-d-router-endpoint-picker:v1.0.0" already present on machine and can be accessed by the pod
+37m         Warning   Unhealthy           pod/optimized-baseline-epp-5b66dc6b58-nhs6r                       Readiness probe failed: timeout: failed to connect service "10.42.0.198:9003" within 1s: context deadline exceeded
+28m         Normal    Killing             pod/optimized-baseline-epp-5b66dc6b58-nhs6r                       Stopping container envoy-proxy
+28m         Normal    ScalingReplicaSet   deployment/optimized-baseline-epp                                 Scaled down replica set optimized-baseline-epp-5b66dc6b58 from 1 to 0
+28m         Normal    Killing             pod/optimized-baseline-epp-5b66dc6b58-nhs6r                       Stopping container epp
+28m         Normal    SuccessfulDelete    replicaset/optimized-baseline-epp-5b66dc6b58                      Deleted pod: optimized-baseline-epp-5b66dc6b58-nhs6r
+28m         Warning   Unhealthy           pod/optimized-baseline-epp-5b66dc6b58-nhs6r                       Readiness probe failed: Get "http://10.42.0.198:19001/ready": dial tcp 10.42.0.198:19001: connect: connection refused
+28m         Warning   Unhealthy           pod/optimized-baseline-epp-5b66dc6b58-nhs6r                       Readiness probe failed: service unhealthy (responded with "NOT_SERVING")
+27m         Normal    Started             pod/optimized-baseline-epp-67d757fbb5-x8chc                       Container started
+27m         Normal    Started             pod/optimized-baseline-epp-67d757fbb5-x8chc                       Container started
+27m         Normal    Created             pod/optimized-baseline-epp-67d757fbb5-x8chc                       Container created
+27m         Normal    SuccessfulCreate    replicaset/optimized-baseline-epp-67d757fbb5                      Created pod: optimized-baseline-epp-67d757fbb5-x8chc
+27m         Normal    Pulled              pod/optimized-baseline-epp-67d757fbb5-x8chc                       Container image "docker.io/envoyproxy/envoy:distroless-v1.33.2" already present on machine and can be accessed by the pod
+27m         Normal    Created             pod/optimized-baseline-epp-67d757fbb5-x8chc                       Container created
+27m         Normal    Pulled              pod/optimized-baseline-epp-67d757fbb5-x8chc                       Container image "ghcr.io/llm-d/llm-d-router-endpoint-picker:v1.0.0" already present on machine and can be accessed by the pod
+27m         Normal    ScalingReplicaSet   deployment/optimized-baseline-epp                                 Scaled up replica set optimized-baseline-epp-67d757fbb5 from 0 to 1
+27m         Warning   Unhealthy           pod/optimized-baseline-epp-67d757fbb5-x8chc                       Readiness probe failed: timeout: failed to connect service "10.42.0.211:9003" within 1s: context deadline exceeded
+20m         Normal    SuccessfulDelete    replicaset/optimized-baseline-epp-67d757fbb5                      Deleted pod: optimized-baseline-epp-67d757fbb5-rn5wc
+20m         Normal    ScalingReplicaSet   deployment/optimized-baseline-proxy                               Scaled up replica set optimized-baseline-proxy-56479c7f9f from 0 to 1
+20m         Normal    Created             pod/optimized-baseline-epp-6d5f59d49f-b6nsw                       Container created
+20m         Normal    Pulled              pod/optimized-baseline-epp-6d5f59d49f-b6nsw                       Container image "ghcr.io/llm-d/llm-d-router-endpoint-picker:v1.0.0" already present on machine and can be accessed by the pod
+20m         Normal    LeaderElection      lease/epp-llm-d-ops-optimized-baseline.llm-d.ai                   optimized-baseline-epp-6d5f59d49f-b6nsw_4d9dd45d-058b-4b25-8cb2-5afc7184c183 became leader
+20m         Normal    SuccessfulCreate    replicaset/optimized-baseline-epp-6d5f59d49f                      Created pod: optimized-baseline-epp-6d5f59d49f-b6nsw
+20m         Normal    SuccessfulCreate    replicaset/optimized-baseline-epp-67d757fbb5                      Created pod: optimized-baseline-epp-67d757fbb5-rn5wc
+20m         Normal    Started             pod/optimized-baseline-epp-6d5f59d49f-b6nsw                       Container started
+20m         Warning   Unhealthy           pod/optimized-baseline-proxy-56479c7f9f-xznn4                     Readiness probe failed: Get "http://10.42.0.212:19001/ready": dial tcp 10.42.0.212:19001: connect: connection refused
+20m         Normal    Started             pod/optimized-baseline-proxy-56479c7f9f-xznn4                     Container started
+20m         Normal    ScalingReplicaSet   deployment/optimized-baseline-epp                                 Scaled up replica set optimized-baseline-epp-6d5f59d49f from 0 to 1
+20m         Normal    ScalingReplicaSet   deployment/optimized-baseline-epp                                 Scaled down replica set optimized-baseline-epp-67d757fbb5 from 2 to 1
+20m         Normal    ScalingReplicaSet   deployment/optimized-baseline-epp                                 Scaled up replica set optimized-baseline-epp-67d757fbb5 from 1 to 2
+20m         Normal    Created             pod/optimized-baseline-proxy-56479c7f9f-xznn4                     Container created
+20m         Normal    Pulled              pod/optimized-baseline-proxy-56479c7f9f-xznn4                     Container image "docker.io/envoyproxy/envoy:distroless-v1.33.2" already present on machine and can be accessed by the pod
+20m         Normal    SuccessfulCreate    replicaset/optimized-baseline-proxy-56479c7f9f                    Created pod: optimized-baseline-proxy-56479c7f9f-xznn4
+20m         Normal    ScalingReplicaSet   deployment/optimized-baseline-epp                                 Scaled down replica set optimized-baseline-epp-67d757fbb5 from 1 to 0
+20m         Normal    Killing             pod/optimized-baseline-epp-67d757fbb5-x8chc                       Stopping container envoy-proxy
+20m         Normal    Killing             pod/optimized-baseline-epp-67d757fbb5-x8chc                       Stopping container epp
+20m         Normal    SuccessfulDelete    replicaset/optimized-baseline-epp-67d757fbb5                      Deleted pod: optimized-baseline-epp-67d757fbb5-x8chc
+20m         Warning   Unhealthy           pod/optimized-baseline-epp-6d5f59d49f-b6nsw                       Readiness probe failed: timeout: failed to connect service "10.42.0.213:9003" within 1s: context deadline exceeded
+20m         Normal    SuccessfulCreate    replicaset/optimized-baseline-epp-6d5f59d49f                      Created pod: optimized-baseline-epp-6d5f59d49f-qtgql
+20m         Normal    ScalingReplicaSet   deployment/optimized-baseline-epp                                 Scaled up replica set optimized-baseline-epp-6d5f59d49f from 1 to 2
+20m         Normal    Created             pod/optimized-baseline-epp-6d5f59d49f-qtgql                       Container created
+20m         Normal    Pulled              pod/optimized-baseline-epp-6d5f59d49f-qtgql                       Container image "ghcr.io/llm-d/llm-d-router-endpoint-picker:v1.0.0" already present on machine and can be accessed by the pod
+20m         Normal    Started             pod/optimized-baseline-epp-6d5f59d49f-qtgql                       Container started
+20m         Warning   Unhealthy           pod/optimized-baseline-epp-6d5f59d49f-qtgql                       Readiness probe failed: timeout: failed to connect service "10.42.0.214:9003" within 1s: context deadline exceeded
+19m         Warning   Unhealthy           pod/optimized-baseline-epp-67d757fbb5-x8chc                       Readiness probe failed: Get "http://10.42.0.211:19001/ready": dial tcp 10.42.0.211:19001: connect: connection refused
+19m         Warning   Unhealthy           pod/optimized-baseline-epp-67d757fbb5-x8chc                       Readiness probe failed: service unhealthy (responded with "NOT_SERVING")
+18m         Normal    Killing             pod/optimized-baseline-epp-6d5f59d49f-b6nsw                       Stopping container epp
+18m         Normal    Pulled              pod/optimized-baseline-epp-6d5f59d49f-rmt4t                       Container image "ghcr.io/llm-d/llm-d-router-endpoint-picker:v1.0.0" already present on machine and can be accessed by the pod
+18m         Normal    Created             pod/optimized-baseline-epp-6d5f59d49f-rmt4t                       Container created
+18m         Normal    Started             pod/optimized-baseline-epp-6d5f59d49f-rmt4t                       Container started
+18m         Normal    SuccessfulCreate    replicaset/optimized-baseline-epp-6d5f59d49f                      Created pod: optimized-baseline-epp-6d5f59d49f-rmt4t
+18m         Warning   Unhealthy           pod/optimized-baseline-epp-6d5f59d49f-rmt4t                       Readiness probe failed: timeout: failed to connect service "10.42.0.215:9003" within 1s: context deadline exceeded
+18m         Normal    LeaderElection      lease/epp-llm-d-ops-optimized-baseline.llm-d.ai                   optimized-baseline-epp-6d5f59d49f-b6nsw_4d9dd45d-058b-4b25-8cb2-5afc7184c183 stopped leading
+18m         Normal    LeaderElection      lease/epp-llm-d-ops-optimized-baseline.llm-d.ai                   optimized-baseline-epp-6d5f59d49f-qtgql_166e6c4f-ea9e-4b78-8d90-77c2b16bb723 became leader
+17m         Warning   Unhealthy           pod/optimized-baseline-epp-6d5f59d49f-b6nsw                       Readiness probe failed: service unhealthy (responded with "NOT_SERVING")
+13m         Warning   Unhealthy           pod/optimized-baseline-epp-6d5f59d49f-rmt4t                       Readiness probe failed: service unhealthy (responded with "NOT_SERVING")
+10m         Normal    SuccessfulCreate    statefulset/optimized-baseline-epp                                Create Pod optimized-baseline-epp-1 in StatefulSet optimized-baseline-epp successful
+10m         Normal    Killing             pod/optimized-baseline-epp-6d5f59d49f-qtgql                       Stopping container epp
+10m         Normal    ScalingReplicaSet   deployment/optimized-baseline-proxy                               Scaled up replica set optimized-baseline-proxy-9b6dcd88c from 0 to 1
+10m         Normal    SuccessfulCreate    replicaset/optimized-baseline-proxy-9b6dcd88c                     Created pod: optimized-baseline-proxy-9b6dcd88c-lrkqq
+10m         Warning   Unhealthy           pod/optimized-baseline-proxy-9b6dcd88c-lrkqq                      Readiness probe failed: Get "http://10.42.0.218:19001/ready": dial tcp 10.42.0.218:19001: connect: connection refused
+10m         Normal    Started             pod/optimized-baseline-proxy-9b6dcd88c-lrkqq                      Container started
+10m         Normal    Created             pod/optimized-baseline-proxy-9b6dcd88c-lrkqq                      Container created
+10m         Normal    Pulled              pod/optimized-baseline-proxy-9b6dcd88c-lrkqq                      Container image "docker.io/envoyproxy/envoy:distroless-v1.33.2" already present on machine and can be accessed by the pod
+10m         Normal    Started             pod/optimized-baseline-epp-0                                      Container started
+10m         Normal    Created             pod/optimized-baseline-epp-0                                      Container created
+10m         Normal    Pulled              pod/optimized-baseline-epp-0                                      Container image "ghcr.io/llm-d/llm-d-router-endpoint-picker:v1.0.0" already present on machine and can be accessed by the pod
+10m         Normal    Pulled              pod/optimized-baseline-epp-1                                      Container image "ghcr.io/llm-d/llm-d-router-endpoint-picker:v1.0.0" already present on machine and can be accessed by the pod
+10m         Normal    Created             pod/optimized-baseline-epp-1                                      Container created
+10m         Normal    Started             pod/optimized-baseline-epp-1                                      Container started
+10m         Normal    Killing             pod/optimized-baseline-epp-6d5f59d49f-rmt4t                       Stopping container epp
+10m         Normal    Killing             pod/optimized-baseline-proxy-56479c7f9f-xznn4                     Stopping container envoy-proxy
+10m         Warning   Unhealthy           pod/optimized-baseline-epp-1                                      Readiness probe failed: timeout: failed to connect service "10.42.0.217:9003" within 1s: context deadline exceeded
+10m         Normal    SuccessfulDelete    replicaset/optimized-baseline-proxy-56479c7f9f                    Deleted pod: optimized-baseline-proxy-56479c7f9f-xznn4
+10m         Normal    ScalingReplicaSet   deployment/optimized-baseline-proxy                               Scaled down replica set optimized-baseline-proxy-56479c7f9f from 1 to 0
+10m         Warning   Unhealthy           pod/optimized-baseline-epp-0                                      Readiness probe failed: timeout: failed to connect service "10.42.0.216:9003" within 1s: context deadline exceeded
+10m         Warning   Unhealthy           pod/optimized-baseline-epp-6d5f59d49f-qtgql                       Readiness probe failed: service unhealthy (responded with "NOT_SERVING")
+8m2s        Normal    Killing             pod/optimized-baseline-epp-0                                      Stopping container epp
+7m27s       Warning   Unhealthy           pod/optimized-baseline-epp-0                                      Readiness probe failed: service unhealthy (responded with "NOT_SERVING")
+7m25s       Normal    SuccessfulCreate    statefulset/optimized-baseline-epp                                Create Pod optimized-baseline-epp-0 in StatefulSet optimized-baseline-epp successful
+7m24s       Normal    Pulled              pod/optimized-baseline-epp-0                                      Container image "ghcr.io/llm-d/llm-d-router-endpoint-picker:v1.0.0" already present on machine and can be accessed by the pod
+7m24s       Normal    Created             pod/optimized-baseline-epp-0                                      Container created
+7m24s       Normal    Started             pod/optimized-baseline-epp-0                                      Container started
+7m23s       Warning   Unhealthy           pod/optimized-baseline-epp-0                                      Readiness probe failed: timeout: failed to connect service "10.42.0.219:9003" within 1s: context deadline exceeded

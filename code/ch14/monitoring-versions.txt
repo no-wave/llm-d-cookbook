@@ -1,0 +1,1 @@
+llmd kube-prometheus-stack-93.3.0 app v0.95.2

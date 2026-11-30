@@ -1,0 +1,15 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: vllm-qwen-qwe-1a60974c-wen3-32b
+  namespace: llm-d-bench
+  labels:
+spec:
+  selector:
+    matchLabels:
+      llm-d.ai/inferenceServing: "true"
+      llm-d.ai/model: qwen-qwe-1a60974c-wen3-32b
+  podMetricsEndpoints:
+  - port: metrics
+    path: /metrics
+    interval: 30s

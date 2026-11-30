@@ -1,0 +1,25 @@
+namespace/llm-d-autoscaling unchanged
+secret/llm-d-hf-token created
+Release "optimized-baseline" does not exist. Installing it now.
+Pulled: ghcr.io/llm-d/charts/llm-d-router-standalone:v1.0.0
+Digest: sha256:c1d1af55382ef1097188d188070385c6de02b771f34681678e658a59e975024c
+NAME: optimized-baseline
+LAST DEPLOYED: Mon Nov 16 19:43:47 2026
+NAMESPACE: llm-d-autoscaling
+STATUS: deployed
+REVISION: 1
+TEST SUITE: None
+serviceaccount/optimized-baseline-nvidia-gpu-vllm-sa created
+deployment.apps/optimized-baseline-nvidia-gpu-vllm-decode created
+Waiting for deployment "optimized-baseline-nvidia-gpu-vllm-decode" rollout to finish: 0 of 1 updated replicas are available...
+deployment "optimized-baseline-nvidia-gpu-vllm-decode" successfully rolled out
+TP1 레플리카 하나가 Ready 가 되기까지 210초
+NAME                                                             READY   STATUS    RESTARTS   AGE     IP           NODE   NOMINATED NODE   READINESS GATES
+pod/optimized-baseline-epp-b4f88bd95-ktdkf                       2/2     Running   0          3m32s   10.42.0.28   user   <none>           <none>
+pod/optimized-baseline-nvidia-gpu-vllm-decode-6d69495d86-9brfp   1/1     Running   0          3m30s   10.42.0.29   user   <none>           <none>
+
+NAME                                                           AGE
+inferencepool.inference.networking.k8s.io/optimized-baseline   3m32s
+
+NAME                                                                  AGE
+servicemonitor.monitoring.coreos.com/optimized-baseline-epp-monitor   3m32s

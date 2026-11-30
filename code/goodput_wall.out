@@ -1,0 +1,13 @@
+k8s Service          2.56 @ 3.0
+optimized-baseline   3.64 @ 4.5
+baseline calibrated  3.69 @ 4.5
+precise              3.78 @ 4.5
+predicted            3.77 @ 4.5
+flow gate99          2.58 @ 3.0
+tiered HBM           3.71 @ 4.5
+native CPU           2.75 @ 4.0
+LMCache              3.70 @ 4.5
+token-aware          3.76 @ 4.5
+P2P                  3.52 @ 4.5
+MoE TP4              4.48 @ 9.0
+MoE EP4              8.11 @ 9.0

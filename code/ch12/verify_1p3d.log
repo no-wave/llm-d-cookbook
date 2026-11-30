@@ -1,0 +1,77 @@
+request 1: HTTP 200 0.967618s
+request 2: HTTP 200 0.981579s
+request 3: HTTP 200 0.969099s
+request 4: HTTP 200 0.300985s
+request 5: HTTP 200 0.317093s
+== prefill: pd-disagg-vllm-0-bb3daa94-prefill-7cb6d6645-mg7sd  GPU 00000000:63:00.0 
+vllm:nixl_xfer_time_seconds_count 0.0
+vllm:nixl_xfer_time_seconds_sum 0.0
+vllm:nixl_bytes_transferred_count 0.0
+vllm:nixl_bytes_transferred_sum 0.0
+vllm:nixl_num_failed_transfers_total 0.0
+vllm:nixl_num_failed_transfers_created 1.794802279320081e+09
+vllm:external_prefix_cache_hits_total 0.0
+vllm:prompt_tokens_total 5455.0
+vllm:request_success_total 0.0
+vllm:request_success_total 5.0
+vllm:request_success_total 0.0
+vllm:request_success_total 0.0
+vllm:request_success_total 0.0
+2026-11-16 04:10:30 NIXL INFO    _api.py:285 Initialized NIXL agent: c77afed9-9ca3-4fca-96b7-35bab5b2b963
+(EngineCore pid=988) INFO 11-16 04:11:19 [factory.py:62] Creating v1 connector with name: NixlPullConnector and engine_id: e2c4ae63-154e-4ee1-9cc3-2c4d616ed929
+(EngineCore pid=988) INFO 11-16 04:11:19 [base_scheduler.py:104] Initializing NIXL Scheduler e2c4ae63-154e-4ee1-9cc3-2c4d616ed929
+== decode: pd-disagg-vllm-0-bb3daa94-decode-69cd9c5fb4-gcs2k  GPU 00000000:85:00.0 
+vllm:nixl_xfer_time_seconds_count 2.0
+vllm:nixl_xfer_time_seconds_sum 0.7821490000000001
+vllm:nixl_bytes_transferred_count 2.0
+vllm:nixl_bytes_transferred_sum 3.3554432e+08
+vllm:nixl_num_failed_transfers_total 0.0
+vllm:nixl_num_failed_transfers_created 1.7948022799257195e+09
+vllm:external_prefix_cache_hits_total 1158.0
+vllm:prompt_tokens_total 2182.0
+vllm:request_success_total 0.0
+vllm:request_success_total 2.0
+vllm:request_success_total 0.0
+vllm:request_success_total 0.0
+vllm:request_success_total 0.0
+(EngineCore pid=985) INFO 11-16 04:11:19 [factory.py:62] Creating v1 connector with name: NixlPullConnector and engine_id: 70b696ff-29ab-4c98-ab9c-925311bf6827
+(EngineCore pid=985) INFO 11-16 04:11:19 [base_scheduler.py:104] Initializing NIXL Scheduler 70b696ff-29ab-4c98-ab9c-925311bf6827
+(EngineCore pid=985) INFO 11-16 04:11:43 [base_worker.py:1114] NIXL compatibility check passed (hash: 95512c5c7598a39f8cbab0b9ab923af3a8f7aa0f2a2c3a8b32a92c2d3621fbf1)
+== decode: pd-disagg-vllm-0-bb3daa94-decode-69cd9c5fb4-wbspt  GPU 00000000:03:00.0 
+vllm:nixl_xfer_time_seconds_count 1.0
+vllm:nixl_xfer_time_seconds_sum 0.690827
+vllm:nixl_bytes_transferred_count 1.0
+vllm:nixl_bytes_transferred_sum 3.01989888e+08
+vllm:nixl_num_failed_transfers_total 0.0
+vllm:nixl_num_failed_transfers_created 1.7948022809902942e+09
+vllm:external_prefix_cache_hits_total 1091.0
+vllm:prompt_tokens_total 1091.0
+vllm:request_success_total 0.0
+vllm:request_success_total 1.0
+vllm:request_success_total 0.0
+vllm:request_success_total 0.0
+vllm:request_success_total 0.0
+(EngineCore pid=985) INFO 11-16 04:11:20 [factory.py:62] Creating v1 connector with name: NixlPullConnector and engine_id: 943e4239-daca-4076-9a66-b746a3dfa655
+(EngineCore pid=985) INFO 11-16 04:11:20 [base_scheduler.py:104] Initializing NIXL Scheduler 943e4239-daca-4076-9a66-b746a3dfa655
+(EngineCore pid=985) INFO 11-16 04:11:44 [base_worker.py:1114] NIXL compatibility check passed (hash: 95512c5c7598a39f8cbab0b9ab923af3a8f7aa0f2a2c3a8b32a92c2d3621fbf1)
+== decode: pd-disagg-vllm-0-bb3daa94-decode-69cd9c5fb4-z5qsj  GPU 00000000:E6:00.0 
+vllm:nixl_xfer_time_seconds_count 2.0
+vllm:nixl_xfer_time_seconds_sum 0.688829
+vllm:nixl_bytes_transferred_count 2.0
+vllm:nixl_bytes_transferred_sum 3.3554432e+08
+vllm:nixl_num_failed_transfers_total 0.0
+vllm:nixl_num_failed_transfers_created 1.7948022809595633e+09
+vllm:external_prefix_cache_hits_total 1158.0
+vllm:prompt_tokens_total 2182.0
+vllm:request_success_total 0.0
+vllm:request_success_total 2.0
+vllm:request_success_total 0.0
+vllm:request_success_total 0.0
+vllm:request_success_total 0.0
+(EngineCore pid=986) INFO 11-16 04:11:20 [factory.py:62] Creating v1 connector with name: NixlPullConnector and engine_id: ed82d963-2249-48a7-9801-9f7f6ff9e1ac
+(EngineCore pid=986) INFO 11-16 04:11:20 [base_scheduler.py:104] Initializing NIXL Scheduler ed82d963-2249-48a7-9801-9f7f6ff9e1ac
+(EngineCore pid=986) INFO 11-16 04:11:42 [base_worker.py:1114] NIXL compatibility check passed (hash: 95512c5c7598a39f8cbab0b9ab923af3a8f7aa0f2a2c3a8b32a92c2d3621fbf1)
+0, 00000000:03:00.0
+1, 00000000:63:00.0
+2, 00000000:85:00.0
+3, 00000000:E6:00.0

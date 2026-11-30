@@ -1,0 +1,46 @@
+kind: benchmark-report
+results:
+  request_performance:
+    aggregate:
+      latency: {}
+      requests:
+        failures: 300
+        total: 300
+      throughput:
+        audio_rate:
+          mean: 0.0
+          units: audios/s
+        image_rate:
+          mean: 0.0
+          units: images/s
+        video_rate:
+          mean: 0.0
+          units: videos/s
+run:
+  eid: inference-perf-experiment-8e47828b
+  time:
+    duration: PT576.636S
+    end: '2026-11-16T04:33:33.164383Z'
+    start: '2026-11-16T04:23:56.528080Z'
+  uid: inference-perf-stage-1-dff8a706
+scenario:
+  load:
+    metadata:
+      cfg_id: 44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a
+      schema_version: 0.0.1
+    native:
+      config: {}
+    standardized:
+      input_seq_len:
+        distribution: gaussian
+        value: 0.0
+      output_seq_len:
+        distribution: gaussian
+        value: 0
+      parallelism: 1
+      rate_qps: 1.0
+      source: unknown
+      stage: 1
+      tool: inference-perf
+      tool_version: ''
+version: 0.2.1

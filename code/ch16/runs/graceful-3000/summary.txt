@@ -1,0 +1,2 @@
+sent 1800  ok=1800
+ttft ms p50 100  p99 115  max 118

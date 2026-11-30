@@ -1,0 +1,7 @@
+envoy-proxy
+epp
+training-server
+prediction-server-1
+    200 200
+training samples: ttft=179 tpot=0
+{"is_ready":true,"model_type":"xgboost","objective_type":"mean","quantile":0.9,"last_model_load":"2026-11-14T19:04:56.198998Z","training_server_url":"http://localhost:8000","models_exist":{"ttft_model":true,"tpot_model":true,"ttft_gated":false,"tpot_gated":false},"ensemble_active":false}

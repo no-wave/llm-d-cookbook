@@ -1,0 +1,12 @@
+# 16장 — 우선순위 라우팅(standalone service 모드 권장 구성).
+# Envoy 가 주 EPP(우선순위 0)로 보내다가 연결이 끊기면 이상치 감지로 대기 EPP(우선순위 1)로 넘긴다.
+# 문서는 전환 시간을 1초 미만으로 적는다(docs/operations/components/router.md).
+router:
+  proxy:
+    mode: service
+    replicas: 1
+    failOpen: true
+    priorityRouting:
+      enabled: true
+      primaryReplicas: 1
+      standbyReplicas: 1

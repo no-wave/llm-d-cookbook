@@ -1,0 +1,1 @@
+---> will execute: "kubectl --kubeconfig ./code/ch04/ws-sanity/user-20261114-202034-675/environment/context.ctx --context default --namespace llm-d-bench cp --retries=5 access-to-harness-data-workload-pvc:/requests/inference-perf-1794655386-ko4ck3_1 ./code/ch04/ws-sanity/user-20261114-202034-675/results/inference-perf-1794655386-ko4ck3_1"

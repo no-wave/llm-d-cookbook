@@ -1,0 +1,18 @@
+# 6장 — precise-prefix-cache-routing 가이드의 GPU vLLM 오버레이에 책 공용 모델(FP8)과 모델 캐시를 더한다.
+# KV 이벤트 토픽(kv@IP:PORT@모델)에도 모델 이름이 들어가므로 args/9 를 FP8 이름으로 바꾼다.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../../vendor/llm-d/guides/precise-prefix-cache-routing/modelserver/gpu/vllm/base
+components:
+  - ../../components/qwen3-32b-fp8
+  - ../../components/host-model-cache
+patches:
+  - target: {kind: Deployment}
+    patch: |-
+      - op: test
+        path: /spec/template/spec/containers/0/args/8
+        value: --kv-events-config
+      - op: replace
+        path: /spec/template/spec/containers/0/args/9
+        value: '{"enable_kv_cache_events":true,"publisher":"zmq","endpoint":"$(KV_EVENTS_ENDPOINT)","replay_endpoint":"$(KV_EVENTS_REPLAY_ENDPOINT)","topic":"kv@$(POD_IP):$(POD_PORT)@Qwen/Qwen3-32B-FP8"}'

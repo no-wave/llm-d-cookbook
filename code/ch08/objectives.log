@@ -1,0 +1,8 @@
+Warning: llm-d.ai/v1alpha2 InferenceObjective is deprecated; use llm-d.ai/v1
+inferenceobjective.llm-d.ai/premium-traffic created
+inferenceobjective.llm-d.ai/standard-traffic created
+inferenceobjective.llm-d.ai/best-effort-traffic created
+NAME                  INFERENCE POOLS   PRIORITY   AGE
+best-effort-traffic                     -10        0s
+premium-traffic                         100        0s
+standard-traffic                        0          0s

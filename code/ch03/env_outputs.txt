@@ -1,0 +1,44 @@
+$ k3s --version
+k3s version v1.37.2+k3s1 (f6973cb8)
+$ kubectl get nodes
+NAME   STATUS   ROLES           AGE   VERSION
+user   Ready    control-plane   37m   v1.37.2+k3s1
+$ allocatable gpu
+4
+$ kubectl get pods -n gpu-operator
+gpu-feature-discovery-wt497 1/1 Running
+gpu-operator-7d69b6b9d-svbz9 1/1 Running
+gpu-operator-node-feature-discovery-gc-86d8ddb99b-nfxfg 1/1 Running
+gpu-operator-node-feature-discovery-master-775f5ccccc-qdb5n 1/1 Running
+gpu-operator-node-feature-discovery-worker-gptzr 1/1 Running
+nvidia-container-toolkit-daemonset-qcnkv 1/1 Running
+nvidia-cuda-validator-25npb 0/1 Completed
+nvidia-dcgm-exporter-vtdsv 1/1 Running
+nvidia-device-plugin-daemonset-7f97g 1/1 Running
+nvidia-mig-manager-ww7sx 1/1 Running
+nvidia-operator-validator-l7btc 1/1 Running
+$ kubectl get crd | grep -E "gateway|inference"
+backendtlspolicies.gateway.networking.k8s.io
+gatewayclasses.gateway.networking.k8s.io
+gateways.gateway.networking.k8s.io
+grpcroutes.gateway.networking.k8s.io
+httproutes.gateway.networking.k8s.io
+inferencepools.inference.networking.k8s.io
+listenersets.gateway.networking.k8s.io
+referencegrants.gateway.networking.k8s.io
+tcproutes.gateway.networking.k8s.io
+tlsroutes.gateway.networking.k8s.io
+udproutes.gateway.networking.k8s.io
+$ kubectl get pods,inferencepool -n llm-d-sim
+NAME                                 READY   STATUS    RESTARTS   AGE
+pod/sim-decode-8569964f56-kc9wc      1/1     Running   0          27m
+pod/sim-decode-8569964f56-t5csk      1/1     Running   0          27m
+pod/sim-router-epp-846b57bd4-7nt25   2/2     Running   0          33m
+
+NAME                                                   AGE
+inferencepool.inference.networking.k8s.io/sim-router   33m
+$ helm list -A
+NAME NAMESPACE  
+gateway-api-crd kube-system gateway-api-crd-1.6.301 v1.6.3
+gpu-operator gpu-operator gpu-operator-v26.7.2 v26.7.2
+sim-router llm-d-sim llm-d-router-standalone-v1.0.0 v1.0.0

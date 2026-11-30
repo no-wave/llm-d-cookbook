@@ -1,0 +1,7 @@
+vendor/
+.model-cache/
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+workspace.tar.zst
+ws-2026*/

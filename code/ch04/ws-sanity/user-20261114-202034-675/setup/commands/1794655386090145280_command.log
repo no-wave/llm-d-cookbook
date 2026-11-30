@@ -1,0 +1,1 @@
+---> will execute: "kubectl --kubeconfig ./code/ch04/ws-sanity/user-20261114-202034-675/environment/context.ctx --context default delete pods -l llm-d-benchmark/ephemeral=true --field-selector=status.phase=Failed --namespace llm-d-bench"

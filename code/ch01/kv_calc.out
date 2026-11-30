@@ -1,0 +1,7 @@
+layers 64 q_heads 64 kv_heads 8 head_dim 128
+KV bytes/token (bf16 KV): 262,144 = 256 KiB
+FP8 weights on disk: 32.0 GiB
+one request (7200+1000 tokens): 2.00 GiB
+TP1: KV room ~97 GiB -> ~49 concurrent requests
+TP2: KV room ~226 GiB -> ~113 concurrent requests
+shared 6000-token prefix = 1.46 GiB per copy; 150 prefixes = 220 GiB

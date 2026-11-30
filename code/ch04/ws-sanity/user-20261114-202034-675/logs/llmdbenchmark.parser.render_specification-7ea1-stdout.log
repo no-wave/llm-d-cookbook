@@ -1,0 +1,13 @@
+2026-11-14 20:20:34,678 - DEBUG   - 🔍 Rendered Specification File
+ {
+  "base_dir": "./vendor/llm-d-benchmark",
+  "values_file": {
+    "path": "./vendor/llm-d-benchmark/config/templates/values/defaults.yaml"
+  },
+  "template_dir": {
+    "path": "./vendor/llm-d-benchmark/config/templates/jinja"
+  },
+  "scenario_file": {
+    "path": "./vendor/llm-d-benchmark/config/scenarios/guides/optimized-baseline.yaml"
+  }
+}

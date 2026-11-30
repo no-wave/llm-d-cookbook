@@ -1,0 +1,22 @@
+# 16장 — optimized-baseline 의 GPU vLLM 오버레이(우아한 종료 포함)에 책 공용 모델·캐시와 롤링 전략만 더한다.
+# 가이드 기본값: preStop sleep 15초, --shutdown-timeout=45, terminationGracePeriodSeconds 75.
+# 레플리카 둘(TP2 × 2)이 GPU 넷을 다 쓰므로 여분 GPU 가 없다. 기본 전략(25%/25%)은 replicas 2 에서
+# maxSurge 1 · maxUnavailable 0 으로 반올림되어 새 파드가 Pending 에 걸리므로 하나씩 내리고 올린다.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../../../vendor/llm-d/guides/optimized-baseline/modelserver/gpu/vllm/base
+components:
+  - ../../../components/qwen3-32b-fp8
+  - ../../../components/host-model-cache
+patches:
+  - target: {kind: Deployment}
+    patch: |-
+      - op: add
+        path: /spec/strategy
+        value:
+          type: RollingUpdate
+          rollingUpdate: {maxSurge: 0, maxUnavailable: 1}
+      - op: add
+        path: /spec/progressDeadlineSeconds
+        value: 3600

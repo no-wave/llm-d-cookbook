@@ -1,0 +1,94 @@
+router:
+  epp:
+    extProcPort: 9002
+    extraContainerPorts:
+    - containerPort: 5557
+      name: zmq
+      protocol: TCP
+    flags:
+      v: 2
+    image:
+      pullPolicy: Always
+      registry: ghcr.io/llm-d
+      repository: llm-d-router-endpoint-picker
+      tag: v1.0.0
+    pluginsConfigFile: optimized-baseline-plugins.yaml
+    pluginsCustomConfig:
+      optimized-baseline-plugins.yaml: |
+        apiVersion: llm-d.ai/v1alpha1
+        kind: EndpointPickerConfig
+        # Plugins run with their built-in defaults: the prefix-cache-affinity-filter's
+        # peakPrefillThroughput default (15928) is calibrated for this guide's reference
+        # setup (Qwen3-32B on H100 80 GB, TP=2). For other hardware/models, measure your
+        # own value with guides/recipes/router/calibration and set it on the filter.
+        plugins:
+        - type: approx-prefix-cache-producer
+        - type: inflight-load-producer
+        - type: prefix-cache-affinity-filter
+        - type: token-load-scorer
+        schedulingProfiles:
+        - name: default
+          plugins:
+          - pluginRef: prefix-cache-affinity-filter
+          - pluginRef: token-load-scorer
+    replicas: 1
+    resources:
+      limits:
+        memory: 16Gi
+      requests:
+        cpu: '4'
+        memory: 8Gi
+    volumeMounts: []
+    volumes: []
+  extraServicePorts:
+  - name: zmq
+    port: 5557
+    protocol: TCP
+    targetPort: 5557
+  - name: http
+    port: 80
+    protocol: TCP
+    targetPort: 8081
+  inferencePool:
+    failureMode: FailOpen
+  modelServers:
+    matchLabels:
+      llm-d.ai/guide: optimized-baseline
+    protocol: http
+    targetPorts:
+    - number: 8000
+  monitoring:
+    interval: 10s
+    prometheus:
+      auth:
+        enabled: true
+        secretName: inference-gateway-sa-metrics-reader-secret
+      enabled: true
+    secretName: inference-gateway-sa-metrics-reader-secret
+  proxy:
+    args:
+    - --service-node
+    - envoy-sidecar
+    - --log-level
+    - warn
+    - --concurrency
+    - '8'
+    - --drain-strategy
+    - immediate
+    - --drain-time-s
+    - '60'
+    - -c
+    - /etc/envoy/envoy.yaml
+    resources:
+      limits:
+        memory: 16Gi
+      requests:
+        cpu: '4'
+        memory: 8Gi
+  tokenizer:
+    enabled: false
+  tracing:
+    otelExporterEndpoint: http://localhost:4317
+    sampling:
+      sampler: parentbased_traceidratio
+      samplerArg: '0.1'

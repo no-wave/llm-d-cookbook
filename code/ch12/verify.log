@@ -1,0 +1,60 @@
+request 1: HTTP 200 0.981766s
+request 2: HTTP 200 0.242035s
+request 3: HTTP 200 0.241437s
+request 4: HTTP 200 0.238447s
+request 5: HTTP 200 0.237790s
+== prefill: pd-disagg-vllm-0-dec82879-prefill-5dd7494466-lx4cm  GPU 00000000:63:00.0 
+vllm:nixl_xfer_time_seconds_count 0.0
+vllm:nixl_xfer_time_seconds_sum 0.0
+vllm:nixl_bytes_transferred_count 0.0
+vllm:nixl_bytes_transferred_sum 0.0
+vllm:nixl_num_failed_transfers_total 0.0
+vllm:nixl_num_failed_transfers_created 1.7947673727934546e+09
+vllm:external_prefix_cache_hits_total 0.0
+vllm:prompt_tokens_total 0.0
+vllm:request_success_total 0.0
+vllm:request_success_total 0.0
+vllm:request_success_total 0.0
+vllm:request_success_total 0.0
+vllm:request_success_total 0.0
+2026-11-15 18:28:45 NIXL INFO    _api.py:285 Initialized NIXL agent: 114d946f-fc37-4bdb-8850-f9067991acf7
+(EngineCore pid=982) INFO 11-15 18:29:32 [factory.py:62] Creating v1 connector with name: NixlPullConnector and engine_id: c679e12e-06fa-45dc-9bc1-1959a2c02e73
+(EngineCore pid=982) INFO 11-15 18:29:32 [base_scheduler.py:104] Initializing NIXL Scheduler c679e12e-06fa-45dc-9bc1-1959a2c02e73
+== prefill: pd-disagg-vllm-0-dec82879-prefill-5dd7494466-zbrts  GPU 00000000:E6:00.0 
+vllm:nixl_xfer_time_seconds_count 0.0
+vllm:nixl_xfer_time_seconds_sum 0.0
+vllm:nixl_bytes_transferred_count 0.0
+vllm:nixl_bytes_transferred_sum 0.0
+vllm:nixl_num_failed_transfers_total 0.0
+vllm:nixl_num_failed_transfers_created 1.7947673727434602e+09
+vllm:external_prefix_cache_hits_total 0.0
+vllm:prompt_tokens_total 5455.0
+vllm:request_success_total 0.0
+vllm:request_success_total 5.0
+vllm:request_success_total 0.0
+vllm:request_success_total 0.0
+vllm:request_success_total 0.0
+2026-11-15 18:28:45 NIXL INFO    _api.py:285 Initialized NIXL agent: a1a7ec28-f961-48e3-abb3-0bff93b6dadf
+(EngineCore pid=984) INFO 11-15 18:29:32 [factory.py:62] Creating v1 connector with name: NixlPullConnector and engine_id: beee8feb-4515-47c5-8a29-0fa0a8090977
+(EngineCore pid=984) INFO 11-15 18:29:32 [base_scheduler.py:104] Initializing NIXL Scheduler beee8feb-4515-47c5-8a29-0fa0a8090977
+== decode: pd-disagg-vllm-0-dec82879-decode-64865d68d5-cnf87  GPU 00000000:03:00.0 00000000:85:00.0 
+vllm:nixl_xfer_time_seconds_count 10.0
+vllm:nixl_xfer_time_seconds_sum 1.483966
+vllm:nixl_bytes_transferred_count 10.0
+vllm:nixl_bytes_transferred_sum 4.36207616e+08
+vllm:nixl_num_failed_transfers_total 0.0
+vllm:nixl_num_failed_transfers_created 1.7947673920801423e+09
+vllm:external_prefix_cache_hits_total 1359.0
+vllm:prompt_tokens_total 5455.0
+vllm:request_success_total 0.0
+vllm:request_success_total 5.0
+vllm:request_success_total 0.0
+vllm:request_success_total 0.0
+vllm:request_success_total 0.0
+(EngineCore pid=1041) INFO 11-15 18:29:51 [base_scheduler.py:104] Initializing NIXL Scheduler 51e460cf-8930-4ad9-82c3-0ae8f790f81f
+(Worker_TP1 pid=1253) INFO 11-15 18:29:56 [base_worker.py:1114] NIXL compatibility check passed (hash: 95512c5c7598a39f8cbab0b9ab923af3a8f7aa0f2a2c3a8b32a92c2d3621fbf1)
+(Worker_TP0 pid=1252) INFO 11-15 18:29:56 [base_worker.py:1114] NIXL compatibility check passed (hash: 95512c5c7598a39f8cbab0b9ab923af3a8f7aa0f2a2c3a8b32a92c2d3621fbf1)
+0, 00000000:03:00.0
+1, 00000000:63:00.0
+2, 00000000:85:00.0
+3, 00000000:E6:00.0

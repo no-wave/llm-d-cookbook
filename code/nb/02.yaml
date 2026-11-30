@@ -1,0 +1,38 @@
+file: notebooks/02_LLM_D_Architecture.ipynb
+cwd: .
+timeout: 300
+cells:
+- md: '# 2장 llm-d 아키텍처와 구성 요소
+
+    3장에서 띄운 시뮬레이터 라우터(llm-d-sim 네임스페이스)를 읽기만 한다. GPU 가 필요 없다.
+
+    절 목록: 2.1 llm-d 의 위치와 v1.0 의 구성 · 2.2 요청 경로와 두 가지 배포 모드 · 2.3 추론 풀과 추론 목표 · 2.4 엔드포인트 선택기의 플러그인 구조 · 2.5 데이터 평면의 구성 요소 · 2.6 검증 경로의 지도
+
+    '
+- md: '## 2.2 요청 경로와 두 가지 배포 모드'
+- code: '%%bash
+
+    helm get manifest sim-router -n llm-d-sim > code/ch02/router-manifest.yaml
+
+    grep -E "^kind:" code/ch02/router-manifest.yaml | sort | uniq -c
+
+    '
+- code: '%%bash
+
+    yq -M ''select(.kind=="Deployment")'' code/ch02/router-manifest.yaml | yq -M ''.spec.template.spec.containers[] | {"name":.name,"ports":[.ports[].containerPort]}''
+
+    yq -M ''select(.kind=="Service")'' code/ch02/router-manifest.yaml | yq -M -o json -I0 ''{"n":.metadata.name,"p":.spec.ports}''
+
+    '
+- md: '## 2.3 추론 풀과 추론 목표'
+- code: '%%bash
+
+    yq -M ''select(.kind=="InferencePool") | .spec'' code/ch02/router-manifest.yaml
+
+    '
+- md: '## 2.4 엔드포인트 선택기의 플러그인 구조'
+- code: '%%bash
+
+    yq -M ''.router.epp.pluginsCustomConfig."optimized-baseline-plugins.yaml"'' vendor/llm-d/guides/optimized-baseline/router/optimized-baseline.values.yaml
+
+    '

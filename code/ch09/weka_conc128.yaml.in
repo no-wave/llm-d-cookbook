@@ -1,0 +1,45 @@
+# 9장 — 가이드 실험(experiments/turn-priority-fairness.yaml)의 conc128 처리를 한 파일로 옮겼다.
+# 단계·요청 제한 시간은 가이드 실험과 같은 9000초다.
+load:
+  type: trace_session_replay
+  stages:
+    - concurrent_sessions: 128
+      num_sessions: 200
+      timeout: 9000
+  worker_max_concurrency: 10000
+  request_timeout: 9000
+  base_seed: 42
+api:
+  type: chat
+  streaming: true
+  session_id_header_key: x-llm-d-inference-fairness-id
+  headers:
+    x-llm-d-inference-objective: agentic-sessions
+server:
+  type: vllm
+  model_name: REPLACE_ENV_LLMDBENCH_DEPLOY_CURRENT_MODEL
+  base_url: REPLACE_ENV_LLMDBENCH_HARNESS_STACK_ENDPOINT_URL
+  ignore_eos: true
+tokenizer:
+  pretrained_model_name_or_path: REPLACE_ENV_LLMDBENCH_DEPLOY_CURRENT_MODEL
+data:
+  type: weka_trace_replay
+  weka_trace_replay:
+    hf_dataset_path: "semianalysisai/cc-traces-weka-with-subagents-051926"
+    # Max entries: 219
+    num_dataset_entries: 200
+    skip_invalid_files: true
+    use_static_model: true
+    static_model_name: REPLACE_ENV_LLMDBENCH_DEPLOY_CURRENT_MODEL
+    default_block_size: 64
+    trace_idle_gap_cap_seconds: 1.0
+    bad_tool_call_handling: use_recorded
+    predecessor_wait_timeout_sec: 0
+report:
+  request_lifecycle:
+    summary: true
+    per_stage: true
+    per_request: true
+storage:
+  local_storage:
+    path: /workspace

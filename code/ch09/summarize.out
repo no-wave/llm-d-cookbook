@@ -1,0 +1,12 @@
+                            turn        fcfs
+requests served             1444        1284
+failures                       0           1
+harness seconds             9396        9391
+latency p50 (s)            923.0       960.2
+latency p90 (s)           1237.0      1238.3
+TTFT p50 (s)               813.5       836.9
+TPOT p50 (ms)                330         384
+input tokens mean          61053       63384
+output tokens mean           498         474
+output tok/s                  77          65
+total tok/s                 9459        8724

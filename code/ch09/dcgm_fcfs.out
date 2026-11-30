@@ -1,0 +1,7 @@
+# FCFS 갈래(11-16 08:25~10:50) 평균, GPU 0~3
+GR_ENGINE_ACTIVE   0.82  1.00  0.82  0.82
+PIPE_TENSOR_ACTIVE 0.15  0.15  0.15  0.15
+DRAM_ACTIVE        0.07  0.07  0.07  0.07
+PCIE_TX  GB/s      7.6   7.6   7.6   7.6
+PCIE_RX  GB/s      6.4   6.6   6.4   6.4
+POWER    W         278   272   275   272

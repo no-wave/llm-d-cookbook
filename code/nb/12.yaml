@@ -1,0 +1,69 @@
+file: notebooks/12_PD_Disaggregation.ipynb
+cwd: .
+timeout: 900
+cells:
+- md: |
+    # 12장 프리필·디코드 분리 서빙
+    LWS 설치·배포·검증·보정·벤치(GPU 4장, 벤치 한 번에 두 시간 남짓)는 RUN_GPU=1 일 때만 code/ch12/run.sh 로 다시 돌린다.
+    기본값에서는 저장된 기록(verify*.log, calibration_*.log, goodput_*.out)을 보여 주고, 저장된 벤치 보고서로 비교 표와 그래프를 다시 만든다.
+- md: '## 12.3 NIXL 과 KV 전송 비용'
+- code: |
+    b_kv, r = 256 * 1024, 4.0              # 토큰당 KV 바이트(Qwen3-32B, BF16 KV), 5장 무릎 근처 요청률(/s)
+    for name, n_in in (("프롬프트 전체", 7200), ("질문 부분만", 1200)):
+        S = n_in * b_kv
+        print(f"{name:8} S_KV = {S / 2**30:.2f} GiB   B_need = {r * S / 2**30:.2f} GiB/s")
+- md: '## 12.6 pd-disaggregation 의 배포와 검증'
+- code: |
+    %%bash
+    cd code/ch12
+    ~/.local/bin/kustomize build 2p1d | grep -E 'replicas|tensor-parallel|image:|nvidia.com/gpu'
+- code: |
+    %%bash
+    if [ "${RUN_GPU:-0}" = 1 ]; then
+      cd code/ch12; ./run.sh lws; ./run.sh deploy 2p1d
+      kubectl get leaderworkerset -n llm-d-pd-disaggregation -l disaggregatedset.x-k8s.io/name=pd-disagg-vllm
+      ./run.sh verify | tee verify.log; cd -
+    fi
+    grep -vE '^$' code/ch12/verify.log | cut -c1-140
+- md: '## 12.7 집적 서빙 대비 실측'
+- code: |
+    %%bash
+    if [ "${RUN_GPU:-0}" = 1 ]; then cd code/ch12; ./run.sh calibrate; cp calibration.log calibration_2p1d.log; cd -; fi
+    grep peakPrefillThroughput code/ch12/calibration_2p1d.log
+- code: |
+    %%bash
+    # 2P1D 는 단축 사다리(앞 8단계)로 건다. 12단계 전체 사다리는 하네스 시한을 넘겼다.
+    if [ "${RUN_GPU:-0}" = 1 ]; then
+      cd code/ch12; WORKLOAD=h100_knee_short.yaml.in ./run.sh bench 2p1d-calibrated 1441; cd -
+      code/post.sh ch12 2p1d-calibrated          # 요청별 CSV 와 굿풋 표 → code/ch12/goodput_2p1d-calibrated.out
+    fi
+    cat code/ch12/goodput_2p1d-calibrated.out
+- code: |
+    %%bash
+    MPLBACKEND=Agg python3 code/compare.py --out figures/nb/ch12_knee.png \
+      "H200x4 aggregated (ch05)=code/ch05/calibrated/results" \
+      "H200x4 P/D 2P1D=code/ch12/2p1d-calibrated/results" "H200x4 P/D 1P3D=code/ch12/1p3d-calibrated/results" \
+      | sed -n '/P\/D 2P1D/,$p'
+- code: |
+    from IPython.display import Image
+    Image("figures/nb/ch12_knee.png", width=720)
+- code: |
+    %%bash
+    # 1P3D: 2P1D 를 내리고 같은 절차로 배포·검증·보정·벤치(전체 사다리)
+    if [ "${RUN_GPU:-0}" = 1 ]; then
+      cd code/ch12; ./run.sh teardown 2p1d; ./run.sh deploy 1p3d; ./run.sh verify | tee verify_1p3d.log
+      ./run.sh calibrate; cp calibration.log calibration_1p3d.log; cd -
+    fi
+    grep -vE '^$' code/ch12/verify_1p3d.log | cut -c1-140
+    grep peakPrefillThroughput code/ch12/calibration_1p3d.log
+- code: |
+    %%bash
+    if [ "${RUN_GPU:-0}" = 1 ]; then
+      cd code/ch12; ./run.sh bench 1p3d-calibrated 1476; cd -
+      code/post.sh ch12 1p3d-calibrated
+    fi
+    cat code/ch12/goodput_1p3d-calibrated.out
+- code: |
+    %%bash
+    if [ "${RUN_GPU:-0}" = 1 ]; then code/ch12/run.sh teardown 1p3d; fi
+    echo "teardown: RUN_GPU=${RUN_GPU:-0}"

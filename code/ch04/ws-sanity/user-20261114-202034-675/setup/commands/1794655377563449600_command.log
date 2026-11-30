@@ -1,0 +1,1 @@
+---> will execute: "kubectl --kubeconfig ./code/ch04/ws-sanity/user-20261114-202034-675/environment/context.ctx --context default create role inference-perf-runner-role --verb=get,list --resource=configmaps,pods,pods/log --namespace llm-d-bench"

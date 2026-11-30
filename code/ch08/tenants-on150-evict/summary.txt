@@ -1,0 +1,4 @@
+tenant      sent    ok  other   ttft50   ttft90   ttft99   e2e50
+tenant-a    1819  1816      3     1468     6592     8544    97.5
+tenant-b    1788   819    969    14583    49825    60193    27.5
+non-ok: tenant-a/URLError=3, tenant-b/http429=969

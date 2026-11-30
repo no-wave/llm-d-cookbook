@@ -1,0 +1,10 @@
+# 책 공용 — Prism H100 nightly 와 같은 모델(Qwen3-32B-FP8)로 바꾼다. TP2 × 2 레플리카는 그대로 둔다.
+# llm-d.ai/model 레이블은 selector 에 묶여 있어 바꾸지 않는다(가이드 값 Qwen3-32B 유지).
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+patches:
+  - target: {kind: Deployment}
+    patch: |-
+      - op: replace
+        path: /spec/template/spec/containers/0/args/0
+        value: Qwen/Qwen3-32B-FP8

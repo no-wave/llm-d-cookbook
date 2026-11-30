@@ -1,0 +1,12 @@
+# 15장 — 다중 테넌트 비동기 가이드의 모델 서버 오버레이(optimized-baseline GPU vLLM 을 async-multitenant 로 다시 레이블)를 쓰고
+# 책 공용 컴포넌트로 FP8 모델과 호스트 모델 캐시를 더한다. 가이드는 레플리카 1개(TP2)지만 이 책은 GPU 4장을 모두 쓰도록 2개로 둔다.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../../vendor/llm-d/guides/batch-serving/asynchronous-processing/multitenant/modelserver/gpu/vllm/base
+components:
+  - ../../components/qwen3-32b-fp8
+  - ../../components/host-model-cache
+replicas:
+  - name: async-multitenant-optimized-baseline-nvidia-gpu-vllm-decode
+    count: 2

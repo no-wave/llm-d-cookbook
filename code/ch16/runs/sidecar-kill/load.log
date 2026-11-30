@@ -1,0 +1,8 @@
+start 07:28:40 qps=1.0 duration=600.0s max_tokens=300
+sent 600  ConnectionRefusedError=23  ok=577
+non-ok by start time (s from event, 10 s bins):
+     +10s  ConnectionRefusedError 10
+     +20s  ConnectionRefusedError 10
+     +30s  ConnectionRefusedError 3
+first non-ok +10.1s  last non-ok +32.1s
+ttft ms p50 89  p99 95  max 98

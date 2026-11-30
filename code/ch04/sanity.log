@@ -1,0 +1,168 @@
+2026-11-14 20:20:34,675 - INFO    - Specification resolved: guides/optimized-baseline to ./vendor/llm-d-benchmark/config/specification/guides/optimized-baseline.yaml.j2
+2026-11-14 20:20:34,675 - INFO    - Using Package: "llmdbenchmark:1.0.0" found at https://github.com/llm-d/llm-d-benchmark
+2026-11-14 20:20:34,675 - INFO    - ✅ Created Workspace: "./code/ch04/ws-sanity"
+2026-11-14 20:20:34,676 - INFO    - ✅ Created llmdbenchmark instance in workspace: "./code/ch04/ws-sanity/user-20261114-202034-675"
+
+
+2026-11-14 20:20:36,444 - WARNING - ⚠️ CLI --models override (Qwen/Qwen3-32B) will not propagate into decode.vllm.customCommand. Update the customCommand in your scenario to match, or remove customCommand to use the auto-generated command.
+2026-11-14 20:20:38,248 - INFO    - ✅ Plan rendered: 38 manifest(s) across 1 stack(s) -> ./code/ch04/ws-sanity/user-20261114-202034-675/plan
+2026-11-14 20:20:38,248 - INFO    - 📝 Per-file render detail suppressed (--no-quiet-plan or -v to show; always recorded in ./code/ch04/ws-sanity/user-20261114-202034-675/logs)
+2026-11-14 20:20:38,307 - INFO    - Auto-detected deploy method(s) from plan: modelservice
+2026-11-14 20:20:38,637 - INFO    - Extracted current kubeconfig context context.ctx
+2026-11-14 20:20:38,637 - INFO    - Using kubeconfig: ./code/ch04/ws-sanity/user-20261114-202034-675/environment/context.ctx
+
+
+2026-11-14 20:20:38,709 - INFO    - 📋 Executing 4 global step(s)...
+
+
+2026-11-14 20:20:38,709 - INFO    - >> [00] Validate cluster and run-phase prerequisites
+
+
+2026-11-14 20:20:38,709 - INFO    -     | Starting benchmark run phase
+2026-11-14 20:20:38,709 - INFO    -     | Output destination: local (./code/ch04/ws-sanity/user-20261114-202034-675/results)
+2026-11-14 20:20:38,709 - INFO    - ✅ [00] Completed: run_preflight
+2026-11-14 20:20:38,709 - INFO    - >> [01] Clean up leftover harness pods from previous run
+2026-11-14 20:20:38,733 - INFO    -     | Cleaning up previous harness pods (label=llmdbench-harness-launcher, ns=llm-d-bench)...
+2026-11-14 20:20:38,815 - INFO    - ✅ [01] Completed: run_cleanup_previous
+2026-11-14 20:20:38,815 - INFO    - >> [02] Prepare harness namespace (PVC + data-access pod in PVC mode)
+2026-11-14 20:20:38,916 - INFO    -     | HF token not configured -- skipping secret creation
+2026-11-14 20:20:38,917 - INFO    -     | 🚚 Creating configmap with preprocess scripts...
+2026-11-14 20:20:39,156 - INFO    -     | 📦 ConfigMap "llm-d-benchmark-preprocesses" created in ns/llm-d-bench with 7 file(s):
+2026-11-14 20:20:39,156 - INFO    -     |     │ benchmark_nixl.py (24.7 KB)
+2026-11-14 20:20:39,156 - INFO    -     |     │ gemini-arp-fix.sh (1.5 KB)
+2026-11-14 20:20:39,156 - INFO    -     |     │ install_nsys.sh (0.3 KB)
+2026-11-14 20:20:39,156 - INFO    -     |     │ set_llmdbench_environment.py (41.0 KB)
+2026-11-14 20:20:39,156 - INFO    -     |     │ show_gids.sh (2.1 KB)
+2026-11-14 20:20:39,156 - INFO    -     |     │ standalone-preprocess.py (7.1 KB)
+2026-11-14 20:20:39,156 - INFO    -     |     │ standalone-preprocess.sh (3.3 KB)
+2026-11-14 20:20:39,239 - INFO    -     | PVC 'workload-pvc' already exists (200Gi) with enough capacity for requested 20Gi — reusing
+2026-11-14 20:20:39,239 - INFO    -     | Using existing workload PVC 'workload-pvc'
+2026-11-14 20:20:39,389 - INFO    -     | ⏭️  workload PVC "workload-pvc": StorageClass uses WaitForFirstConsumer -- PVC will bind when its consumer pod schedules; skipping bind wait.
+2026-11-14 20:20:39,646 - INFO    -     | PVC bind wait was skipped (WaitForFirstConsumer) -- extending data-access pod wait to 360s (120s + 240s unspent bind budget)
+  ⏳ [00:00/06:00] harness data-access pod: [░░░░░░░░░░░░░░░░░░░░] 0/1 | access-to-harness-data-workloa:Pending[2K  ⏳ [00:05/06:00] harness data-access pod: [░░░░░░░░░░░░░░░░░░░░] 0/1 | access-to-harness-data-workloa:Pending[2K  ⏳ [00:10/06:00] harness data-access pod: [░░░░░░░░░░░░░░░░░░░░] 0/1 | access-to-harness-data-workloa:ContainerCreating[2K  ⏳ [00:15/06:00] harness data-access pod: [░░░░░░░░░░░░░░░░░░░░] 0/1 | access-to-harness-data-workloa:ContainerCreating[2K  ⏳ [00:20/06:00] harness data-access pod: [░░░░░░░░░░░░░░░░░░░░] 0/1 | access-to-harness-data-workloa:ContainerCreating[2K  ⏳ [00:25/06:00] harness data-access pod: [░░░░░░░░░░░░░░░░░░░░] 0/1 | access-to-harness-data-workloa:ContainerCreating[2K  ⏳ [00:30/06:00] harness data-access pod: [░░░░░░░░░░░░░░░░░░░░] 0/1 | access-to-harness-data-workloa:ContainerCreating[2K  ⏳ [00:35/06:00] harness data-access pod: [░░░░░░░░░░░░░░░░░░░░] 0/1 | access-to-harness-data-workloa:ContainerCreating[2K  ⏳ [00:40/06:00] harness data-access pod: [░░░░░░░░░░░░░░░░░░░░] 0/1 | access-to-harness-data-workloa:ContainerCreating[2K  ⏳ [00:45/06:00] harness data-access pod: [░░░░░░░░░░░░░░░░░░░░] 0/1 | access-to-harness-data-workloa:ContainerCreating[2K  ⏳ [00:50/06:00] harness data-access pod: [░░░░░░░░░░░░░░░░░░░░] 0/1 | access-to-harness-data-workloa:ContainerCreating[2K  ⏳ [00:55/06:00] harness data-access pod: [░░░░░░░░░░░░░░░░░░░░] 0/1 | access-to-harness-data-workloa:ContainerCreating[2K  ⏳ [01:01/06:00] harness data-access pod: [░░░░░░░░░░░░░░░░░░░░] 0/1 | access-to-harness-data-workloa:ContainerCreating[2K  ⏳ [01:06/06:00] harness data-access pod: [░░░░░░░░░░░░░░░░░░░░] 0/1 | access-to-harness-data-workloa:ContainerCreating[2K  ⏳ [01:11/06:00] harness data-access pod: [░░░░░░░░░░░░░░░░░░░░] 0/1 | access-to-harness-data-workloa:ContainerCreating[2K  ⏳ [01:16/06:00] harness data-access pod: [░░░░░░░░░░░░░░░░░░░░] 0/1 | access-to-harness-data-workloa:ContainerCreating[2K  ⏳ [01:21/06:00] harness data-access pod: [░░░░░░░░░░░░░░░░░░░░] 0/1 | access-to-harness-data-workloa:ContainerCreating[2K  ⏳ [01:26/06:00] harness data-access pod: [░░░░░░░░░░░░░░░░░░░░] 0/1 | access-to-harness-data-workloa:ContainerCreating[2K  ⏳ [01:31/06:00] harness data-access pod: [░░░░░░░░░░░░░░░░░░░░] 0/1 | access-to-harness-data-workloa:ContainerCreating[2K  ⏳ [01:36/06:00] harness data-access pod: [░░░░░░░░░░░░░░░░░░░░] 0/1 | access-to-harness-data-workloa:ContainerCreating[2K  ⏳ [01:41/06:00] harness data-access pod: [░░░░░░░░░░░░░░░░░░░░] 0/1 | access-to-harness-data-workloa:ContainerCreating[2K  ⏳ [01:46/06:00] harness data-access pod: [░░░░░░░░░░░░░░░░░░░░] 0/1 | access-to-harness-data-workloa:ContainerCreating[2K  ⏳ [01:51/06:00] harness data-access pod: [░░░░░░░░░░░░░░░░░░░░] 0/1 | access-to-harness-data-workloa:ContainerCreating[2K  ⏳ [01:56/06:00] harness data-access pod: [░░░░░░░░░░░░░░░░░░░░] 0/1 | access-to-harness-data-workloa:ContainerCreating[2K  ⏳ [02:02/06:00] harness data-access pod: [░░░░░░░░░░░░░░░░░░░░] 0/1 | access-to-harness-data-workloa:ContainerCreating[2K  ⏳ [02:07/06:00] harness data-access pod: [░░░░░░░░░░░░░░░░░░░░] 0/1 | access-to-harness-data-workloa:ContainerCreating[2K  ⏳ [02:12/06:00] harness data-access pod: [░░░░░░░░░░░░░░░░░░░░] 0/1 | access-to-harness-data-workloa:ContainerCreating[2K  ⏳ [02:17/06:00] harness data-access pod: [████████████████████] 1/1 | access-to-harness-data-workloa:Ready[2K2026-11-14 20:22:57,088 - INFO    -     | ✅ harness data-access pod: 1/1 Ready (02:17)
+2026-11-14 20:22:57,089 - INFO    - ✅ [02] Completed: harness_namespace
+2026-11-14 20:22:57,112 - INFO    - >> [02] Deploy persistent llm-d-prism dashboard
+2026-11-14 20:22:57,288 - ERROR   - ❌     | Command failed: "kubectl --kubeconfig ./code/ch04/ws-sanity/user-20261114-202034-675/environment/context.ctx --context default apply -f ./code/ch04/ws-sanity/user-20261114-202034-675/plan/optimized-baseline/01_pvc_workload-pvc.yaml --namespace llm-d-bench"
+2026-11-14 20:22:57,288 - ERROR   - ❌     | stderr: The PersistentVolumeClaim "workload-pvc" is invalid: 
+* spec: Forbidden: spec is immutable after creation except resources.requests and volumeAttributesClassName for bound claims
+@@ -1,6 +1,6 @@
+ {
+  "AccessModes": [
+-  "ReadWriteOnce"
++  "ReadWriteMany"
+  ],
+  "Selector": null,
+  "Resources": {
+@@ -10,7 +10,7 @@
+   }
+  },
+  "VolumeName": "pvc-fb7ee12e-b95d-4d72-a640-b3a7ce7cb644",
+- "StorageClassName": "local-path",
++ "StorageClassName": null,
+  "VolumeMode": "Filesystem",
+  "DataSource": null,
+2026-11-14 20:22:57,288 - WARNING - ⚠️     | Could not ensure workload PVC (non-fatal): The PersistentVolumeClaim "workload-pvc" is invalid: 
+* spec: Forbidden: spec is immutable after creation except resources.requests and volumeAttributesClassName for bound claims
+@@ -1,6 +1,6 @@
+ {
+  "AccessModes": [
+-  "ReadWriteOnce"
++  "ReadWriteMany"
+  ],
+  "Selector": null,
+  "Resources": {
+@@ -10,7 +10,7 @@
+   }
+  },
+  "VolumeName": "pvc-fb7ee12e-b95d-4d72-a640-b3a7ce7cb644",
+- "StorageClassName": "local-path",
++ "StorageClassName": null,
+  "VolumeMode": "Filesystem",
+  "DataSource": null,
+  "DataSourceRef": null,
+
+* spec.resources.requests.storage: Forbidden: field can not be less than status.capacity
+
+2026-11-14 20:22:57,289 - INFO    - ✅ [02] Completed: deploy_prism
+
+
+2026-11-14 20:22:57,289 - INFO    - 📋 Executing 10 per-stack step(s) across 1 stack(s) (max parallel: 1)...
+
+
+2026-11-14 20:22:57,289 - INFO    - Stack 'optimized-baseline': starting 10 step(s)...
+2026-11-14 20:22:57,289 - INFO    - >> [02] Stack 'optimized-baseline': Wait for FMA launcher pool to warm up
+2026-11-14 20:22:57,313 - INFO    - ✅ [02] Stack 'optimized-baseline': Completed: fma_warmup
+2026-11-14 20:22:57,313 - INFO    - >> [03] Stack 'optimized-baseline': Detect model serving endpoint
+2026-11-14 20:22:57,313 - INFO    -     | Using explicit endpoint URL: http://sim-router-epp.llm-d-sim.svc.cluster.local:80 (stack_type=llm-d)
+2026-11-14 20:22:57,313 - INFO    - ✅ [03] Stack 'optimized-baseline': Completed: detect_endpoint
+2026-11-14 20:22:57,313 - INFO    - >> [04] Stack 'optimized-baseline': Verify model is served at endpoint
+2026-11-14 20:22:57,336 - INFO    -     | Verifying model 'Qwen/Qwen3-32B' at http://sim-router-epp.llm-d-sim.svc.cluster.local:80...
+2026-11-14 20:22:57,412 - INFO    -     | ServiceAccount 'inference-perf-runner' not found, auto-creating it...
+2026-11-14 20:22:57,563 - INFO    -     | RBAC Role 'inference-perf-runner-role' missing for ServiceAccount 'inference-perf-runner', auto-creating it...
+2026-11-14 20:23:06,173 - INFO    -     | Model 'Qwen/Qwen3-32B' verified at http://sim-router-epp.llm-d-sim.svc.cluster.local:80
+2026-11-14 20:23:06,173 - INFO    - ✅ [04] Stack 'optimized-baseline': Completed: verify_model
+2026-11-14 20:23:06,173 - INFO    - >> [05] Stack 'optimized-baseline': Render workload profile templates
+2026-11-14 20:23:06,197 - INFO    -     | Rendered profile: sanity_random.yaml
+2026-11-14 20:23:06,197 - INFO    -     | Profiles rendered to ./code/ch04/ws-sanity/user-20261114-202034-675/workload/profiles/inference-perf
+2026-11-14 20:23:06,197 - INFO    - ✅ [05] Stack 'optimized-baseline': Completed: render_profiles
+2026-11-14 20:23:06,197 - INFO    - >> [06] Stack 'optimized-baseline': Create profile and harness-scripts ConfigMaps
+2026-11-14 20:23:06,221 - INFO    -     | Creating ConfigMap 'inference-perf-profiles' with 3 profile(s) in ns=llm-d-bench...
+2026-11-14 20:23:06,406 - INFO    -     | ConfigMap 'inference-perf-profiles' created with 3 profile(s)
+2026-11-14 20:23:06,407 - INFO    -     | Creating ConfigMap 'llmdbench-harness-scripts' with 28 harness script(s) in ns=llm-d-bench...
+2026-11-14 20:23:06,629 - INFO    -     | ConfigMap 'llmdbench-harness-scripts' created with 28 script(s)
+2026-11-14 20:23:06,629 - INFO    - ✅ [06] Stack 'optimized-baseline': Completed: create_profile_configmap
+2026-11-14 20:23:06,629 - INFO    - >> [07] Stack 'optimized-baseline': Deploy harness pod(s) for benchmark execution
+2026-11-14 20:23:06,629 - WARNING - ⚠️     | Cluster platform type could not be identified (detection in step 00 matched none of OpenShift/GKE/Kind/Minikube); LLMDBENCH_CLUSTER_TYPE will be set to 'unrecognized' in the harness pod.
+2026-11-14 20:23:06,654 - INFO    -     | Running 1 treatment(s) x 1 parallel pod(s) for 'inference-perf' (1 group(s), sequential)...
+2026-11-14 20:23:06,654 - INFO    -     | --- Group 1/1 default (sequential) ---
+2026-11-14 20:23:06,654 - INFO    - 🚀     | [1/1] Treatment 'default': deploying 1 pod(s)...
+2026-11-14 20:23:06,805 - INFO    -     | Deployed pod 'inference-perf-x36d72lc' (experiment=inference-perf-1794655386-ko4ck3, parallel=1/1)
+2026-11-14 20:23:06,805 - INFO    -     | Waiting for pods (selector=app=llmdbench-harness-launcher,llmdbench.ai/treatment=ko4ck3,llmdbench.ai/role!=summary) to start (timeout=3600s)...
+2026-11-14 20:23:11,993 - INFO    -     | All pods are running
+2026-11-14 20:23:11,993 - INFO    -     | Waiting for pods (selector=app=llmdbench-harness-launcher,llmdbench.ai/treatment=ko4ck3,llmdbench.ai/role!=summary) to complete (timeout=3600s)...
+2026-11-14 20:24:02,992 - INFO    -     | All pods completed successfully
+2026-11-14 20:24:03,396 - INFO    -     | Collecting results for 1 dir(s): inference-perf-1794655386-ko4ck3_1
+2026-11-14 20:24:03,485 - INFO    -     | Collected 4 file(s) for inference-perf-1794655386-ko4ck3_1
+2026-11-14 20:24:03,562 - INFO    -     | Deleted pod 'inference-perf-x36d72lc'
+2026-11-14 20:24:03,562 - INFO    - ✅     | [1/1] Treatment 'default' complete (56s)
+2026-11-14 20:24:03,562 - INFO    - ✅ [07] Stack 'optimized-baseline': Completed: deploy_harness
+2026-11-14 20:24:03,562 - INFO    - -- [07] Stack 'optimized-baseline': deploy_harness_local
+2026-11-14 20:24:03,562 - INFO    - >> [08] Stack 'optimized-baseline': Wait for harness pod(s) to complete
+2026-11-14 20:24:03,562 - INFO    - ✅ [08] Stack 'optimized-baseline': Completed: wait_completion
+2026-11-14 20:24:03,562 - INFO    - -- [09] Stack 'optimized-baseline': collect_results
+2026-11-14 20:24:03,562 - INFO    - >> [09] Stack 'optimized-baseline': Capture WVA HPA/ScaledObject/Deployment state and controller logs
+2026-11-14 20:24:03,587 - INFO    - ✅ [09] Stack 'optimized-baseline': Completed: capture_cluster_state
+
+
+2026-11-14 20:24:03,587 - INFO    - 📋 Executing 3 global step(s)...
+
+
+2026-11-14 20:24:03,587 - INFO    - -- [10] Skipping: upload_results (Upload results to cloud storage)
+2026-11-14 20:24:03,587 - INFO    - >> [11] Clean up harness pods and ConfigMaps
+2026-11-14 20:24:03,610 - INFO    -     | Cleaning up harness resources in ns=llm-d-bench...
+2026-11-14 20:24:03,685 - INFO    -     | Harness pods deleted
+2026-11-14 20:24:03,767 - INFO    -     | ConfigMap 'inference-perf-profiles' deleted
+2026-11-14 20:24:03,853 - INFO    -     | ConfigMap 'llmdbench-harness-scripts' deleted
+2026-11-14 20:24:03,853 - INFO    - ✅ [11] Completed: run_cleanup_post
+2026-11-14 20:24:03,853 - INFO    - >> [12] Build missing benchmark reports on the driver
+2026-11-14 20:24:03,853 - INFO    -     | inference-perf-1794655386-ko4ck3_1: using in-pod analysis
+2026-11-14 20:24:03,854 - INFO    - ✅ [12] Completed: analyze_results
+
+
+2026-11-14 20:24:03,878 - INFO    - ============================================================
+2026-11-14 20:24:03,878 - INFO    - BENCHMARK RUN SUMMARY
+2026-11-14 20:24:03,878 - INFO    - ============================================================
+2026-11-14 20:24:03,878 - INFO    -   Harness:       inference-perf
+2026-11-14 20:24:03,878 - INFO    -   Workload:      sanity_random.yaml
+2026-11-14 20:24:03,878 - INFO    -   Model:         Qwen/Qwen3-32B
+2026-11-14 20:24:03,878 - INFO    -   Namespace:     llm-d-bench
+2026-11-14 20:24:03,878 - INFO    -   Mode:          run-only
+2026-11-14 20:24:03,878 - INFO    -   Parallelism:   1
+2026-11-14 20:24:03,878 - INFO    -   Treatments:    1
+2026-11-14 20:24:03,878 - INFO    -     - inference-perf-1794655386-ko4ck3
+2026-11-14 20:24:03,878 - INFO    -       [1/1] inference-perf-1794655386-ko4ck3_1 (4 files)
+2026-11-14 20:24:03,878 - INFO    -   Local results:  ./code/ch04/ws-sanity/user-20261114-202034-675/results
+2026-11-14 20:24:03,878 - INFO    -   PVC results:   kubectl exec -n llm-d-bench $(kubectl get pod -n llm-d-bench -l role=llm-d-benchmark-data-access -o jsonpath='{.items[0].metadata.name}') -- ls /requests/
+2026-11-14 20:24:03,959 - INFO    - ============================================================
+2026-11-14 20:24:03,959 - INFO    - ✅ Run complete (mode=run-only, harness=inference-perf).
+2026-11-14 20:24:04,152 - INFO    - Run parameters stored in configmap/llm-d-benchmark-run-parameters (key=run-20261114T112403Z) in ns/llm-d-bench

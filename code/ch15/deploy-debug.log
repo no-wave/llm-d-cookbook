@@ -1,0 +1,83 @@
+namespace/llm-d-batch unchanged
+secret/llm-d-hf-token unchanged
+Warning: llm-d.ai/v1alpha2 InferenceObjective is deprecated; use llm-d.ai/v1
+inferenceobjective.llm-d.ai/overflow-async created
+inferenceobjective.llm-d.ai/overflow-batch created
+inferenceobjective.llm-d.ai/overflow-interactive created
+inferenceobjective.llm-d.ai/reserved-async created
+inferenceobjective.llm-d.ai/reserved-batch created
+inferenceobjective.llm-d.ai/reserved-interactive created
+Release "llm-d-router" does not exist. Installing it now.
+Pulled: ghcr.io/llm-d/charts/llm-d-router-standalone:v1.0.0
+Digest: sha256:c1d1af55382ef1097188d188070385c6de02b771f34681678e658a59e975024c
+NAME: llm-d-router
+LAST DEPLOYED: Mon Nov 16 21:49:09 2026
+NAMESPACE: llm-d-batch
+STATUS: deployed
+REVISION: 1
+TEST SUITE: None
+deployment.apps/llm-d-router-epp restarted
+Waiting for deployment "llm-d-router-epp" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "llm-d-router-epp" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "llm-d-router-epp" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "llm-d-router-epp" rollout to finish: 0 of 1 updated replicas are available...
+deployment "llm-d-router-epp" successfully rolled out
+serviceaccount/async-multitenant-optimized-baseline-nvidia-gpu-vllm-sa created
+deployment.apps/async-multitenant-optimized-baseline-nvidia-gpu-vllm-decode created
+service/redis created
+deployment.apps/redis created
+service/postgresql created
+persistentvolumeclaim/batch-gateway-pvc created
+persistentvolumeclaim/postgres-data created
+deployment.apps/postgresql created
+Waiting for deployment "redis" rollout to finish: 0 of 1 updated replicas are available...
+deployment "redis" successfully rolled out
+Waiting for deployment "postgresql" rollout to finish: 0 of 1 updated replicas are available...
+deployment "postgresql" successfully rolled out
+secret/batch-gateway-secrets unchanged
+Release "batch-gateway" does not exist. Installing it now.
+Pulled: ghcr.io/llm-d/charts/batch-gateway:1.0.0
+Digest: sha256:a3520cfdeef5c00a3e139c36af2468fbf402d2e4e08f9ef5dd25cff24bcc2535
+NAME: batch-gateway
+LAST DEPLOYED: Mon Nov 16 21:50:01 2026
+NAMESPACE: llm-d-batch
+STATUS: deployed
+REVISION: 1
+TEST SUITE: None
+Release "llm-d-async" does not exist. Installing it now.
+Pulled: ghcr.io/llm-d/charts/llm-d-async:v1.0.0
+Digest: sha256:4b35f31bc59e963658dd92ed377d819cf77d83a0980b791bea08c198453f9d8f
+NAME: llm-d-async
+LAST DEPLOYED: Mon Nov 16 21:50:18 2026
+NAMESPACE: llm-d-batch
+STATUS: deployed
+REVISION: 1
+TEST SUITE: None
+NOTES:
+llm-d-async v1.0.0 has been installed as llm-d-async.
+
+Transport: redis-sortedset
+
+The processor is configured through the unified transport surface
+(--transport / --transport-config); no deprecated CLI flags are emitted.
+clusterrole.rbac.authorization.k8s.io/llm-d-batch-metrics-reader unchanged
+clusterrolebinding.rbac.authorization.k8s.io/llm-d-batch-metrics-reader unchanged
+deployment.apps/async-multitenant-optimized-baseline-nvidia-gpu-vllm-decode condition met
+NAME                                                                  READY   STATUS    RESTARTS   AGE     IP           NODE   NOMINATED NODE   READINESS GATES
+pod/async-multitenant-optimized-baseline-nvidia-gpu-vllm-decodb8dpj   1/1     Running   0          3m31s   10.42.0.60   user   <none>           <none>
+pod/async-multitenant-optimized-baseline-nvidia-gpu-vllm-decodf7585   1/1     Running   0          3m31s   10.42.0.59   user   <none>           <none>
+pod/batch-gateway-apiserver-5b8b57664-5z79r                           1/1     Running   0          3m20s   10.42.0.66   user   <none>           <none>
+pod/batch-gateway-gc-794b8b68b4-kkqgx                                 1/1     Running   0          3m20s   10.42.0.68   user   <none>           <none>
+pod/batch-gateway-processor-0                                         1/1     Running   0          3m20s   10.42.0.67   user   <none>           <none>
+pod/llm-d-async-cbbf4bbdc-49prg                                       1/1     Running   0          3m3s    10.42.0.69   user   <none>           <none>
+pod/llm-d-router-epp-75cf76c978-q89r9                                 2/2     Running   0          3m32s   10.42.0.58   user   <none>           <none>
+pod/postgresql-7f6d98c75f-txt7n                                       1/1     Running   0          3m30s   10.42.0.64   user   <none>           <none>
+pod/redis-79fb7d6c79-76v26                                            1/1     Running   0          3m31s   10.42.0.61   user   <none>           <none>
+
+NAME                                      STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE     VOLUMEMODE
+persistentvolumeclaim/batch-gateway-pvc   Bound    pvc-5c3d7d82-363e-472c-a36f-f53b2b9ab3a1   20Gi       RWO            local-path     <unset>                 3m30s   Filesystem
+persistentvolumeclaim/postgres-data       Bound    pvc-18179245-bfb9-4a9c-b4a4-60dbf1c46fad   5Gi        RWO            local-path     <unset>                 3m30s   Filesystem
+
+NAME                                                     AGE
+inferencepool.inference.networking.k8s.io/llm-d-router   4m12s
+deploy rc=0

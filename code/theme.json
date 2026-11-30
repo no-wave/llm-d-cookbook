@@ -1,0 +1,22 @@
+{
+  "name": "red",
+  "color": {
+    "red": "E32C24",
+    "ink": "1C1C1A",
+    "gray": "575753",
+    "caption": "8C8A85",
+    "grayFill": "F2F2F2",
+    "grayEdge": "C9C9C9",
+    "pink": "FCE9E8",
+    "white": "FFFFFF",
+    "codeFill": "F8F8F8",
+    "outFill": "F8F8F8",
+    "figFill": "FCFCFC",
+    "link": "1155CC",
+    "rule": "888888"
+  },
+  "font": {
+    "figure": "IBM Plex Sans KR",
+    "figureFallback": "DejaVu Sans"
+  }
+}

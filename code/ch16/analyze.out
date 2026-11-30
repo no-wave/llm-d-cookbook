@@ -1,0 +1,40 @@
+== graceful-300  event 467s  e2e p50 2.6s  in-flight@0 2
+   pod            first  ready unready  back  term  gone
+   decode-bd5n2       -      -       -     -  +235  +256
+   decode-xhxwh       -      -     +24     -    +1   +24
+   decode-t72n2      +1   +235       -     -     -     -
+   decode-xjzqq    +235   +469       -     -     -     -
+   non-ok: none
+== graceful-3000  event 501s  e2e p50 36.2s  in-flight@0 34
+   pod            first  ready unready  back  term  gone
+   decode-t72n2       -      -       -     -    +1   +35
+   decode-xjzqq       -      -       -     -  +248  +290
+   decode-hqb28      +1   +248       -     -     -     -
+   decode-gdp7v    +248   +501       -     -     -     -
+   non-ok: none
+== abrupt-300  event 482s  e2e p50 2.6s  in-flight@0 2
+   pod            first  ready unready  back  term  gone
+   decode-8jgx6       -      -    +256     -  +241  +271
+   decode-mr8qb       -      -     +16     -    +1   +30
+   decode-xlls4      +1   +241       -     -     -     -
+   decode-m9f5s    +241   +482       -     -     -     -
+   non-ok: {'truncated': 3}
+== sidecar-kill  event 5s  e2e p50 2.6s  in-flight@0 2
+   pod            first  ready unready  back  term  gone
+   epp-nhs6r          -      -      +9   +32     -     -
+   non-ok: {'ConnectionRefusedError': 23}
+== sidecar-restart  event 37s  e2e p50 2.5s  in-flight@0 2
+   pod            first  ready unready  back  term  gone
+   epp-nhs6r          -      -     +12     -    +1   +34
+   epp-x8chc        +37    +39       -     -     -     -
+   non-ok: {'truncated': 2, 'ConnectionRefusedError': 33}
+== leader-delete  event 8s  e2e p50 2.4s  in-flight@0 2
+   pod            first  ready unready  back  term  gone
+   epp-b6nsw          -      -     +12     -    +1   +37
+   epp-qtgql          -     +8       -     -     -     -
+   epp-rmt4t         +1      -       -     -     -     -
+   non-ok: {'ConnectionRefusedError': 1}
+== priority-delete  event 0s  e2e p50 2.4s  in-flight@0 2
+   pod            first  ready unready  back  term  gone
+   epp-0              -      -     +12   +39    +1     -
+   non-ok: {'http400': 1}

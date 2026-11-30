@@ -1,0 +1,38 @@
+file: notebooks/08_Flow_Control.ipynb
+cwd: .
+timeout: 900
+cells:
+- md: |
+    # 8장 흐름 제어와 다중 모델 라우팅
+    배포·부하 실험(GPU 4장)은 RUN_GPU=1 일 때만 code/ch08/run.sh 로 다시 돌린다. 기본값에서는 저장된 기록으로 표와 그래프를 다시 만든다.
+- md: '## 8.3 동시성 상한의 계산'
+- code: |
+    %%bash
+    python3 vendor/llm-d/guides/flow-control/scripts/tuning_wizard.py \
+      --throughput 1.99 --latency-sec 49.0 --gpu-blocks 55891 --block-size 16 \
+      --isl-mean 7200 --isl-std 0 --osl-mean 1000 --osl-std 0 \
+      --shared-prefix 6000 --enable-prefix-caching --max-num-batched-tokens 8192 --z-score 2.0 | sed -n '3,12p'
+- md: '## 8.5 배포와 추론 목표'
+- code: |
+    %%bash
+    if [ "${RUN_GPU:-0}" = 1 ]; then code/ch08/run.sh deploy; code/ch08/run.sh objectives; fi
+    cat code/ch08/crd.log code/ch08/objectives.log
+- md: '## 8.6 두 테넌트 실험'
+- code: |
+    %%bash
+    for d in tenants-on tenants-on150 tenants-on150-evict tenants-off; do echo "# $d"; cat code/ch08/$d/summary.txt; echo; done
+- code: |
+    %%bash
+    cd code/ch08 && python3 completions.py tenants-on tenants-on150 tenants-on150-evict tenants-off
+- code: |
+    %%bash
+    grep -E 'queue_duration_seconds_(count|sum)' code/ch08/tenants-on/epp_metrics.txt | sed 's/inference_pool="[^"]*",//; s/model_name="[^"]*",//; s/,target_model_name="[^"]*"//; s/llm_d_epp_flow_control_request_//'
+- md: '## 사다리 벤치(게이트 99)'
+- code: |
+    %%bash
+    MPLBACKEND=Agg python3 code/compare.py --out figures/nb/ch08_knee.png "H200x4 optimized-baseline (ch05)=code/ch05/default/results" \
+      "H200x4 flow-control gate99=code/ch08/ladder-on/results" | sed -n '/flow-control/,$p'
+    python3 code/goodput.py code/ch08/ladder-on/results/per_request.csv
+- code: |
+    from IPython.display import Image
+    Image("figures/nb/ch08_knee.png", width=720)

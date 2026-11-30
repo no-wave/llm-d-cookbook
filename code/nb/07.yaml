@@ -1,0 +1,32 @@
+file: notebooks/07_Predicted_Latency_Routing.ipynb
+cwd: .
+timeout: 900
+cells:
+- md: |
+    # 7장 (predicted-latency-routing)
+    배포·검증·벤치(GPU 4장, 벤치 한 번 약 1시간 45분)는 RUN_GPU=1 일 때만 code/ch07/run.sh 로 다시 돌린다.
+    기본값에서는 저장된 기록과 결과로 표·그래프·굿풋을 다시 만든다.
+- md: '## 배포와 검증'
+- code: |
+    %%bash
+    if [ "${RUN_GPU:-0}" = 1 ]; then code/ch07/run.sh deploy; code/ch07/run.sh verify | tee code/ch07/verify.log; fi
+    cat code/ch07/verify.out | cut -c1-200
+- md: '## 실측과 Prism 비교'
+- code: |
+    %%bash
+    if [ "${RUN_GPU:-0}" = 1 ]; then code/ch07/run.sh bench predicted; code/ch07/run.sh teardown; fi
+    MPLBACKEND=Agg python3 code/compare.py --out figures/nb/ch07_knee.png "H200x4 approx (ch05)=code/ch05/default/results" "H200x4 predicted-latency=code/ch07/predicted/results"
+- code: |
+    from IPython.display import Image
+    Image("figures/nb/ch07_knee.png", width=720)
+- code: |
+    %%bash
+    sed 's/{[^}]*}//' code/ch07/metrics_predicted.txt
+- code: |
+    %%bash
+    python3 code/goodput.py code/ch07/predicted/results/per_request.csv
+- code: |
+    %%bash
+    MPLBACKEND=Agg python3 code/compare.py --out figures/nb/ch07_h100.png \
+      "H100x8 optimized-baseline=code/prism/runs/run-20260831-h100-optimized-baseline.json" \
+      "H100x8 predicted-latency=code/prism/runs/run-20260901-h100-predicted-latency.json" | sed -n '/H100x8 predicted-latency/,$p'

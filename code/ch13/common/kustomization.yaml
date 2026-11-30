@@ -1,0 +1,29 @@
+# 13장 공통 — 두 갈래(ep4, tp4)가 함께 쓰는 단일 호스트 Deployment.
+# 가이드의 NVIDIA 오버레이는 노드 두 대에 걸친 DisaggregatedSet(LWS 2개)이지만 이 서버는 노드 하나이고
+# 프리필·디코드를 나누지 않으므로 LWS 그룹 크기가 1이 된다. 크기 1인 LWS 는 파드 하나와 같고
+# 이 클러스터에는 LWS 컨트롤러도 없으므로 recipes 의 단일 호스트 Deployment 를 바탕으로 쓴다.
+# 자원·볼륨은 9장(turn-priority-fairness 오버레이)과 같게 두되 CPU 오프로드용 메모리는 뺐다.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../../vendor/llm-d/guides/recipes/modelserver/base/single-host/default
+
+namePrefix: wide-ep-gpu-vllm-
+
+labels:
+  - pairs:
+      llm-d.ai/model: Qwen3-30B-A3B-Instruct-2507
+      llm-d.ai/guide: wide-ep
+      llm-d.ai/accelerator-variant: gpu
+      llm-d.ai/accelerator-vendor: nvidia
+    includeSelectors: true
+    includeTemplates: true
+
+patches:
+  - path: patch-common.yaml
+  # GPU 4장을 다 쓰는 레플리카 하나는 롤링 업데이트를 할 수 없다(9장에서 겪음). 내렸다 올린다.
+  - target: {kind: Deployment}
+    patch: |-
+      - op: replace
+        path: /spec/strategy
+        value: {type: Recreate}

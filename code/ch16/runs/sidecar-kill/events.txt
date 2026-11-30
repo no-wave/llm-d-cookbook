@@ -1,0 +1,80 @@
+LAST SEEN   TYPE      REASON              OBJECT                                                            MESSAGE
+54m         Normal    Scheduled           pod/optimized-baseline-nvidia-gpu-vllm-decode-5b88667466-8jgx6    Successfully assigned llm-d-ops/optimized-baseline-nvidia-gpu-vllm-decode-5b88667466-8jgx6 to user
+44m         Normal    Scheduled           pod/optimized-baseline-nvidia-gpu-vllm-decode-698b585667-xlls4    Successfully assigned llm-d-ops/optimized-baseline-nvidia-gpu-vllm-decode-698b585667-xlls4 to user
+45m         Warning   FailedScheduling    pod/optimized-baseline-nvidia-gpu-vllm-decode-698b585667-xlls4    0/1 nodes are available: 1 Insufficient nvidia.com/gpu. preemption: 0/1 nodes are available: 1 No preemption victims found for incoming pod.
+13m         Warning   FailedScheduling    pod/optimized-baseline-nvidia-gpu-vllm-decode-95dd7c445-7wfq2     0/1 nodes are available: 1 Insufficient nvidia.com/gpu. preemption: 0/1 nodes are available: 1 No preemption victims found for incoming pod.
+13m         Normal    Scheduled           pod/optimized-baseline-nvidia-gpu-vllm-decode-95dd7c445-7wfq2     Successfully assigned llm-d-ops/optimized-baseline-nvidia-gpu-vllm-decode-95dd7c445-7wfq2 to user
+40m         Normal    Scheduled           pod/optimized-baseline-nvidia-gpu-vllm-decode-698b585667-m9f5s    Successfully assigned llm-d-ops/optimized-baseline-nvidia-gpu-vllm-decode-698b585667-m9f5s to user
+41m         Warning   FailedScheduling    pod/optimized-baseline-nvidia-gpu-vllm-decode-698b585667-m9f5s    0/1 nodes are available: 1 Insufficient nvidia.com/gpu. preemption: 0/1 nodes are available: 1 No preemption victims found for incoming pod.
+50m         Normal    Scheduled           pod/optimized-baseline-nvidia-gpu-vllm-decode-5b88667466-mr8qb    Successfully assigned llm-d-ops/optimized-baseline-nvidia-gpu-vllm-decode-5b88667466-mr8qb to user
+51m         Warning   FailedScheduling    pod/optimized-baseline-nvidia-gpu-vllm-decode-5b88667466-mr8qb    0/1 nodes are available: 1 Insufficient nvidia.com/gpu. preemption: 0/1 nodes are available: 1 No preemption victims found for incoming pod.
+17m         Normal    Scheduled           pod/optimized-baseline-nvidia-gpu-vllm-decode-95dd7c445-ggmnn     Successfully assigned llm-d-ops/optimized-baseline-nvidia-gpu-vllm-decode-95dd7c445-ggmnn to user
+17m         Warning   FailedScheduling    pod/optimized-baseline-nvidia-gpu-vllm-decode-95dd7c445-ggmnn     0/1 nodes are available: 1 Insufficient nvidia.com/gpu. preemption: 0/1 nodes are available: 1 No preemption victims found for incoming pod.
+54m         Warning   FailedScheduling    pod/optimized-baseline-nvidia-gpu-vllm-decode-5b88667466-8jgx6    0/1 nodes are available: 1 Insufficient nvidia.com/gpu. preemption: 0/1 nodes are available: 1 No preemption victims found for incoming pod.
+54m         Normal    SuccessfulDelete    replicaset/optimized-baseline-nvidia-gpu-vllm-decode-67c75cfff6   Deleted pod: optimized-baseline-nvidia-gpu-vllm-decode-67c75cfff6-hqb28
+54m         Normal    Killing             pod/optimized-baseline-nvidia-gpu-vllm-decode-67c75cfff6-hqb28    Stopping container modelserver
+54m         Normal    SuccessfulCreate    replicaset/optimized-baseline-nvidia-gpu-vllm-decode-5b88667466   Created pod: optimized-baseline-nvidia-gpu-vllm-decode-5b88667466-8jgx6
+54m         Normal    ScalingReplicaSet   deployment/optimized-baseline-nvidia-gpu-vllm-decode              Scaled down replica set optimized-baseline-nvidia-gpu-vllm-decode-67c75cfff6 from 2 to 1
+54m         Normal    ScalingReplicaSet   deployment/optimized-baseline-nvidia-gpu-vllm-decode              Scaled up replica set optimized-baseline-nvidia-gpu-vllm-decode-5b88667466 from 0 to 1
+54m         Normal    Created             pod/optimized-baseline-nvidia-gpu-vllm-decode-5b88667466-8jgx6    Container created
+54m         Normal    Started             pod/optimized-baseline-nvidia-gpu-vllm-decode-5b88667466-8jgx6    Container started
+54m         Normal    Pulled              pod/optimized-baseline-nvidia-gpu-vllm-decode-5b88667466-8jgx6    Container image "docker.io/vllm/vllm-openai:v0.31.0" already present on machine and can be accessed by the pod
+51m         Warning   Unhealthy           pod/optimized-baseline-nvidia-gpu-vllm-decode-5b88667466-8jgx6    Startup probe failed: Get "http://10.42.0.205:8000/v1/models": dial tcp 10.42.0.205:8000: connect: connection refused
+51m         Normal    SuccessfulDelete    replicaset/optimized-baseline-nvidia-gpu-vllm-decode-67c75cfff6   Deleted pod: optimized-baseline-nvidia-gpu-vllm-decode-67c75cfff6-gdp7v
+51m         Normal    Killing             pod/optimized-baseline-nvidia-gpu-vllm-decode-67c75cfff6-gdp7v    Stopping container modelserver
+51m         Normal    ScalingReplicaSet   deployment/optimized-baseline-nvidia-gpu-vllm-decode              Scaled down replica set optimized-baseline-nvidia-gpu-vllm-decode-67c75cfff6 from 1 to 0
+51m         Normal    SuccessfulCreate    replicaset/optimized-baseline-nvidia-gpu-vllm-decode-5b88667466   Created pod: optimized-baseline-nvidia-gpu-vllm-decode-5b88667466-mr8qb
+51m         Normal    ScalingReplicaSet   deployment/optimized-baseline-nvidia-gpu-vllm-decode              Scaled up replica set optimized-baseline-nvidia-gpu-vllm-decode-5b88667466 from 1 to 2
+50m         Normal    Created             pod/optimized-baseline-nvidia-gpu-vllm-decode-5b88667466-mr8qb    Container created
+50m         Normal    Started             pod/optimized-baseline-nvidia-gpu-vllm-decode-5b88667466-mr8qb    Container started
+50m         Normal    Pulled              pod/optimized-baseline-nvidia-gpu-vllm-decode-5b88667466-mr8qb    Container image "docker.io/vllm/vllm-openai:v0.31.0" already present on machine and can be accessed by the pod
+47m         Warning   Unhealthy           pod/optimized-baseline-nvidia-gpu-vllm-decode-5b88667466-mr8qb    Startup probe failed: Get "http://10.42.0.206:8000/v1/models": dial tcp 10.42.0.206:8000: connect: connection refused
+45m         Normal    SuccessfulDelete    replicaset/optimized-baseline-nvidia-gpu-vllm-decode-5b88667466   Deleted pod: optimized-baseline-nvidia-gpu-vllm-decode-5b88667466-mr8qb
+45m         Normal    ScalingReplicaSet   deployment/optimized-baseline-nvidia-gpu-vllm-decode              Scaled down replica set optimized-baseline-nvidia-gpu-vllm-decode-5b88667466 from 2 to 1
+45m         Normal    SuccessfulCreate    replicaset/optimized-baseline-nvidia-gpu-vllm-decode-698b585667   Created pod: optimized-baseline-nvidia-gpu-vllm-decode-698b585667-xlls4
+45m         Normal    ScalingReplicaSet   deployment/optimized-baseline-nvidia-gpu-vllm-decode              Scaled up replica set optimized-baseline-nvidia-gpu-vllm-decode-698b585667 from 0 to 1
+45m         Normal    Killing             pod/optimized-baseline-nvidia-gpu-vllm-decode-5b88667466-mr8qb    Stopping container modelserver
+44m         Warning   Unhealthy           pod/optimized-baseline-nvidia-gpu-vllm-decode-5b88667466-mr8qb    Readiness probe failed: Get "http://10.42.0.206:8000/v1/models": dial tcp 10.42.0.206:8000: connect: connection refused
+44m         Normal    Started             pod/optimized-baseline-nvidia-gpu-vllm-decode-698b585667-xlls4    Container started
+44m         Normal    Pulled              pod/optimized-baseline-nvidia-gpu-vllm-decode-698b585667-xlls4    Container image "docker.io/vllm/vllm-openai:v0.31.0" already present on machine and can be accessed by the pod
+44m         Normal    Created             pod/optimized-baseline-nvidia-gpu-vllm-decode-698b585667-xlls4    Container created
+41m         Warning   Unhealthy           pod/optimized-baseline-nvidia-gpu-vllm-decode-698b585667-xlls4    Startup probe failed: Get "http://10.42.0.207:8000/v1/models": dial tcp 10.42.0.207:8000: connect: connection refused
+41m         Normal    Killing             pod/optimized-baseline-nvidia-gpu-vllm-decode-5b88667466-8jgx6    Stopping container modelserver
+41m         Normal    SuccessfulDelete    replicaset/optimized-baseline-nvidia-gpu-vllm-decode-5b88667466   Deleted pod: optimized-baseline-nvidia-gpu-vllm-decode-5b88667466-8jgx6
+41m         Normal    SuccessfulCreate    replicaset/optimized-baseline-nvidia-gpu-vllm-decode-698b585667   Created pod: optimized-baseline-nvidia-gpu-vllm-decode-698b585667-m9f5s
+41m         Normal    ScalingReplicaSet   deployment/optimized-baseline-nvidia-gpu-vllm-decode              Scaled down replica set optimized-baseline-nvidia-gpu-vllm-decode-5b88667466 from 1 to 0
+41m         Normal    ScalingReplicaSet   deployment/optimized-baseline-nvidia-gpu-vllm-decode              Scaled up replica set optimized-baseline-nvidia-gpu-vllm-decode-698b585667 from 1 to 2
+40m         Warning   Unhealthy           pod/optimized-baseline-nvidia-gpu-vllm-decode-5b88667466-8jgx6    Readiness probe failed: Get "http://10.42.0.205:8000/v1/models": dial tcp 10.42.0.205:8000: connect: connection refused
+40m         Normal    Created             pod/optimized-baseline-nvidia-gpu-vllm-decode-698b585667-m9f5s    Container created
+40m         Normal    Started             pod/optimized-baseline-nvidia-gpu-vllm-decode-698b585667-m9f5s    Container started
+40m         Normal    Pulled              pod/optimized-baseline-nvidia-gpu-vllm-decode-698b585667-m9f5s    Container image "docker.io/vllm/vllm-openai:v0.31.0" already present on machine and can be accessed by the pod
+37m         Warning   Unhealthy           pod/optimized-baseline-nvidia-gpu-vllm-decode-698b585667-m9f5s    Startup probe failed: Get "http://10.42.0.208:8000/v1/models": dial tcp 10.42.0.208:8000: connect: connection refused
+17m         Normal    Killing             pod/optimized-baseline-nvidia-gpu-vllm-decode-698b585667-m9f5s    Stopping container modelserver
+17m         Normal    SuccessfulCreate    replicaset/optimized-baseline-nvidia-gpu-vllm-decode-95dd7c445    Created pod: optimized-baseline-nvidia-gpu-vllm-decode-95dd7c445-ggmnn
+17m         Normal    SuccessfulDelete    replicaset/optimized-baseline-nvidia-gpu-vllm-decode-698b585667   Deleted pod: optimized-baseline-nvidia-gpu-vllm-decode-698b585667-m9f5s
+17m         Normal    ScalingReplicaSet   deployment/optimized-baseline-nvidia-gpu-vllm-decode              Scaled down replica set optimized-baseline-nvidia-gpu-vllm-decode-698b585667 from 2 to 1
+17m         Normal    ScalingReplicaSet   deployment/optimized-baseline-nvidia-gpu-vllm-decode              Scaled up replica set optimized-baseline-nvidia-gpu-vllm-decode-95dd7c445 from 0 to 1
+17m         Normal    Pulled              pod/optimized-baseline-nvidia-gpu-vllm-decode-95dd7c445-ggmnn     Container image "docker.io/vllm/vllm-openai:v0.31.0" already present on machine and can be accessed by the pod
+17m         Normal    Created             pod/optimized-baseline-nvidia-gpu-vllm-decode-95dd7c445-ggmnn     Container created
+17m         Normal    Started             pod/optimized-baseline-nvidia-gpu-vllm-decode-95dd7c445-ggmnn     Container started
+14m         Warning   Unhealthy           pod/optimized-baseline-nvidia-gpu-vllm-decode-95dd7c445-ggmnn     Startup probe failed: Get "http://10.42.0.209:8000/v1/models": dial tcp 10.42.0.209:8000: connect: connection refused
+13m         Normal    ScalingReplicaSet   deployment/optimized-baseline-nvidia-gpu-vllm-decode              Scaled down replica set optimized-baseline-nvidia-gpu-vllm-decode-698b585667 from 1 to 0
+13m         Normal    Killing             pod/optimized-baseline-nvidia-gpu-vllm-decode-698b585667-xlls4    Stopping container modelserver
+13m         Normal    ScalingReplicaSet   deployment/optimized-baseline-nvidia-gpu-vllm-decode              Scaled up replica set optimized-baseline-nvidia-gpu-vllm-decode-95dd7c445 from 1 to 2
+13m         Normal    SuccessfulCreate    replicaset/optimized-baseline-nvidia-gpu-vllm-decode-95dd7c445    Created pod: optimized-baseline-nvidia-gpu-vllm-decode-95dd7c445-7wfq2
+13m         Normal    SuccessfulDelete    replicaset/optimized-baseline-nvidia-gpu-vllm-decode-698b585667   Deleted pod: optimized-baseline-nvidia-gpu-vllm-decode-698b585667-xlls4
+13m         Normal    Pulled              pod/optimized-baseline-nvidia-gpu-vllm-decode-95dd7c445-7wfq2     Container image "docker.io/vllm/vllm-openai:v0.31.0" already present on machine and can be accessed by the pod
+13m         Normal    Created             pod/optimized-baseline-nvidia-gpu-vllm-decode-95dd7c445-7wfq2     Container created
+13m         Normal    Started             pod/optimized-baseline-nvidia-gpu-vllm-decode-95dd7c445-7wfq2     Container started
+10m         Warning   Unhealthy           pod/optimized-baseline-nvidia-gpu-vllm-decode-95dd7c445-7wfq2     Startup probe failed: Get "http://10.42.0.210:8000/v1/models": dial tcp 10.42.0.210:8000: connect: connection refused
+8m2s        Normal    Pulling             pod/optimized-baseline-epp-5b66dc6b58-nhs6r                       Pulling image "busybox:1.36"
+7m58s       Normal    Started             pod/optimized-baseline-epp-5b66dc6b58-nhs6r                       Container started
+7m58s       Normal    Pulled              pod/optimized-baseline-epp-5b66dc6b58-nhs6r                       Successfully pulled image "busybox:1.36" in 3.407s (3.407s including waiting). Image size: 2217006 bytes.
+7m58s       Normal    Created             pod/optimized-baseline-epp-5b66dc6b58-nhs6r                       Container created
+7m36s       Warning   Unhealthy           pod/optimized-baseline-epp-5b66dc6b58-nhs6r                       Liveness probe failed: service unhealthy (responded with "NOT_SERVING")
+7m36s       Normal    Killing             pod/optimized-baseline-epp-5b66dc6b58-nhs6r                       Container epp failed liveness probe, will be restarted
+7m32s       Warning   Unhealthy           pod/optimized-baseline-epp-5b66dc6b58-nhs6r                       Readiness probe failed: service unhealthy (responded with "NOT_SERVING")
+7m31s       Normal    Started             pod/optimized-baseline-epp-5b66dc6b58-nhs6r                       Container started
+7m31s       Normal    Created             pod/optimized-baseline-epp-5b66dc6b58-nhs6r                       Container created
+7m31s       Normal    Pulled              pod/optimized-baseline-epp-5b66dc6b58-nhs6r                       Container image "ghcr.io/llm-d/llm-d-router-endpoint-picker:v1.0.0" already present on machine and can be accessed by the pod
+7m30s       Warning   Unhealthy           pod/optimized-baseline-epp-5b66dc6b58-nhs6r                       Readiness probe failed: timeout: failed to connect service "10.42.0.198:9003" within 1s: context deadline exceeded

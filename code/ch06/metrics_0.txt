@@ -1,0 +1,10 @@
+# pod/precise-prefix-cache-routing-gpu-vllm-decode-85476894cd-92c4n
+vllm:prefix_cache_queries_total{engine="0",model_name="Qwen/Qwen3-32B-FP8"} 0.0
+vllm:prefix_cache_hits_total{engine="0",model_name="Qwen/Qwen3-32B-FP8"} 0.0
+vllm:num_preemptions_total{engine="0",model_name="Qwen/Qwen3-32B-FP8"} 0.0
+vllm:request_success_total{engine="0",finished_reason="length",model_name="Qwen/Qwen3-32B-FP8"} 0.0
+# pod/precise-prefix-cache-routing-gpu-vllm-decode-85476894cd-jkfc2
+vllm:prefix_cache_queries_total{engine="0",model_name="Qwen/Qwen3-32B-FP8"} 19111.0
+vllm:prefix_cache_hits_total{engine="0",model_name="Qwen/Qwen3-32B-FP8"} 16704.0
+vllm:num_preemptions_total{engine="0",model_name="Qwen/Qwen3-32B-FP8"} 0.0
+vllm:request_success_total{engine="0",finished_reason="length",model_name="Qwen/Qwen3-32B-FP8"} 10.0

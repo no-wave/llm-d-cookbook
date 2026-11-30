@@ -1,0 +1,33 @@
+Calibration inputs:
+  source pod    = p2p-kv-cache-sharing-decode-84848c8c56-76kj6 (http://10.42.0.145:8200, p2p 10.42.0.145:7777)
+  consumer pod  = p2p-kv-cache-sharing-decode-84848c8c56-7c6gq (http://10.42.0.146:8200)
+  MODEL_NAME    = Qwen/Qwen3-32B-FP8
+  LENGTHS       = 1024,2048,4096,8192,16384,32768
+  REPS          = 5
+  DP_RANKS      = 1
+
+Running calibration Job...
+job.batch/calibrate-min-cached-token-delta created
+Waiting for Job to complete (up to 20 minutes)...
+job.batch/calibrate-min-cached-token-delta condition met
+--- Job output ---
+src=http://10.42.0.145:8200 dst=http://10.42.0.146:8200 pull_source=10.42.0.145:7777 model=Qwen/Qwen3-32B-FP8 lengths=[1024, 2048, 4096, 8192, 16384, 32768] reps=5 dp_ranks=1
+mesh warm: first pull 415 ms (one-time session cost, discarded)
+  tokens  recompute_ms    pull_ms    delta  pulled_MB
+    1024          83.1      109.3   +31.5%      268.4
+    2048         156.3      244.2   +56.2%      536.9
+    4096         305.5      433.0   +41.7%     1073.7
+    8192         627.1      669.6    +6.8%     2147.5
+   16384        1653.0     1410.2   -14.7%     4295.0
+   32768        3946.5     2731.9   -30.8%     8589.9
+MIN_CACHED_TOKEN_DELTA=16384
+
+Recommended p2p-source-producer setting:
+
+  - type: p2p-source-producer
+    parameters:
+      minCachedTokenDelta: 16384
+
+(the smallest tested length at which the pull beat recompute; a pull is
+ requested only when a peer holds at least this many more cached prefix
+ tokens than the scheduled pod)

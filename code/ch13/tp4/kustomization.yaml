@@ -1,0 +1,24 @@
+# 13장 TP4 갈래 — 9장(code/ch09/modelserver)과 같은 모델·TP4·블록 64·sha256_cbor 를 쓴다.
+# 9장의 CPU 오프로드(OffloadingConnector)와 YaRN 확장(--max-model-len=1010000)은 뺐다.
+# 두 갈래의 차이를 병렬화 방식 하나로 좁히기 위해서다.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../common
+components:
+  - ../../../vendor/llm-d/guides/recipes/modelserver/components/images/gpu-vllm/release
+  - ../../components/host-model-cache
+patches:
+  - target: {kind: Deployment}
+    patch: |-
+      - op: replace
+        path: /spec/template/spec/containers/0/args
+        value:
+          - Qwen/Qwen3-30B-A3B-Instruct-2507
+          - --port=8000
+          - --disable-access-log-for-endpoints=/health,/metrics,/v1/models
+          - --enable-prefix-caching
+          - --block-size=64
+          - --prefix-caching-hash-algo=sha256_cbor
+          - --gpu-memory-utilization=0.90
+          - --tensor-parallel-size=4

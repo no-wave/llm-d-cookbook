@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: batch-gateway-pvc
+spec:
+  accessModes: [ReadWriteOnce]      # 가이드: ReadWriteMany. 단일 노드라 RWO 로 대신한다(다중 노드면 S3 백엔드)
+  storageClassName: local-path
+  resources:
+    requests:
+      storage: 20Gi                 # 입력 2000줄 약 80 MB + 출력. 넉넉히 잡는다

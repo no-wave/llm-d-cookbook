@@ -1,0 +1,58 @@
+file: notebooks/05_Optimized_Baseline_Routing.ipynb
+cwd: .
+timeout: 900
+cells:
+- md: |
+    # 5장 최적화 기준선 라우팅
+    배포·보정·벤치(GPU 4장, 벤치 한 번 약 1시간 45분)는 RUN_GPU=1 일 때만 code/ch05/run.sh 로 다시 돌린다.
+    기본값에서는 저장된 기록과 결과로 표·그래프·굿풋을 다시 만든다.
+- md: '## 5.3 접두사 캐시 친화 필터의 설정'
+- code: |
+    %%bash
+    yq -M '.router.epp.pluginsCustomConfig."optimized-baseline-plugins.yaml"' vendor/llm-d/guides/optimized-baseline/router/optimized-baseline.values.yaml
+- md: '## 5.5 배포'
+- code: |
+    %%bash
+    if [ "${RUN_GPU:-0}" = 1 ]; then code/ch05/run.sh deploy; fi
+    grep -E 'STATUS: deployed|successfully rolled out|Running|inferencepool' code/ch05/chain1.log | cut -c1-110
+- md: '## 5.6 피크 프리필 처리량의 보정'
+- code: |
+    %%bash
+    if [ "${RUN_GPU:-0}" = 1 ]; then code/ch05/run.sh calibrate; fi
+    tail -12 code/ch05/calibration_job.log
+- code: |
+    import statistics, re
+    t = [float(m) for m in re.findall(r"measure \d+: TTFT=([\d.]+)s", open("code/ch05/calibration_job.log").read())]
+    print(len(t), "measurements  median", statistics.median(t), "s  ->", round(8192 / statistics.median(t)), "tokens/s")
+- md: '## 5.7 기준선 대비 실측과 Prism 비교'
+- code: |
+    %%bash
+    if [ "${RUN_GPU:-0}" = 1 ]; then code/ch05/run.sh bench default; code/ch05/run.sh bench calibrated 13143; fi
+    MPLBACKEND=Agg python3 code/compare.py --out figures/nb/ch05_knee.png "H200x4 k8s Service=code/ch04/results" \
+      "H200x4 llm-d default=code/ch05/default/results" "H200x4 llm-d calibrated=code/ch05/calibrated/results"
+- code: |
+    from IPython.display import Image
+    Image("figures/nb/ch05_knee.png", width=720)
+- code: |
+    %%bash
+    for f in metrics_default; do grep -E 'prefix|preempt|success' code/ch05/$f.txt | sed 's/{[^}]*}//'; done
+- code: |
+    # 벤치 한 번 동안의 접두사 캐시 적중률(누적 지표의 차분)
+    import re
+    def tot(f):
+        t = {}
+        for k, v in re.findall(r"^vllm:(prefix_cache_\w+)_total\{[^}]*\} (\S+)", open(f).read(), re.M):
+            t[k] = t.get(k, 0) + float(v)
+        return t
+    a, b, c = (tot(f"code/ch05/{n}.txt") for n in ("metrics_0", "metrics_default", "metrics_calibrated"))
+    for name, x, y in (("default", a, b), ("calibrated", b, c)):
+        print(name, f"{(y['prefix_cache_hits'] - x['prefix_cache_hits']) / (y['prefix_cache_queries'] - x['prefix_cache_queries']):.1%}")
+- code: |
+    %%bash
+    python3 code/goodput.py code/ch05/default/results/per_request.csv
+    python3 code/goodput.py code/ch05/calibrated/results/per_request.csv | sed -n '8p'
+- code: |
+    %%bash
+    MPLBACKEND=Agg python3 code/compare.py --out figures/nb/ch05_h100.png \
+      "H100x8 k8s Service=code/prism/runs/run-20260901-h100-standard-k8s.json" \
+      "H100x8 optimized-baseline=code/prism/runs/run-20260831-h100-optimized-baseline.json"

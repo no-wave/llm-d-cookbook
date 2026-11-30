@@ -1,0 +1,28 @@
+== p2p-kv-cache-sharing-decode-7c697bf958-7shlj
+vllm:kv_offload_load_bytes_total 6.10246066176e+012
+vllm:kv_offload_store_bytes_total 5.6849596416e+011
+vllm:prefix_cache_queries_total 6.88176e+07
+vllm:prefix_cache_hits_total 4.6083072e+07
+vllm:external_prefix_cache_queries_total 2.2734528e+07
+vllm:external_prefix_cache_hits_total 2.0535616e+07
+vllm:num_preemptions_total 1793.0
+vllm:request_success_total 0.0
+vllm:request_success_total 9142.0
+vllm:request_success_total 0.0
+vllm:request_success_total 0.0
+vllm:request_success_total 0.0
+sidecar P2P pulls: 74
+== p2p-kv-cache-sharing-decode-7c697bf958-gklj8
+vllm:kv_offload_load_bytes_total 6.12552933376e+012
+vllm:kv_offload_store_bytes_total 4.88938405888e+011
+vllm:prefix_cache_queries_total 7.05024e+07
+vllm:prefix_cache_hits_total 4.7926848e+07
+vllm:external_prefix_cache_queries_total 2.2575552e+07
+vllm:external_prefix_cache_hits_total 2.0639104e+07
+vllm:num_preemptions_total 1902.0
+vllm:request_success_total 0.0
+vllm:request_success_total 9499.0
+vllm:request_success_total 0.0
+vllm:request_success_total 0.0
+vllm:request_success_total 0.0
+sidecar P2P pulls: 55

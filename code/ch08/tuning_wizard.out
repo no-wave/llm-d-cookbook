@@ -1,0 +1,37 @@
+
+------------------------------------------------------------
+TUNING WIZARD RESULTS
+------------------------------------------------------------
+Calculated Compute Limit: 97 requests
+Calculated Memory Limit:  462 requests
+Active Bottleneck:        Compute (Latency SLAs)
+------------------------------------------------------------
+Engine Target (N_active): 97
+Lookahead Buffer (B):     2 (Dynamic chunked prefill capacity)
+Gateway Max Concurrency:  99 (N_active + B)
+
+------------------------------------------------------------
+CONFIGURATION SNIPPETS
+------------------------------------------------------------
+1. Gateway Configuration (EndpointPickerConfig YAML):
+apiVersion: llm-d.ai/v1
+kind: EndpointPickerConfig
+featureGates:
+- flowControl
+plugins:
+- name: my-concurrency-detector
+  type: concurrency-detector
+  parameters:
+    maxConcurrency: 99
+    headroom: 0.1 # Adjust 10-20% only if compute-bound & cache enabled
+flowControl:
+  saturationDetector:
+    pluginRef: my-concurrency-detector
+  maxRequests: 200 # Recommended minimum burst queue capacity
+  maxBytes: "10Gi"
+
+2. Model Server Configuration (Engine Target):
+   Target Active Concurrency per replica: 97
+   Example for vLLM: vllm serve ... --max-num-seqs 97
+   Example for TGI:  text-generation-launcher ... --max-concurrent-requests 97
+

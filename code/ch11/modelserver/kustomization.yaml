@@ -1,0 +1,103 @@
+# 11장 — p2p-kv-cache-sharing 가이드의 GPU vLLM base(TCP) 오버레이를 이 서버에 맞춘다.
+# 가이드 기본값은 gpt-oss-120b TP1 × 2 다. 10장과 견주려고 Qwen3-32B-FP8 TP2 × 2(GPU 4장)로 바꾸고
+# CPU 층도 10장 native-cpu 와 같은 레플리카당 300 GiB 로 둔다.
+# 가이드 args 는 목록이고 args[0] 이 모델 이름이므로 공용 FP8 컴포넌트(args/0 교체)를 그대로 쓴다.
+# 나머지 인자는 가이드 순서(인덱스)를 op: test 로 확인한 뒤 고친다. 가이드가 바뀌면 build 가 실패한다.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../../vendor/llm-d/guides/p2p-kv-cache-sharing/modelserver/gpu/vllm/base
+components:
+  - ../../components/qwen3-32b-fp8
+  - ../../components/host-model-cache
+# 가이드는 엔진 v0.27.1, 사이드카 main(떠다니는 태그)을 쓴다. 책 고정 버전으로 맞춘다.
+# vLLM v0.31.0 은 가이드가 요구하는 P2P 수정(v0.27.0 에 모두 포함)을 담고 있고 10장과 같은 이미지다.
+# 사이드카 v1.0.0 은 --kv-connector=offloading 과 remote_kv_source 주입을 지원한다(vendor/llm-d-router v1.0.0).
+images:
+  - name: vllm/vllm-openai
+    newName: docker.io/vllm/vllm-openai
+    newTag: v0.31.0
+  - name: ghcr.io/llm-d/llm-d-router-disagg-sidecar
+    newTag: v1.0.0
+patches:
+  - target: {kind: Deployment}
+    patch: |-
+      # TP1 → TP2 (피어끼리 TP 가 같아야 한다. 두 레플리카 모두 TP2)
+      - op: test
+        path: /spec/template/spec/containers/0/args/3
+        value: --tensor-parallel-size=1
+      - op: replace
+        path: /spec/template/spec/containers/0/args/3
+        value: --tensor-parallel-size=2
+      # CPU 층 88 GiB → 300 GiB(10장 native-cpu 와 같다). Qwen3 는 재렌더 때 추론 내용을 버리는
+      # 모델이고 이 벤치는 생성 KV 를 다시 쓰지 않으므로 offload_prompt_only 를 true 로 둔다(가이드 Best Practices).
+      - op: test
+        path: /spec/template/spec/containers/0/args/10
+        value: --kv-transfer-config
+      - op: replace
+        path: /spec/template/spec/containers/0/args/11
+        value: '{"kv_connector":"OffloadingConnector","kv_role":"kv_both","kv_connector_extra_config":{"spec_name":"TieringOffloadingSpec","cpu_bytes_to_use":322122547200,"offload_prompt_only":true,"self_describing_kv_events":true,"secondary_tiers":[{"type":"p2p","host":"$(POD_IP)","port":7777}]}}'
+      # KV 이벤트 토픽의 모델 이름도 FP8 로 (6장 버전 주의와 같은 함정)
+      - op: test
+        path: /spec/template/spec/containers/0/args/12
+        value: --kv-events-config
+      - op: replace
+        path: /spec/template/spec/containers/0/args/13
+        value: '{"enable_kv_cache_events":true,"publisher":"zmq","endpoint":"$(KV_EVENTS_ENDPOINT)","topic":"kv@$(POD_IP):$(POD_PORT)@Qwen/Qwen3-32B-FP8"}'
+      # gpt-oss 전용 인자와 길이·메모리 인자를 뒤에서부터 지운다.
+      # --max-model-len=65536 은 Qwen3-32B 의 고유 길이 40960 을 넘어 검증 오류가 난다.
+      # --gpu-memory-utilization=0.85 를 지워 10장과 같은 기본값(0.92, KV 약 218 GiB)으로 둔다.
+      - op: test
+        path: /spec/template/spec/containers/0/args/9
+        value: --gpu-memory-utilization=0.85
+      - op: remove
+        path: /spec/template/spec/containers/0/args/9
+      - op: test
+        path: /spec/template/spec/containers/0/args/8
+        value: --max-model-len=65536
+      - op: remove
+        path: /spec/template/spec/containers/0/args/8
+      - op: test
+        path: /spec/template/spec/containers/0/args/6
+        value: --reasoning-parser=openai_gptoss
+      - op: remove
+        path: /spec/template/spec/containers/0/args/6
+      - op: test
+        path: /spec/template/spec/containers/0/args/5
+        value: --tool-call-parser=openai
+      - op: remove
+        path: /spec/template/spec/containers/0/args/5
+      - op: test
+        path: /spec/template/spec/containers/0/args/4
+        value: --enable-auto-tool-choice
+      - op: remove
+        path: /spec/template/spec/containers/0/args/4
+      # vLLM 0.30 이후는 /v1/*/render 를 내려면 --enable-scale-out 이 필요하다(가이드 XPU 오버레이·6장).
+      # render Service 가 이 엔드포인트로 토큰화하므로 빠지면 라우터가 토큰 없이 라우팅한다.
+      - op: add
+        path: /spec/template/spec/containers/0/args/-
+        value: --enable-scale-out
+      # GPU 2장, 메모리는 10장 native-cpu 와 같게(요청 360Gi, 한도 400Gi). 레플리카 둘이면 720 GiB 요청.
+      - op: replace
+        path: /spec/template/spec/containers/0/resources
+        value:
+          requests: {cpu: "8", memory: 360Gi, nvidia.com/gpu: "2"}
+          limits: {cpu: "16", memory: 400Gi, nvidia.com/gpu: "2"}
+      # CPU 층은 /dev/shm 의 mmap 이므로 shm 을 cpu_bytes_to_use(300 GiB) 보다 크게
+      - op: test
+        path: /spec/template/spec/volumes/0/name
+        value: shm
+      - op: replace
+        path: /spec/template/spec/volumes/0/emptyDir/sizeLimit
+        value: 310Gi
+      # GPU 4장을 모두 쓰므로 롤링 업데이트는 새 파드가 Pending 으로 남는다(9장 함정). Recreate 로 둔다.
+      - op: add
+        path: /spec/strategy
+        value: {type: Recreate}
+      # 사이드카를 매번 받지 않는다(고정 태그이므로)
+      - op: test
+        path: /spec/template/spec/initContainers/0/name
+        value: routing-proxy
+      - op: replace
+        path: /spec/template/spec/initContainers/0/imagePullPolicy
+        value: IfNotPresent

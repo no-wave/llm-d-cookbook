@@ -1,0 +1,2 @@
+arm             i_ok  ttft50  ttft90  ttft99  tpot50  tpot90 run/pod   tok/s b_tok/s b_done  evict
+batch-only         0     nan     nan     nan     nan     nan   124.2    2957    2957   2000      0

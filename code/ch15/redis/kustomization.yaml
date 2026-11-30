@@ -1,0 +1,15 @@
+# 15장 — 가이드의 데모용 Redis(영속성 없음). 큐와 할당량 카운터, 배치 게이트웨이의 우선순위 큐를 함께 맡는다.
+# 큐에 6000 토큰짜리 프롬프트 수천 건이 쌓이므로(건당 약 40 KB) 메모리 한도를 가이드의 256Mi 에서 2Gi 로 올린다.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../../vendor/llm-d/guides/batch-serving/asynchronous-processing/multitenant/manifests/redis
+patches:
+  - target: {kind: Deployment, name: redis}
+    patch: |-
+      - op: replace
+        path: /spec/template/spec/containers/0/resources/limits/memory
+        value: 2Gi
+      - op: replace
+        path: /spec/template/spec/containers/0/resources/requests/memory
+        value: 512Mi

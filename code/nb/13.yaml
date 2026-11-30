@@ -1,0 +1,94 @@
+file: notebooks/13_Wide_Expert_Parallelism.ipynb
+cwd: .
+timeout: 1800
+cells:
+- md: |
+    # 13장 와이드 전문가 병렬
+    배포·검증·벤치(GPU 4장, 두 갈래를 한 번에 하나씩, 벤치 한 번에 한 시간 남짓)는 RUN_GPU=1 일 때만 code/ch13/run.sh 로 다시 돌린다.
+    기본값에서는 저장된 기동 로그(startup_*.log)·검증 기록(verify_*.log)·굿풋 표(goodput_*.out)·엔진 로그(engine_*.log)를 보여 주고, 저장된 벤치 보고서로 비교 표와 그래프를 다시 만든다.
+- md: '## 13.1 전문가 혼합 모델의 희소 활성'
+- code: |
+    d, d_ff, L, E = 2048, 768, 48, 128     # Qwen3-30B-A3B: 은닉 차원, 전문가 FFN 차원, 층 수, 층당 전문가 수
+    p_expert = 3 * d * d_ff
+    print(f"P_expert = {p_expert:,}   P_experts = {L * E * p_expert / 1e9:.2f} B")
+- md: '## 13.2 텐서 병렬과 전문가 병렬의 통신 구조'
+- code: |
+    from math import comb
+    N, E, k = 4, 128, 8                    # GPU(랭크) 수, 전문가 수, 토큰당 활성 전문가 수
+    print(f"V_TP = {2 * 2 * (N - 1) / N * d * 2 / 1024:.0f} KiB per token per layer per GPU")
+    for R in (4, 8, 16, 32):
+        print(f"R={R:>2}  E[ranks] = {R * (1 - comb(E - E // R, k) / comb(E, k)):.2f}")
+- md: '## 13.3 DP 어텐션과 EP MoE 의 결합'
+- code: |
+    L, h_kv, d_head = 48, 4, 128
+    print(f"b_KV = {2 * L * h_kv * d_head * 2 / 1024:.0f} KiB per token")
+- md: '## 13.5 단일 노드 축소 실습의 설계와 배포'
+- code: |
+    %%bash
+    # 두 갈래의 렌더 결과에서 병렬 인자·올투올 백엔드·이미지·GPU 수만 추린다(클러스터에는 아무것도 올리지 않는다)
+    for v in ep4 tp4; do
+      echo "== $v"
+      kubectl kustomize code/ch13/$v | grep -E 'parallel|all2all|image:|nvidia.com/gpu' || echo "kustomize 실패: $v"
+    done
+- code: |
+    %%bash
+    # TP4 를 먼저 띄워 검증·벤치하고, 앞 갈래를 내린 뒤 DP4/EP4 로 같은 절차를 밟는다
+    if [ "${RUN_GPU:-0}" = 1 ]; then
+      cd code/ch13
+      ./run.sh deploy tp4      # 라우터(targetPorts 8000) + TP4 모델 서버, 기동 로그를 startup_tp4.log 로
+      ./run.sh verify | tee verify_tp4.log
+      ./run.sh bench tp4
+      ./run.sh deploy ep4      # 앞 갈래를 내리고 라우터(targetPorts 8000-8003) + DP4/EP4 모델 서버
+      ./run.sh verify | tee verify_ep4.log
+      ./run.sh bench ep4; cd -
+    fi
+    cd code/ch13
+    echo "$ grep -E 'all2all|assigned as DP|Local/global|Model loading|KV cache size' startup_ep4.log"
+    grep -E 'all2all|assigned as DP|Local/global|Model loading|KV cache size' startup_ep4.log | cut -c1-200
+    echo "$ grep -E 'Model loading|KV cache size' startup_tp4.log"
+    grep -E 'Model loading|KV cache size' startup_tp4.log | cut -c1-200
+- code: |
+    %%bash
+    for v in ep4 tp4; do echo "$ ./run.sh verify      # ${v^^}"; cat code/ch13/verify_$v.log; done
+- md: '## 13.6 EP4 대 TP4 실측'
+- code: |
+    %%bash
+    # 요청별 CSV 와 굿풋 표(post.sh) — 원시 작업 공간을 풀어야 하므로 GPU 실행 때만 다시 만든다
+    if [ "${RUN_GPU:-0}" = 1 ]; then code/post.sh ch13 tp4; code/post.sh ch13 ep4; fi
+    cd code
+    MPLBACKEND=Agg python3 compare.py --out ../figures/nb/ch13_knee.png "H200x4 TP4=ch13/tp4/results" \
+      "H200x4 TP4 probe=ch13/tp4-probe/results" "H200x4 DP4/EP4=ch13/ep4/results"
+- code: |
+    from IPython.display import Image
+    Image("figures/nb/ch13_knee.png", width=720)
+- code: |
+    %%bash
+    for v in ep4 tp4; do echo "$ cat code/ch13/goodput_$v.out"; cat code/ch13/goodput_$v.out; done
+- code: |
+    %%bash
+    # TP4 확인 측정: 엔진을 새로 띄우고 같은 예열 뒤 2~5.5 QPS 여섯 단계만 건다
+    if [ "${RUN_GPU:-0}" = 1 ]; then
+      cd code/ch13
+      ./run.sh deploy tp4; WORKLOAD=h100_knee_tp4probe.yaml.in ./run.sh bench tp4-probe
+      cd -; code/post.sh ch13 tp4-probe
+    fi
+    echo "$ cat code/ch13/goodput_tp4-probe.out"; cat code/ch13/goodput_tp4-probe.out
+- code: |
+    %%bash
+    # 벤치 중 엔진 로그(run.sh bench 가 jit|deep_gemm|compil|warn|cudagraph 줄만 추린 것)에서 추론 중 JIT 경고를 센다
+    for v in tp4-probe ep4; do
+      f=code/ch13/engine_$v.log
+      n=$(grep -c 'JIT compilation during inference' $f || true)
+      echo "== $f  lines=$(wc -l < $f)  inference JIT warnings=$n"
+      echo "monitor on: $(grep -m1 'JIT monitor activated' $f | cut -c1-19)"
+      grep 'JIT compilation during inference' $f | sed -E 's/^(\S{19})\S* \((\S+) .*during inference: ([a-z_]+).*/\1  \2  \3/'
+    done
+- md: |
+    ## 정리
+    - 같은 GPU 네 장에서 DP4/EP4 는 9 QPS 까지 무릎 없이 초당 8.36 요청을 냈고 요청의 97% 안팎이 SLO 를 지켰다.
+    - TP4 는 초당 5.91 요청에 그쳤고 2~5 QPS 에서 TPOT 이 100 ms 를 넘어 굿풋이 무너졌다. 이 이상 구간은 확인 측정에서도 되풀이되었으나 원인은 가리지 못했다.
+    - 이 실습은 노드 하나·PCIe·allgather_reducescatter 로 줄인 DP4/EP4 이며 노드 사이 올투올과 DeepEP 는 재지 못한다.
+- code: |
+    %%bash
+    if [ "${RUN_GPU:-0}" = 1 ]; then code/ch13/run.sh teardown tp4; fi
+    echo "teardown: RUN_GPU=${RUN_GPU:-0}"

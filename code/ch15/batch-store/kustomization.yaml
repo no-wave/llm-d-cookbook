@@ -1,0 +1,9 @@
+# 15장 — 배치 게이트웨이의 저장소. 클라우드 서비스 없이 클러스터 안에서 띄운다.
+#   PostgreSQL: 작업·파일 메타데이터(차트 1.0.0 의 dbClient 는 postgresql 하나다)
+#   batch-gateway-pvc: 입력·출력 파일(fs 백엔드). 가이드는 RWX 를 요구하지만 단일 노드에서는
+#   local-path 의 RWO 로도 세 파드(apiserver·processor·gc)가 같은 노드에서 함께 마운트한다.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - postgres.yaml
+  - files-pvc.yaml

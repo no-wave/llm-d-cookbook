@@ -1,0 +1,17 @@
+Pulled: ghcr.io/llm-d/charts/llm-d-router-standalone:v1.0.0
+Digest: sha256:c1d1af55382ef1097188d188070385c6de02b771f34681678e658a59e975024c
+Release "turn-priority-fairness" has been upgraded. Happy Helming!
+NAME: turn-priority-fairness
+LAST DEPLOYED: Sun Nov 15 12:26:32 2026
+NAMESPACE: llm-d-turn-priority
+STATUS: deployed
+REVISION: 3
+TEST SUITE: None
+deployment.apps/turn-priority-fairness-epp restarted
+Waiting for deployment "turn-priority-fairness-epp" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "turn-priority-fairness-epp" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "turn-priority-fairness-epp" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "turn-priority-fairness-epp" rollout to finish: 0 of 1 updated replicas are available...
+deployment "turn-priority-fairness-epp" successfully rolled out
+ch09/run.sh: line 62: unexpected EOF while looking for matching `"'
+rc=2

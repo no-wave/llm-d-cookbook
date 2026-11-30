@@ -1,0 +1,1 @@
+---> will execute: "kubectl --kubeconfig ./code/ch04/ws-sanity/user-20261114-202034-675/environment/context.ctx --context default get pods -l app=llmdbench-harness-launcher,llmdbench.ai/treatment=ko4ck3,llmdbench.ai/role!=summary --namespace llm-d-bench -o jsonpath={.items[*].status.phase}"

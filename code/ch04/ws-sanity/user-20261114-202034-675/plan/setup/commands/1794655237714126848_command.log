@@ -1,0 +1,1 @@
+---> will execute: "helmfile --selector name=qwen-qwe-1a60974c-wen3-32b-ms template -f ./code/ch04/ws-sanity/user-20261114-202034-675/plan/optimized-baseline/helm/helmfile.yaml --skip-schema-validation"

@@ -1,0 +1,42 @@
+file: notebooks/10_Tiered_Prefix_Cache.ipynb
+cwd: .
+timeout: 900
+cells:
+- md: |
+    # 10장 계층형 접두사 캐시
+    배포·검증·벤치(GPU 4장, 호스트 메모리 600~800 GiB)는 RUN_GPU=1 일 때만 code/ch10/run.sh 로 다시 돌린다. 기본값에서는 저장된 기록으로 표와 그래프를 다시 만든다.
+- md: '## 10.3 CPU 층 크기와 라우터 색인 크기'
+- code: |
+    print("lruCapacityPerServer =", 300 * 2**30 // (64 * 262144))
+- md: '## 10.5 배포와 검증'
+- code: |
+    %%bash
+    if [ "${RUN_GPU:-0}" = 1 ]; then for v in native-cpu lmcache-cpu; do code/ch10/run.sh deploy $v; code/ch10/run.sh verify | tee code/ch10/verify_$v.log; code/ch10/run.sh teardown $v; done; fi
+    for v in native-cpu lmcache-cpu; do echo "### $v"; grep -vE 'All commands|If you|deleted|^$' code/ch10/verify_$v.log | sed 's/{[^}]*}//'; done
+- md: '## 10.6 실측'
+- code: |
+    %%bash
+    MPLBACKEND=Agg python3 code/compare.py --out figures/nb/ch10_knee.png "H200x4 optimized-baseline (ch05)=code/ch05/default/results" \
+      "tiered router HBM only=code/ch10/hbm-only/results" "tiered native CPU=code/ch10/native-cpu/results" "tiered LMCache=code/ch10/lmcache-cpu/results" | sed -n '/HBM only/,$p'
+- code: |
+    from IPython.display import Image
+    Image("figures/nb/ch10_knee.png", width=720)
+- code: |
+    %%bash
+    for v in hbm-only native-cpu lmcache-cpu; do echo "# $v"; python3 code/goodput.py code/ch10/$v/results/per_request.csv | sed -n '2,9p'; done
+- code: |
+    # 벤치 전후 누적 지표의 차분
+    import re
+    def tot(f):
+        t = {}
+        for k, v in re.findall(r"^((?:vllm|lmcache):[a-z_]+)\{[^}]*\} (\S+)", open(f).read(), re.M):
+            t[k] = t.get(k, 0) + float(v)
+        return t
+    for v in ("hbm-only", "native-cpu", "lmcache-cpu"):
+        a, b = tot(f"code/ch10/metrics_{v}_0.txt"), tot(f"code/ch10/metrics_{v}.txt")
+        d = {k: b[k] - a.get(k, 0) for k in b}
+        hit = d["vllm:prefix_cache_hits_total"] / d["vllm:prefix_cache_queries_total"]
+        eq = d.get("vllm:external_prefix_cache_queries_total", 0)
+        ext = d.get("vllm:external_prefix_cache_hits_total", 0) / eq if eq else float("nan")
+        print(f"{v:12} HBM hit {hit:.1%}  CPU-tier hit {ext:.1%}  load {d.get('vllm:kv_offload_load_bytes_total',0)/1e12:.2f} TB  "
+              f"store {d.get('vllm:kv_offload_store_bytes_total',0)/1e12:.2f} TB  preempt {d['vllm:num_preemptions_total']:.0f}  done {d['vllm:request_success_total']:.0f}")

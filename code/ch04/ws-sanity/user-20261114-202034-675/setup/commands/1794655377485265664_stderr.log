@@ -1,0 +1,1 @@
+Error from server (NotFound): roles.rbac.authorization.k8s.io "inference-perf-runner-role" not found

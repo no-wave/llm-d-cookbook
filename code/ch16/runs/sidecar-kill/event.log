@@ -1,0 +1,3 @@
+Targeting container "epp". If you don't see processes from this container it may be because the container runtime doesn't support this feature.
+Defaulting debug container name to debugger-s82lc.
+pod/optimized-baseline-epp-5b66dc6b58-nhs6r condition met

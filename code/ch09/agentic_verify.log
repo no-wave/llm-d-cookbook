@@ -1,0 +1,34 @@
+
+[1/4] Verifying health and model discovery at http://127.0.0.1:9000 ...
+  OK  GET /health -> HTTP 200
+  OK  GET /ready -> HTTP 200
+  OK  GET /v1/models -> discovered model: Qwen/Qwen3-32B-FP8
+
+[2/4] Verifying HTTP Mode Stateful /v1/responses API (PostgreSQL persistence) ...
+  OK  Turn 1 stored response id=resp_01a1dc5f-415f-73d3-b8d3-4dc01da3a73f | output='\n\nACK COBALT-7492'
+  OK  Turn 2 continued from previous_response_id=resp_01a1dc5f-415f-73d3-b8d3-4dc01da3a73f -> new id=resp_01a1dc5f-458f-7f51-aa08-e97ee2190e68 | output='\n\nCOBALT-7492'
+  PASS Stateful continuation verified ('COBALT-7492' recalled from PostgreSQL store).
+
+[3/4] Verifying Webhook Mode (HTTP webhook callback + stateful /v1/responses tool loop) ...
+  OK  Model emitted webhook tool call id=chatcmpl-tool-a56299d4ee45f114 name=emit_deployment_webhook args={'service': 'llm-d', 'status': 'ready'}
+  OK  Webhook delivered to http://127.0.0.1:36069/webhook/deployment-events -> ack={'webhook_status': 'delivered', 'ticket_id': 'WH-9981', 'received_event': {'response_id': 'resp_01a1dc5f-4af6-77d1-a88b-cec910b2e490', 'call_id': 'chatcmpl-tool-a56299d4ee45f114', 'tool': 'emit_deployment_webhook', 'arguments': {'service': 'llm-d', 'status': 'ready'}}}
+  OK  Stateful webhook continuation completed id=resp_01a1dc5f-5211-7231-be05-e0756b6e655b | output='\n\nThe deployment webhook for service `llm-d` with status `ready` has been successfully delivered. \n\n**Ticket ID:** `WH-9981`  \n**Response ID:** `resp_01a1dc5f-4af6-77d1-a88b-cec910b2e490`  \n\nLet me know if you need further assistance!'
+  PASS Webhook delivery and stateful tool-output continuation verified (status=completed, linked to resp_01a1dc5f-4af6-77d1-a88b-cec910b2e490).
+
+[4/4] Verifying WebSocket Mode (WS /v1/responses stateful streaming) ...
+  OK  Connected to ws://127.0.0.1:9000/v1/responses (HTTP/1.1 101 Switching Protocols)
+Traceback (most recent call last):
+  File "./code/ch09/../../vendor/llm-d/guides/agentic-api/verify.py", line 458, in <module>
+    main()
+  File "./code/ch09/../../vendor/llm-d/guides/agentic-api/verify.py", line 444, in main
+    verify_websocket_responses(base_url, model)
+  File "./code/ch09/../../vendor/llm-d/guides/agentic-api/verify.py", line 393, in verify_websocket_responses
+    msg = _ws_recv_frame(sock)
+          ^^^^^^^^^^^^^^^^^^^^
+  File "./code/ch09/../../vendor/llm-d/guides/agentic-api/verify.py", line 329, in _ws_recv_frame
+    first2 = recv_exact(2)
+             ^^^^^^^^^^^^^
+  File "./code/ch09/../../vendor/llm-d/guides/agentic-api/verify.py", line 323, in recv_exact
+    chunk = sock.recv(n - len(buf))
+            ^^^^^^^^^^^^^^^^^^^^^^^
+TimeoutError: timed out

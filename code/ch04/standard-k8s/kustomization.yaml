@@ -1,0 +1,10 @@
+# 4장 기준선 — llm-d Router 없이 vLLM 두 벌 앞에 일반 ClusterIP Service(kube-proxy 무작위 분산)만 둔다.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../../vendor/llm-d/guides/optimized-baseline/modelserver/gpu/vllm/base
+  - service.yaml
+namePrefix: std-
+components:
+  - ../../components/qwen3-32b-fp8
+  - ../../components/host-model-cache

@@ -1,0 +1,59 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: llm-d-prism
+  namespace: llm-d-bench
+  labels:
+    app.kubernetes.io/name: llm-d-prism
+    app.kubernetes.io/managed-by: llm-d-benchmark
+    llm-d-benchmark.ai/persist: "true"
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: llm-d-prism
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: llm-d-prism
+        llm-d-benchmark.ai/persist: "true"
+    spec:
+      containers:
+        - name: prism
+          image: ghcr.io/llm-d/llm-d-prism:v1.0.0
+          imagePullPolicy: Always
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            - name: PORT
+              value: "8080"
+            - name: PRISM_LOCAL_DIR
+              value: "/requests"
+            - name: DEFAULT_BUCKETS
+              value: ","
+          volumeMounts:
+            - name: requests
+              mountPath: /requests
+              readOnly: true
+      volumes:
+        - name: requests
+          persistentVolumeClaim:
+            claimName: workload-pvc
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: llm-d-prism
+  namespace: llm-d-bench
+  labels:
+    app.kubernetes.io/name: llm-d-prism
+    app.kubernetes.io/managed-by: llm-d-benchmark
+    llm-d-benchmark.ai/persist: "true"
+spec:
+  selector:
+    app.kubernetes.io/name: llm-d-prism
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080

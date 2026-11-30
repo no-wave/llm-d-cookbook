@@ -1,0 +1,52 @@
+file: notebooks/03_Single_Node_GPU_Kubernetes.ipynb
+cwd: .
+timeout: 900
+cells:
+- md: |
+    # 3장 단일 노드 GPU 쿠버네티스 실습 환경의 구축
+    설치 셀(sudo 스크립트, 클라이언트 도구, GPU Operator)은 시스템을 바꾸므로 RUN_INSTALL=1 일 때만 실행한다.
+    기본값에서는 설치가 끝난 클러스터의 상태를 읽기만 한다. sudo 스크립트는 비밀번호가 필요하므로 터미널에서 직접 돌린다.
+- md: '## 3.2 k3s 설치'
+- code: |
+    %%bash
+    if [ "${RUN_INSTALL:-0}" = 1 ]; then echo "터미널에서: sudo bash setup/00_host_sudo.sh"; fi
+    grep -nE '^(echo|curl|apt|sysctl)' setup/00_host_sudo.sh | cut -c1-150
+- code: |
+    %%bash
+    k3s --version | head -1
+    kubectl get nodes
+- md: '## 3.3 클라이언트 도구와 GPU Operator'
+- code: |
+    %%bash
+    if [ "${RUN_INSTALL:-0}" = 1 ]; then bash setup/01_client_tools.sh; fi
+    helm version --short; yq --version; helmfile --version | head -1; kustomize version
+- code: |
+    %%bash
+    if [ "${RUN_INSTALL:-0}" = 1 ]; then bash setup/02_gpu_operator.sh; fi
+    helm list -n gpu-operator --short
+    kubectl get node -o jsonpath='{.items[0].status.allocatable.nvidia\.com/gpu}{"\n"}'
+    kubectl get pods -n gpu-operator --no-headers | awk '{print $1, $2, $3}'
+- md: '## 3.4 llm-d 저장소와 CRD'
+- code: |
+    %%bash
+    git -C vendor/llm-d log -1 --format='%h %cd'
+    grep -E "^export (GATEWAY_API|GAIE|ROUTER_CHART|ROUTER_EPP|LWS)_VERSION" vendor/llm-d/guides/env.sh
+    kubectl get crd --no-headers | awk '{print $1}' | grep -E "gateway|inference"
+- code: |
+    %%bash
+    grep done setup/model_download.log; for d in .model-cache/hub/models--Qwen--*; do du -shL $d; done
+- md: '## 3.5 시뮬레이터 스모크 테스트'
+- code: |
+    %%bash
+    kubectl get pods,inferencepool -n llm-d-sim
+- code: |
+    %%bash
+    kubectl run nb-curl -n llm-d-sim --rm -i --restart=Never --image=cfmanteiga/alpine-bash-curl-jq:latest -- \
+      sh -c 'for i in 1 2 3; do curl -s http://sim-router-epp:80/v1/completions -H "Content-Type: application/json" \
+        -d "{\"model\":\"Qwen/Qwen3-32B\",\"prompt\":\"llm-d smoke test $i\",\"max_tokens\":8}" | head -c 160; echo; done' 2>&1 | grep -v 'pod "nb-curl" deleted'
+- md: '## 3.6 벤치마크 도구'
+- code: |
+    %%bash
+    git -C vendor/llm-d-benchmark log -1 --format='%h %cd'
+    vendor/llm-d-benchmark/.venv/bin/llmdbenchmark --version 2>&1 | tail -1
+    kubectl get pvc -n llm-d-bench

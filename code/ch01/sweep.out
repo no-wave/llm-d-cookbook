@@ -1,0 +1,10 @@
+prefill: words  ttft_ms
+           250     36.1
+          1000     86.0
+          4000    333.6
+         16000   1470.0
+decode: concurrency  tpot_ms  tok_per_s
+                  1     7.95        123
+                  4     8.24        414
+                 16     9.11       1383
+                 64    15.33       2885

@@ -1,0 +1,52 @@
+
+2026-11-14 20:20:36,444 - WARNING - ⚠️ CLI --models override (Qwen/Qwen3-32B) will not propagate into decode.vllm.customCommand. Update the customCommand in your scenario to match, or remove customCommand to use the auto-generated command.
+
+
+
+2026-11-14 20:22:57,288 - ERROR   - ❌     | Command failed: "kubectl --kubeconfig ./code/ch04/ws-sanity/user-20261114-202034-675/environment/context.ctx --context default apply -f ./code/ch04/ws-sanity/user-20261114-202034-675/plan/optimized-baseline/01_pvc_workload-pvc.yaml --namespace llm-d-bench"
+2026-11-14 20:22:57,288 - ERROR   - ❌     | stderr: The PersistentVolumeClaim "workload-pvc" is invalid: 
+* spec: Forbidden: spec is immutable after creation except resources.requests and volumeAttributesClassName for bound claims
+@@ -1,6 +1,6 @@
+ {
+  "AccessModes": [
+-  "ReadWriteOnce"
++  "ReadWriteMany"
+  ],
+  "Selector": null,
+  "Resources": {
+@@ -10,7 +10,7 @@
+   }
+  },
+  "VolumeName": "pvc-fb7ee12e-b95d-4d72-a640-b3a7ce7cb644",
+- "StorageClassName": "local-path",
++ "StorageClassName": null,
+  "VolumeMode": "Filesystem",
+  "DataSource": null,
+2026-11-14 20:22:57,288 - WARNING - ⚠️     | Could not ensure workload PVC (non-fatal): The PersistentVolumeClaim "workload-pvc" is invalid: 
+* spec: Forbidden: spec is immutable after creation except resources.requests and volumeAttributesClassName for bound claims
+@@ -1,6 +1,6 @@
+ {
+  "AccessModes": [
+-  "ReadWriteOnce"
++  "ReadWriteMany"
+  ],
+  "Selector": null,
+  "Resources": {
+@@ -10,7 +10,7 @@
+   }
+  },
+  "VolumeName": "pvc-fb7ee12e-b95d-4d72-a640-b3a7ce7cb644",
+- "StorageClassName": "local-path",
++ "StorageClassName": null,
+  "VolumeMode": "Filesystem",
+  "DataSource": null,
+  "DataSourceRef": null,
+
+* spec.resources.requests.storage: Forbidden: field can not be less than status.capacity
+
+
+
+2026-11-14 20:23:06,629 - WARNING - ⚠️     | Cluster platform type could not be identified (detection in step 00 matched none of OpenShift/GKE/Kind/Minikube); LLMDBENCH_CLUSTER_TYPE will be set to 'unrecognized' in the harness pod.
+
+
+

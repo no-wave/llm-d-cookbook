@@ -1,0 +1,28 @@
+All commands and output from this session will be recorded in container logs, including credentials and sensitive information passed through the command prompt.
+If you don't see a command prompt, try pressing enter.
+{"model":"Qwen/Qwen3-32B-FP8","choices":[" a powerful orchestration system for managing containerized applications, and one of its core features is the ability to manage storage through"]}
+pod "curl-test" deleted from llm-d-autoscaling namespace
+Prometheus: 
+NAME                          SCALETARGETKIND      SCALETARGETNAME                             MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS     AUTHENTICATIONS   AGE
+optimized-baseline-keda-epp   apps/v1.Deployment   optimized-baseline-nvidia-gpu-vllm-decode   1     4     True    False    False      False    prometheus                     4s
+NAME                          REFERENCE                                              TARGETS      MINPODS   MAXPODS   REPLICAS   AGE
+keda-hpa-optimized-baseline   Deployment/optimized-baseline-nvidia-gpu-vllm-decode   0/16 (avg)   1         4         1          4s
+[
+  {
+    "external": {
+      "current": {
+        "averageValue": "0"
+      },
+      "metric": {
+        "name": "s0-prometheus",
+        "selector": {
+          "matchLabels": {
+            "scaledobject.keda.sh/name": "optimized-baseline-keda-epp"
+          }
+        }
+      }
+    },
+    "type": "External"
+  }
+]
+{"scaleDown":{"policies":[{"periodSeconds":15,"type":"Percent","value":100}],"selectPolicy":"Max","stabilizationWindowSeconds":300},"scaleUp":{"policies":[{"periodSeconds":15,"type":"Percent","value":100}],"selectPolicy":"Max","stabilizationWindowSeconds":300}}

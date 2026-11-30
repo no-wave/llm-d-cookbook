@@ -1,0 +1,12 @@
+# 14장 — 가이드의 inflight ScaledObject(흐름 제어 없음, 레플리카당 16)를 그대로 쓰고 상한만 GPU 수에 맞춰 4로 낮춘다.
+# 안정화 창(확장·축소 모두 300초), 폴링 15초, 임계값 16 은 가이드 값 그대로다. ${...} 는 run.sh 가 envsubst 로 채운다.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../../../vendor/llm-d/guides/workload-autoscaling/keda-epp/optimized-baseline/overlays/k8s/inflight
+patches:
+  - target: {kind: ScaledObject, name: optimized-baseline-keda-epp}
+    patch: |-
+      - op: replace
+        path: /spec/maxReplicaCount
+        value: 4

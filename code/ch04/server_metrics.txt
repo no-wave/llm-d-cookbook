@@ -1,0 +1,10 @@
+# pod/std-optimized-baseline-nvidia-gpu-vllm-decode-576c465b6f-xk4tf
+vllm:prefix_cache_queries_total{engine="0",model_name="Qwen/Qwen3-32B-FP8"} 6.89472e+07
+vllm:prefix_cache_hits_total{engine="0",model_name="Qwen/Qwen3-32B-FP8"} 3.6430512e+07
+vllm:num_preemptions_total{engine="0",model_name="Qwen/Qwen3-32B-FP8"} 1372.0
+vllm:request_success_total{engine="0",finished_reason="length",model_name="Qwen/Qwen3-32B-FP8"} 7342.0
+# pod/std-optimized-baseline-nvidia-gpu-vllm-decode-576c465b6f-xxzw5
+vllm:prefix_cache_queries_total{engine="0",model_name="Qwen/Qwen3-32B-FP8"} 7.0372803e+07
+vllm:prefix_cache_hits_total{engine="0",model_name="Qwen/Qwen3-32B-FP8"} 3.7465728e+07
+vllm:num_preemptions_total{engine="0",model_name="Qwen/Qwen3-32B-FP8"} 1419.0
+vllm:request_success_total{engine="0",finished_reason="length",model_name="Qwen/Qwen3-32B-FP8"} 7292.0

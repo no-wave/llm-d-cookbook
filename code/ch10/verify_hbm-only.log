@@ -1,0 +1,22 @@
+request 1: HTTP 200
+request 2: HTTP 200
+request 3: HTTP 200
+request 4: HTTP 200
+request 5: HTTP 200
+request 6: HTTP 200
+request 7: HTTP 200
+request 8: HTTP 200
+request 9: HTTP 200
+request 10: HTTP 200
+== gpu-vllm-decode-9f4d5ffd7-62hbq
+vllm:prefix_cache_queries_total 19111.0
+vllm:prefix_cache_hits_total 17008.0
+vllm:external_prefix_cache_queries_total 0.0
+vllm:external_prefix_cache_hits_total 0.0
+vllm:num_preemptions_total 0.0
+== gpu-vllm-decode-9f4d5ffd7-sw6cr
+vllm:prefix_cache_queries_total 0.0
+vllm:prefix_cache_hits_total 0.0
+vllm:external_prefix_cache_queries_total 0.0
+vllm:external_prefix_cache_hits_total 0.0
+vllm:num_preemptions_total 0.0

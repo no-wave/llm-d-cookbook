@@ -1,0 +1,20 @@
+# 10장 — tiered-prefix-cache 의 vLLM native OffloadingConnector(레플리카마다 CPU 300 GiB) + 책 공용 모델(FP8)·모델 캐시.
+# 이 오버레이는 args[0] 에 bash 스크립트를 넣으므로 공용 FP8 컴포넌트(args/0 교체)를 쓰지 않고 스크립트를 통째로 바꾼다.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../../vendor/llm-d/guides/tiered-prefix-cache/modelserver/gpu/vllm/native/cpu/base
+components:
+  - ../../components/host-model-cache
+patches:
+  - target: {kind: Deployment}
+    patch: |-
+      - op: replace
+        path: /spec/template/spec/containers/0/args/0
+        value: |
+          exec vllm serve \
+            Qwen/Qwen3-32B-FP8 \
+            --tensor-parallel-size=2 \
+            --kv-transfer-config \
+            '{"kv_connector":"OffloadingConnector","kv_role":"kv_both","kv_connector_extra_config":{"cpu_bytes_to_use":322122547200}}' \
+            --shutdown-timeout=45

@@ -1,0 +1,8 @@
+start 06:51:32 qps=1.0 duration=1800.0s max_tokens=300
+sent 1800  ok=1797  truncated=3
+non-ok by start time (s from event, 10 s bins):
+      +0s  truncated              1
+    +230s  truncated              1
+    +240s  truncated              1
+first non-ok +0.1s  last non-ok +240.1s
+ttft ms p50 91  p99 97  max 99

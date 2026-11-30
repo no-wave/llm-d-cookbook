@@ -1,0 +1,26 @@
+# 9장 — turn-priority-fairness 가이드의 GPU vLLM 오버레이(Qwen3-30B-A3B-Instruct-2507, TP4 × 1, CPU KV 오프로드 512 GiB)를
+# 그대로 쓰고 모델 캐시만 더한다. 가이드가 H200 에서 잰 구성과 같다.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../../vendor/llm-d/guides/turn-priority-fairness/modelserver/gpu/vllm/base
+components:
+  - ../../components/host-model-cache
+# vLLM 0.31 은 가이드의 --hf-overrides 키(rope_scaling)를 적용하지 않아 --max-model-len=1010000 이 모델 고유 길이
+# 262144 를 넘는다는 검증 오류로 시작하지 못한다. 같은 YaRN 설정을 0.31 형식(rope_parameters)으로 옮긴다.
+# rope_theta 10000000 은 모델 config.json 의 값이다.
+patches:
+  - target: {kind: Deployment}
+    patch: |-
+      - op: test
+        path: /spec/template/spec/containers/0/args/4
+        value: --max-model-len=1010000
+      - op: replace
+        path: /spec/template/spec/containers/0/args/5
+        value: '--hf-overrides={"max_position_embeddings":1048576,"rope_parameters":{"rope_type":"yarn","factor":4.0,"original_max_position_embeddings":262144,"rope_theta":10000000}}'
+  # GPU 4장을 다 쓰는 레플리카 하나는 롤링 업데이트를 할 수 없다(새 파드가 GPU 를 못 받아 Pending). 내렸다 올린다.
+  - target: {kind: Deployment}
+    patch: |-
+      - op: replace
+        path: /spec/strategy
+        value: {type: Recreate}

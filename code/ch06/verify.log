@@ -1,0 +1,20 @@
+OK: 10.42.0.57
+OK: 10.42.0.56
+All commands and output from this session will be recorded in container logs, including credentials and sensitive information passed through the command prompt.
+If you don't see a command prompt, try pressing enter.
+pod "render-check" deleted from llm-d-precise-prefix namespace
+All commands and output from this session will be recorded in container logs, including credentials and sensitive information passed through the command prompt.
+If you don't see a command prompt, try pressing enter.
+request 1: HTTP 200
+request 2: HTTP 200
+request 3: HTTP 200
+request 4: HTTP 200
+request 5: HTTP 200
+request 6: HTTP 200
+request 7: HTTP 200
+request 8: HTTP 200
+request 9: HTTP 200
+request 10: HTTP 200
+pod "prefix-test" deleted from llm-d-precise-prefix namespace
+requests per pod before: 0 0  after: 0 10
+epp log lines mentioning kv events: 10

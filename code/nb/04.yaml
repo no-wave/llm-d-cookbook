@@ -1,0 +1,39 @@
+file: notebooks/04_Benchmark_Methodology.ipynb
+cwd: .
+timeout: 900
+cells:
+- md: |
+    # 4장 추론 벤치마크 방법론과 Prism 결과 비교
+    배포와 벤치(약 두 시간, GPU 4장)는 code/ch04/run.sh 로 돌린다. 이 노트북은 RUN_GPU=1 일 때만 그것을 다시 돌리고,
+    기본값에서는 저장된 결과(code/ch04/results)와 Prism 번들(code/prism/runs)로 표·그래프·굿풋을 다시 만든다.
+- md: '## 4.2 llm-d-benchmark 와 벤치마크 리포트'
+- code: |
+    %%bash
+    find code/ch04/ws-sanity -path '*results*' -type f | sed 's#.*/results/##' | sort -u
+- md: '## 4.3 Prism 의 기준 워크로드'
+- code: |
+    %%bash
+    yq -M '.data.shared_prefix, .load.stages' code/prism/h100_knee_ladder.config.yaml | head -30
+- code: |
+    %%bash
+    python3 code/compare.py "H100x8 k8s Service=code/prism/runs/run-20260901-h100-standard-k8s.json"
+- md: '## 4.4 일반 쿠버네티스 Service 기준선의 실측'
+- code: |
+    %%bash
+    if [ "${RUN_GPU:-0}" = 1 ]; then (cd code/ch04 && ./run.sh > run.log 2>&1); fi
+    sed -n '8,11p' code/ch04/run.log | cut -c1-110
+- code: |
+    %%bash
+    MPLBACKEND=Agg python3 code/compare.py --out figures/nb/ch04_knee.png \
+      "H200x4 k8s Service=code/ch04/results" \
+      "H100x8 k8s Service=code/prism/runs/run-20260901-h100-standard-k8s.json"
+- code: |
+    from IPython.display import Image
+    Image("figures/nb/ch04_knee.png", width=720)
+- code: |
+    %%bash
+    grep -E 'preempt|prefix' code/ch04/server_metrics.txt | sed 's/{[^}]*}//'
+- md: '## 4.6 서비스 수준 목표와 굿풋'
+- code: |
+    %%bash
+    python3 code/goodput.py code/ch04/results/per_request.csv

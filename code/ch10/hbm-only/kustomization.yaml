@@ -1,0 +1,15 @@
+# 10장 대조군 — native-cpu 와 같은 파드·라우터에서 오프로드 커넥터만 뺀다(HBM 만 쓴다).
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../native-cpu
+patches:
+  - target: {kind: Deployment}
+    patch: |-
+      - op: replace
+        path: /spec/template/spec/containers/0/args/0
+        value: |
+          exec vllm serve \
+            Qwen/Qwen3-32B-FP8 \
+            --tensor-parallel-size=2 \
+            --shutdown-timeout=45

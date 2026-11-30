@@ -1,0 +1,32 @@
+file: notebooks/01_LLM_Inference_Compute_Structure.ipynb
+cwd: .
+timeout: 900
+cells:
+- md: |
+    # 1장 대규모 언어 모델 추론의 계산 구조
+    1.3절의 KV 캐시 계산은 모델 설정 파일만으로 돈다. 1.6절의 실측은 vLLM 서버(Qwen3-32B-FP8, TP2) 하나가 필요하다.
+    서버가 없으면 RUN_GPU=0 으로 두고 원고에 실은 기록(code/ch01/*.out)을 읽는다.
+- md: '## 1.2 KV 캐시의 크기와 메모리 예산'
+- code: |
+    %%bash
+    python3 code/ch01.py
+- md: |
+    ## 1.5 단일 vLLM 서버의 실측
+    VLLM_URL 에 서버 주소를 넣고 RUN_GPU=1 로 실행하면 다시 잰다. 예: 4장 기준선 레플리카 하나를 port-forward 한다.
+- code: |
+    %%bash
+    RUN_GPU=${RUN_GPU:-0}; VLLM_URL=${VLLM_URL:-http://127.0.0.1:18000}
+    if [ "$RUN_GPU" = 1 ]; then
+      python3 code/ch01/sweep.py $VLLM_URL Qwen/Qwen3-32B-FP8 | tee code/ch01/sweep.out
+    else
+      echo "(기록) code/ch01/sweep.out — 2026-11-14, H200 NVL TP2, vLLM 0.31.0"; cat code/ch01/sweep.out
+    fi
+- code: |
+    %%bash
+    echo "(기록) code/ch01/tokens.out — 단어 수와 /tokenize 토큰 수"; cat code/ch01/tokens.out
+- code: |
+    # 프리필 처리 속도(토큰/s) = 입력 토큰 / TTFT
+    tok = [int(l.split()[3]) for l in open("code/ch01/tokens.out")][:4]
+    ttft = [float(l.split()[1]) for l in open("code/ch01/sweep.out").read().split("decode")[0].splitlines()[1:]]
+    for n, t in zip(tok, ttft):
+        print(f"{n:>6} tokens  {t:8.1f} ms  {n / t * 1e3:8.0f} tok/s")

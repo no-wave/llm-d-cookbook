@@ -1,0 +1,41 @@
+# h100_knee_ladder 의 앞 7단계(1~6 QPS)만 남긴 단축판 — 12장 2P1D 재측정용. 시드·요청 모양·단계 길이는 같다.
+# 공유 접두사: 시스템 프롬프트 150개 × 사용자 5명, 6000 + 1200 토큰 입력, 1000 토큰 출력
+load:
+  type: poisson
+  interval: 30.0
+  stages:
+    - {rate: 6.0, duration: 150}   # 예열
+    - {rate: 1.0, duration: 300}
+    - {rate: 2.0, duration: 300}
+    - {rate: 3.0, duration: 300}
+    - {rate: 4.0, duration: 300}
+    - {rate: 4.5, duration: 300}
+    - {rate: 5.0, duration: 300}
+    - {rate: 6.0, duration: 300}
+  num_workers: 32
+  worker_max_concurrency: 100
+  worker_max_tcp_connections: 2500
+  base_seed: 20261114
+api:
+  type: completion
+  streaming: true
+server:
+  type: vllm
+  model_name: REPLACE_ENV_LLMDBENCH_DEPLOY_CURRENT_MODEL
+  base_url: REPLACE_ENV_LLMDBENCH_HARNESS_STACK_ENDPOINT_URL
+  ignore_eos: true
+tokenizer:
+  pretrained_model_name_or_path: REPLACE_ENV_LLMDBENCH_DEPLOY_CURRENT_MODEL
+data:
+  type: shared_prefix
+  shared_prefix:
+    num_unique_system_prompts: 150
+    num_users_per_system_prompt: 5
+    system_prompt_len: 6000
+    question_len: 1200
+    output_len: 1000
+    enable_multi_turn_chat: false
+report:
+  request_lifecycle: {summary: true, per_stage: true, per_request: true}
+storage:
+  local_storage: {path: /workspace}

@@ -1,0 +1,11 @@
+# 16장 snapshot 이 구간 질의(query_range)로 뽑는 시계열. 이름|PromQL. docs/operations/observability/promql.md 에서 골랐다.
+epp_rps|sum(rate(llm_d_epp_request_total[1m]))
+epp_err_rps|sum(rate(llm_d_epp_request_error_total[1m]))
+epp_ready_endpoints|max(llm_d_epp_ready_endpoints)
+vllm_running|sum by(pod) (vllm:num_requests_running)
+vllm_waiting|sum by(pod) (vllm:num_requests_waiting)
+vllm_gen_tps|sum by(pod) (rate(vllm:generation_tokens_total[1m]))
+vllm_ttft_p99|histogram_quantile(0.99, sum by(le) (rate(vllm:time_to_first_token_seconds_bucket[1m])))
+kv_usage|avg by(pod) (vllm:kv_cache_usage_perc)
+gpu_util|avg by(gpu) (DCGM_FI_DEV_GPU_UTIL)
+epp_req_by_pod|sum by(pod) (llm_d_epp_request_total)

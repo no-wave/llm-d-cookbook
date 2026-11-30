@@ -1,0 +1,72 @@
+apiVersion: v1
+data:
+  latest: 'endpoint_url: http://sim-router-epp.llm-d-sim.svc.cluster.local:80
+
+    experiment_ids:
+
+    - inference-perf-1794655386-ko4ck3
+
+    harness: inference-perf
+
+    hostname: user
+
+    model: Qwen/Qwen3-32B
+
+    namespace: llm-d-bench
+
+    output: local
+
+    parallelism: 1
+
+    pvc_name: workload-pvc
+
+    pvc_results_paths:
+
+    - /requests/inference-perf-1794655386-ko4ck3_1
+
+    pvc_results_prefix: /requests
+
+    timestamp: 20261114T112403Z
+
+    user: user
+
+    workload: sanity_random.yaml
+
+    '
+  run-20261114T112403Z: 'endpoint_url: http://sim-router-epp.llm-d-sim.svc.cluster.local:80
+
+    experiment_ids:
+
+    - inference-perf-1794655386-ko4ck3
+
+    harness: inference-perf
+
+    hostname: user
+
+    model: Qwen/Qwen3-32B
+
+    namespace: llm-d-bench
+
+    output: local
+
+    parallelism: 1
+
+    pvc_name: workload-pvc
+
+    pvc_results_paths:
+
+    - /requests/inference-perf-1794655386-ko4ck3_1
+
+    pvc_results_prefix: /requests
+
+    timestamp: 20261114T112403Z
+
+    user: user
+
+    workload: sanity_random.yaml
+
+    '
+kind: ConfigMap
+metadata:
+  name: llm-d-benchmark-run-parameters
+  namespace: llm-d-bench

@@ -1,0 +1,3 @@
+tenant      sent    ok  other   ttft50   ttft90   ttft99   e2e50
+realtime     629   629      0      590     1075     1948    35.5
+non-ok: none

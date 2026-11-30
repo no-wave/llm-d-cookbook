@@ -1,0 +1,14 @@
+llm_d_epp_flow_control_pool_saturation{inference_pool="llm-d-router",stage="decode"} 1
+llm_d_epp_flow_control_pool_saturation{inference_pool="llm-d-router",stage="effective"} 1
+llm_d_epp_flow_control_queue_size{fairness_id="batch",inference_pool="llm-d-router",model_name="Qwen/Qwen3-32B-FP8",priority="-10",target_model_name="Qwen/Qwen3-32B-FP8"} 0
+llm_d_epp_flow_control_queue_size{fairness_id="batch",inference_pool="llm-d-router",model_name="Qwen/Qwen3-32B-FP8",priority="30",target_model_name="Qwen/Qwen3-32B-FP8"} 0
+llm_d_epp_flow_control_queue_size{fairness_id="realtime",inference_pool="llm-d-router",model_name="Qwen/Qwen3-32B-FP8",priority="100",target_model_name="Qwen/Qwen3-32B-FP8"} 0
+llm_d_epp_flow_control_request_queue_duration_seconds_count{fairness_id="batch",inference_pool="llm-d-router",model_name="Qwen/Qwen3-32B-FP8",outcome="Dispatched",priority="-10",target_model_name="Qwen/Qwen3-32B-FP8"} 2222
+llm_d_epp_flow_control_request_queue_duration_seconds_count{fairness_id="batch",inference_pool="llm-d-router",model_name="Qwen/Qwen3-32B-FP8",outcome="Dispatched",priority="30",target_model_name="Qwen/Qwen3-32B-FP8"} 27
+llm_d_epp_flow_control_request_queue_duration_seconds_count{fairness_id="realtime",inference_pool="llm-d-router",model_name="Qwen/Qwen3-32B-FP8",outcome="Dispatched",priority="100",target_model_name="Qwen/Qwen3-32B-FP8"} 1257
+llm_d_epp_flow_control_requests_total{inference_pool="llm-d-router",outcome="Dispatched",priority="-10"} 5334
+llm_d_epp_flow_control_requests_total{inference_pool="llm-d-router",outcome="Dispatched",priority="100"} 1886
+llm_d_epp_flow_control_requests_total{inference_pool="llm-d-router",outcome="Dispatched",priority="30"} 28
+llm_d_epp_flow_control_revocations_issued_total{inference_pool="llm-d-router",priority="100"} 755
+llm_d_epp_flow_control_revocations_issued_total{inference_pool="llm-d-router",priority="30"} 19
+llm_d_epp_flow_control_revocations_total{inference_pool="llm-d-router",outcome="confirmed"} 774

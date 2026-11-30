@@ -1,0 +1,102 @@
+file: notebooks/15_Batch_Gateway.ipynb
+cwd: .
+timeout: 900
+cells:
+- md: |
+    # 15장 배치 게이트웨이와 비동기 처리
+    배포·검증과 여섯 팔의 공존 실험(GPU 4장, 팔 하나에 15~25분)은 RUN_GPU=1 일 때만 code/ch15/run.sh 로 다시 돌린다.
+    기본값에서는 code/ch15/results 에 저장된 팔별 기록으로 표와 그래프를 다시 만든다. 아직 없는 결과는 「결과 없음」으로 표시하고 넘어간다.
+- md: '## 15.5 단일 노드 구성과 배포'
+- code: |
+    %%bash
+    yq -M '.processor.config | {"dispatchMode": .dispatchMode, "globalInferenceGateway": .globalInferenceGateway, "concurrency": .concurrency}' \
+      code/ch15/batch-gateway.values.yaml || true
+- code: |
+    %%bash
+    if [ "${RUN_GPU:-0}" = 1 ]; then cd code/ch15 && ./run.sh deploy && ./run.sh verify 2>&1 | tee verify.log; cd -; fi
+    for f in code/ch15/router-evict.values.yaml code/ch15/async.values.yaml; do
+      echo "== $f"; [ -f $f ] || { echo "결과 없음: $f"; continue; }
+      grep -nE 'maxConcurrency|enableEviction|workers' $f || true
+    done
+- code: |
+    %%bash
+    f=code/ch15/verify.log
+    [ -f $f ] || { echo "결과 없음: $f"; exit 0; }
+    grep -vE '^$' $f | cut -c1-160
+- md: '## 15.6 대화형 부하와 배치 작업의 공존 실험'
+- code: |
+    %%bash
+    # 팔: alone → batch-only → gw-evict → async-evict → gw-noprotect → gw-holdback
+    if [ "${RUN_GPU:-0}" = 1 ]; then cd code/ch15; ./run.sh all; cd -; fi
+    R=code/ch15/results
+    [ -d $R ] || { echo "결과 없음: $R"; exit 0; }
+    arms=()
+    for a in alone batch-only gw-evict async-evict gw-noprotect gw-holdback; do
+      if [ -f $R/$a/vllm.tsv ]; then arms+=("$R/$a"); else echo "결과 없음: $R/$a"; fi
+    done
+    [ ${#arms[@]} -ge 1 ] || exit 0
+    python3 code/ch15/summarize.py "${arms[@]}"
+- code: |
+    %%bash
+    # 배치 쪽 최종 상태: 게이트웨이는 작업 객체의 request_counts, 비동기는 결과 목록의 상태 코드 집계
+    R=code/ch15/results
+    [ -d $R ] || { echo "결과 없음: $R"; exit 0; }
+    for a in batch-only gw-evict gw-noprotect gw-holdback; do
+      f=$R/$a/batch_final.json; [ -f $f ] || { echo "$a: 결과 없음"; continue; }
+      echo "$a: $(jq -c '{status, request_counts}' $f)"
+    done
+    f=$R/async-evict/async_results.txt
+    [ -f $f ] && echo "async-evict: $(cat $f)" || echo "async-evict: 결과 없음"
+- code: |
+    %%bash
+    # 퇴출(revocation)과 대역별 대기 — 실험 전후 EPP 흐름 제어 지표
+    R=code/ch15/results
+    [ -d $R ] || { echo "결과 없음: $R"; exit 0; }
+    for a in gw-evict async-evict gw-noprotect gw-holdback; do
+      f=$R/$a/epp_after.txt; echo "== $a"
+      [ -f $f ] || { echo "결과 없음: $f"; continue; }
+      grep -E 'revocations|requests_total' $f | sed -E 's/\{[^}]*(priority="[^"]*")[^}]*\}/{\1}/' | head -12 || true
+    done
+- code: |
+    # 대화형 TTFT 분포(팔별)와 배치 진행(끝난 요청 수의 시계열)
+    import csv, os, re
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    R, out = "code/ch15/results", "figures/nb/ch15_coexist.png"
+    arms = [a for a in ("alone", "gw-evict", "async-evict", "gw-noprotect", "gw-holdback", "batch-only")
+            if os.path.exists(f"{R}/{a}/vllm.tsv")]
+    if not arms:
+        print("결과 없음:", R)
+    else:
+        COL = {"alone": "#1C1C1A", "gw-evict": "#E32C24", "async-evict": "#F2A09C", "gw-noprotect": "#8C8C88",
+               "gw-holdback": "#2F6FB0", "batch-only": "#C9C9C9"}   # 실험마다 두 칸에서 같은 색
+        fig, (a1, a2) = plt.subplots(1, 2, figsize=(9, 3.4))
+        for a in arms:
+            p = f"{R}/{a}/interactive/requests.csv"
+            if os.path.exists(p):
+                t = sorted(float(r["ttft_ms"]) / 1e3 for r in csv.DictReader(open(p)) if r["status"] == "ok" and r["ttft_ms"])
+                if t:
+                    a1.plot(t, [(i + 1) / len(t) for i in range(len(t))], label=a, lw=1.4, color=COL[a])
+            b = f"{R}/{a}/batch.tsv"
+            if os.path.exists(b):
+                pts = [tuple(map(float, l.split()[:2])) for l in open(b) if re.match(r"^[0-9.]+\s+[0-9]+", l)]
+                if pts:
+                    a2.plot([(x - pts[0][0]) / 60 for x, _ in pts], [y for _, y in pts], label=a, lw=1.4, color=COL[a])
+        a1.axvline(2.0, ls="--", lw=0.8, color="#E32C24")    # TTFT SLO 2초(4장)
+        a1.set_xscale("log"); a1.set_xlabel("interactive TTFT (s)"); a1.set_ylabel("CDF"); a1.legend(frameon=False, fontsize=7)
+        a2.set_xlabel("minutes from batch submit"); a2.set_ylabel("batch requests done"); a2.legend(frameon=False, fontsize=7)
+        for a in (a1, a2):
+            a.grid(alpha=0.3); a.spines[["top", "right"]].set_visible(False)
+        fig.tight_layout(); os.makedirs(os.path.dirname(out), exist_ok=True); fig.savefig(out, dpi=200)
+        print(out)
+- code: |
+    import os
+    from IPython.display import Image
+    p = "figures/nb/ch15_coexist.png"
+    Image(p, width=720) if os.path.exists(p) else print("그림 없음:", p)
+- code: |
+    %%bash
+    if [ "${RUN_GPU:-0}" = 1 ]; then code/ch15/run.sh teardown; fi
+    f=code/ch15/results/summary.txt
+    [ -f $f ] && { echo "== $f"; cat $f; } || echo "결과 없음: $f"

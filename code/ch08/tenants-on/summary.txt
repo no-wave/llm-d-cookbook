@@ -1,0 +1,4 @@
+tenant      sent    ok  other   ttft50   ttft90   ttft99   e2e50
+tenant-a    1819  1817      2    19110    31017    35945    76.8
+tenant-b    1788   253   1535    41751    60970    62674    76.0
+non-ok: tenant-a/http503=2, tenant-b/http429=1535

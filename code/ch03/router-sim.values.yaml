@@ -1,0 +1,9 @@
+# 3장 스모크 테스트용 라우터 값 — optimized-baseline 값 위에 덮어 시뮬레이터 파드를 고른다.
+router:
+  modelServers:
+    matchLabels:
+      llm-d.ai/guide: "sim-smoke"
+  epp:
+    resources: {requests: {cpu: "1", memory: 1Gi}, limits: {memory: 4Gi}}
+  proxy:
+    resources: {requests: {cpu: "1", memory: 1Gi}, limits: {memory: 4Gi}}

@@ -1,0 +1,24 @@
+
+[1/4] Verifying health and model discovery at http://127.0.0.1:9000 ...
+  OK  GET /health -> HTTP 200
+  OK  GET /ready -> HTTP 200
+  OK  GET /v1/models -> discovered model: Qwen/Qwen3-32B-FP8
+
+[2/4] Verifying HTTP Mode Stateful /v1/responses API (PostgreSQL persistence) ...
+  OK  Turn 1 stored response id=resp_01a1dd3c-dd91-7022-8f92-e9b903d735cd | output='\n\nACK COBALT-7492'
+  OK  Turn 2 continued from previous_response_id=resp_01a1dd3c-dd91-7022-8f92-e9b903d735cd -> new id=resp_01a1dd3c-e1c8-7ce1-bc0d-3701d636f5b2 | output='\n\nCOBALT-7492'
+  PASS Stateful continuation verified ('COBALT-7492' recalled from PostgreSQL store).
+
+[3/4] Verifying Webhook Mode (HTTP webhook callback + stateful /v1/responses tool loop) ...
+  OK  Model emitted webhook tool call id=chatcmpl-tool-adbc9c42bca08917 name=emit_deployment_webhook args={'service': 'llm-d', 'status': 'ready'}
+  OK  Webhook delivered to http://127.0.0.1:38059/webhook/deployment-events -> ack={'webhook_status': 'delivered', 'ticket_id': 'WH-9981', 'received_event': {'response_id': 'resp_01a1dd3c-e72f-7961-91a8-974258399ccc', 'call_id': 'chatcmpl-tool-adbc9c42bca08917', 'tool': 'emit_deployment_webhook', 'arguments': {'service': 'llm-d', 'status': 'ready'}}}
+  OK  Stateful webhook continuation completed id=resp_01a1dd3c-ee4b-7161-b552-1b6762f692ed | output='\n\nThe deployment webhook for service `llm-d` with status `ready` has been successfully delivered (Ticket ID: **WH-9981**). Let me know if you need further confirmation or additional actions!'
+  PASS Webhook delivery and stateful tool-output continuation verified (status=completed, linked to resp_01a1dd3c-e72f-7961-91a8-974258399ccc).
+
+[4/4] Verifying WebSocket Mode (WS /v1/responses stateful streaming) ...
+  OK  Connected to ws://127.0.0.1:9000/v1/responses (HTTP/1.1 101 Switching Protocols)
+  PASS WebSocket /v1/responses completed with id=resp_01a1dd3c-f42a-7ab0-ad7c-36288b0703a2
+
+============================================================
+ALL VERIFICATION CHECKS PASSED AGAINST http://127.0.0.1:9000 (Qwen/Qwen3-32B-FP8)
+============================================================

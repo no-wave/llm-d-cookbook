@@ -1,0 +1,17 @@
+# [REQUIRED]
+base_dir: ./vendor/llm-d-benchmark
+
+# [REQUIRED]
+values_file:
+  path: ./vendor/llm-d-benchmark/config/templates/values/defaults.yaml
+
+# [REQUIRED]
+template_dir:
+  path: ./vendor/llm-d-benchmark/config/templates/jinja
+
+# [OPTIONAL]
+scenario_file:
+  path: ./vendor/llm-d-benchmark/config/scenarios/guides/optimized-baseline.yaml
+
+# Experiment definitions have been moved to:
+#   experiments/optimized-baseline.yaml

@@ -1,0 +1,31 @@
+file: notebooks/09_Agentic_Serving.ipynb
+cwd: .
+timeout: 900
+cells:
+- md: |
+    # 9장 에이전트 인지형 서빙
+    agentic-api 배포·검증과 턴 우선순위 벤치(GPU 4장, 갈래마다 약 2시간 40분)는 RUN_GPU=1 일 때만 다시 돌린다. 기본값에서는 저장된 기록으로 결과를 다시 만든다.
+- md: '## 9.4 가중치와 TTL 의 곱'
+- code: |
+    w, ttl = 0.05, 9000
+    print(f"D_max = {w * ttl:.0f} turns  (TTL 60 s -> {w * 60:.0f} turns)")
+- md: '## 9.5 agentic-api 의 배포와 검증'
+- code: |
+    %%bash
+    if [ "${RUN_GPU:-0}" = 1 ]; then cd code/ch09 && ./agentic.sh deploy && ./agentic.sh verify | tee agentic_verify2.log; cd -; fi
+    grep -E 'PASS|ALL VERIFICATION' code/ch09/agentic_verify2.log
+- md: '## 9.6 턴 우선순위와 FCFS 의 실측'
+- code: |
+    %%bash
+    if [ "${RUN_GPU:-0}" = 1 ]; then
+      cd code/ch09; ./run.sh deploy && ./run.sh router turn && ./run.sh verify; ./run.sh bench turn
+      ./run.sh reset && ./run.sh router fcfs && ./run.sh verify; ./run.sh bench fcfs; cd -
+    fi
+    python3 code/ch09/summarize.py turn fcfs
+- code: |
+    %%bash
+    # 세션 풀이 내보낸 세션 수(로그의 Dispatching session 줄). 128 이면 끝난 세션이 없다
+    cat code/ch09/sessions.out
+- code: |
+    %%bash
+    cat code/ch09/dcgm_fcfs.out

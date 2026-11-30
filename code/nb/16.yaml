@@ -1,0 +1,52 @@
+file: notebooks/16_Observability_and_Zero_Downtime_Operations.ipynb
+cwd: .
+timeout: 900
+cells:
+- md: |
+    # 16장 관측성과 무중단 운영
+    모니터링 설치와 롤아웃·EPP 실험(GPU 4장, 실험마다 10~30분)은 RUN_GPU=1 일 때만 code/ch16/run.sh 로 다시 돌린다. 기본값에서는 runs/ 에 저장된 기록으로 표와 그래프를 다시 만든다.
+- md: '## 16.2 모니터링 스택'
+- code: |
+    %%bash
+    if [ "${RUN_GPU:-0}" = 1 ]; then code/ch16/run.sh monitoring; code/ch16/run.sh deploy graceful; fi
+    cat code/ch16/monitoring-versions.txt
+- md: '## 16.3 리틀의 법칙으로 본 위험 요청 수'
+- code: |
+    lam, T, R = 1.0, 2.6, 2          # 도착률(/s), 출력 300 토큰 요청의 종단 시간 p50(s), 레플리카 수
+    print(f"N_at_risk = {lam * T / R:.1f} per pod,  N_rollout = {lam * T:.1f}")
+- md: '## 16.6 롤링 업데이트 아래 실패 요청'
+- code: |
+    %%bash
+    if [ "${RUN_GPU:-0}" = 1 ]; then
+      cd code/ch16; ./run.sh rollout graceful-300; MAX_TOKENS=3000 ./run.sh rollout graceful-3000
+      ./run.sh deploy abrupt; ./run.sh rollout abrupt-300; ./run.sh deploy graceful; cd -
+    fi
+    for r in graceful-300 graceful-3000 abrupt-300; do echo "== $r"; cat code/ch16/runs/$r/summary.txt; done
+- code: |
+    %%bash
+    python3 code/ch16/analyze.py graceful-300 graceful-3000 abrupt-300
+- md: '## 16.6 EPP 장애와 fail-open'
+- code: |
+    %%bash
+    if [ "${RUN_GPU:-0}" = 1 ]; then
+      cd code/ch16; ./run.sh router sidecar
+      ./run.sh epp kill sidecar-kill; ./run.sh epp restart sidecar-restart
+      ./run.sh router leader;   ./run.sh epp leader leader-delete
+      ./run.sh router priority; ./run.sh epp primary priority-delete
+      for r in leader-delete priority-delete sidecar-kill; do ./run.sh snapshot $r; done; cd -
+    fi
+    for r in sidecar-kill sidecar-restart leader-delete priority-delete; do
+      echo "== $r"; grep -E '^sent|^first' code/ch16/runs/$r/summary.txt; done
+- code: |
+    %%bash
+    python3 code/ch16/analyze.py sidecar-kill sidecar-restart leader-delete priority-delete
+- code: |
+    %%bash
+    MPLBACKEND=Agg python3 code/ch16/failopen.py figures/nb/ch16_failopen.png leader-delete priority-delete sidecar-kill
+- code: |
+    from IPython.display import Image
+    Image("figures/nb/ch16_failopen.png", width=720)
+- code: |
+    %%bash
+    if [ "${RUN_GPU:-0}" = 1 ]; then code/ch16/run.sh teardown; fi
+    echo done

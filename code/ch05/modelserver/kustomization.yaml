@@ -1,0 +1,8 @@
+# 5장 — optimized-baseline 가이드의 GPU vLLM 오버레이에 책 공용 모델(FP8)과 모델 캐시만 더한다.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../../vendor/llm-d/guides/optimized-baseline/modelserver/gpu/vllm/base
+components:
+  - ../../components/qwen3-32b-fp8
+  - ../../components/host-model-cache

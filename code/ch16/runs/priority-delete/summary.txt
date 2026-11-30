@@ -1,0 +1,5 @@
+sent 600  http400=1  ok=599
+non-ok by start time (s from event, 10 s bins):
+     +30s  http400                1
+first non-ok +35.1s  last non-ok +35.1s
+ttft ms p50 29  p99 95  max 98

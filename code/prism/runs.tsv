@@ -1,0 +1,9 @@
+094906d9-02ad-4ed7-acca-3426fed1f510	agentic-pd-disagg
+18865f26-7574-4828-9c44-b08b20d34be9	run-20260831-h100-optimized-baseline
+5450510e-7af5-484b-a06a-89af5eab5265	run-20260901-h100-precise-prefix-bs64
+63a6adee-542c-4817-9c83-32c3fc007a63	run-20260901-h100-predicted-latency
+a8f1b438-49ca-482b-bd3a-5303defd33a1	run-20260831-tpuv6e-precise-prefix
+c2602342-6fc1-4b6b-ab1e-8e9a12364697	run-20260831-tpuv6e-tpu-optimized-baseline
+cdf3e25a-0265-4414-98e8-dbb7dc594d55	run-20260901-h100-standard-k8s
+ced8634e-33ff-463a-b539-425594891f2d	run-20260831-tpuv6e-predicted-latency
+e354540c-ed82-4442-8405-7e5b0327c581	run-20260831-tpuv6e-standard-k8s

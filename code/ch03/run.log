@@ -1,0 +1,36 @@
+namespace/llm-d-sim unchanged
+serviceaccount/sim-sa unchanged
+deployment.apps/sim-decode configured
+Pulled: ghcr.io/llm-d/charts/llm-d-router-standalone:v1.0.0
+Digest: sha256:c1d1af55382ef1097188d188070385c6de02b771f34681678e658a59e975024c
+Release "sim-router" has been upgraded. Happy Helming!
+NAME: sim-router
+LAST DEPLOYED: Sat Nov 14 20:29:03 2026
+NAMESPACE: llm-d-sim
+STATUS: deployed
+REVISION: 4
+TEST SUITE: None
+deployment "sim-decode" successfully rolled out
+NAME                                 READY   STATUS    RESTARTS   AGE
+pod/sim-decode-8569964f56-kc9wc      1/1     Running   0          28m
+pod/sim-decode-8569964f56-t5csk      1/1     Running   0          28m
+pod/sim-router-epp-846b57bd4-7nt25   2/2     Running   0          34m
+
+NAME                                   TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)                    AGE
+service/sim-router-epp                 ClusterIP   10.43.60.139   <none>        9002/TCP,9090/TCP,80/TCP   34m
+service/sim-router-epp-model-servers   ClusterIP   None           <none>        8000/TCP                   34m
+
+NAME                                                   AGE
+inferencepool.inference.networking.k8s.io/sim-router   34m
+All commands and output from this session will be recorded in container logs, including credentials and sensitive information passed through the command prompt.
+If you don't see a command prompt, try pressing enter.
+{"id":"cmpl-17d8c1e1-5e96-5aed-babf-d79ed223373d-0","model":"Qwen/Qwen3-32B","usage":{"prompt_tokens":6,"completion_tokens":8,"total_tokens":14,"prompt_tokens_details":{"cached_tokens":0}}}
+{"id":"cmpl-64fdaf5e-defe-5a95-97f8-e5a5ab0044ef-0","model":"Qwen/Qwen3-32B","usage":{"prompt_tokens":6,"completion_tokens":7,"total_tokens":13,"prompt_tokens_details":{"cached_tokens":0}}}
+{"id":"cmpl-2724d409-6f3a-541d-9949-70b6d6292bcc-0","model":"Qwen/Qwen3-32B","usage":{"prompt_tokens":6,"completion_tokens":2,"total_tokens":8,"prompt_tokens_details":{"cached_tokens":0}}}
+{"id":"cmpl-cac12204-9d47-54e4-b2b0-ed5796a25964-0","model":"Qwen/Qwen3-32B","usage":{"prompt_tokens":6,"completion_tokens":1,"total_tokens":7,"prompt_tokens_details":{"cached_tokens":0}}}
+pod "curl-test" deleted from llm-d-sim namespace
+All commands and output from this session will be recorded in container logs, including credentials and sensitive information passed through the command prompt.
+If you don't see a command prompt, try pressing enter.
+sim-decode-8569964f56-kc9wc +11
+sim-decode-8569964f56-t5csk +9
+pod "curl-dist" deleted from llm-d-sim namespace

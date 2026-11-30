@@ -1,0 +1,71 @@
+# 13장 EP4 갈래 — 어텐션은 DP4(랭크마다 TP1), MoE 층은 EP4(랭크마다 전문가 32개).
+# 플래그의 출처(vendor/llm-d/guides/wide-ep/modelserver/...):
+#   gpu/vllm/base/disaggregatedset.yaml : --enable-expert-parallel, --tensor-parallel-size,
+#     --data-parallel-size, --data-parallel-size-local, --data-parallel-start-rank,
+#     --data-parallel-address, --data-parallel-rpc-port,
+#     --data-parallel-multi-port-external-lb, --data-parallel-supervisor-port,
+#     VLLM_RANDOMIZE_DP_DUMMY_INPUTS, VLLM_ENGINE_READY_TIMEOUT_S, 랭크별 포트·supervisor 프로브
+#   xpu/vllm/base/decode.yaml : --all2all-backend allgather_reducescatter (RDMA 없는 검증 구성)
+# 가이드 GPU 오버레이의 deepep_v2 와 --moe-backend deep_gemm 은 쓰지 않는다. DeepEP 는 노드 안에서
+# NVLink, 노드 사이에서 RDMA 를 전제하는데 이 서버에는 둘 다 없고, deep_gemm 은 FP8 블록 가중치용이다.
+# [검증 필요] --data-parallel-address 127.0.0.1: 가이드는 LWS_LEADER_ADDRESS 를 넣는다.
+#   그룹이 파드 하나뿐이라 자기 자신을 가리키게 했다. vLLM 0.31 에서 기동 로그로 확인한다.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../common
+components:
+  - ../../../vendor/llm-d/guides/recipes/modelserver/components/images/gpu-vllm/release
+  - ../../components/host-model-cache
+patches:
+  - target: {kind: Deployment}
+    patch: |-
+      - op: replace
+        path: /spec/template/spec/containers/0/args
+        value:
+          - Qwen/Qwen3-30B-A3B-Instruct-2507
+          - --port=8000
+          - --disable-access-log-for-endpoints=/health,/metrics,/v1/models
+          - --enable-prefix-caching
+          - --block-size=64
+          - --prefix-caching-hash-algo=sha256_cbor
+          - --gpu-memory-utilization=0.90
+          - --tensor-parallel-size=1
+          - --data-parallel-size=4
+          - --data-parallel-size-local=4
+          - --data-parallel-start-rank=0
+          - --data-parallel-address=127.0.0.1
+          - --data-parallel-rpc-port=5555
+          - --data-parallel-multi-port-external-lb
+          - --data-parallel-supervisor-port=8008
+          - --enable-expert-parallel
+          - --all2all-backend=allgather_reducescatter
+      - op: add
+        path: /spec/template/spec/containers/0/env/-
+        value: {name: VLLM_RANDOMIZE_DP_DUMMY_INPUTS, value: "1"}
+      - op: add
+        path: /spec/template/spec/containers/0/env/-
+        value: {name: VLLM_ENGINE_READY_TIMEOUT_S, value: "3000"}
+      # 랭크마다 API 서버가 자기 포트(8000+랭크)를 연다. 라우터가 podIP:port 를 엔드포인트로 고른다.
+      - op: add
+        path: /spec/template/spec/containers/0/ports/-
+        value: {name: rank1, containerPort: 8001, protocol: TCP}
+      - op: add
+        path: /spec/template/spec/containers/0/ports/-
+        value: {name: rank2, containerPort: 8002, protocol: TCP}
+      - op: add
+        path: /spec/template/spec/containers/0/ports/-
+        value: {name: rank3, containerPort: 8003, protocol: TCP}
+      - op: add
+        path: /spec/template/spec/containers/0/ports/-
+        value: {name: supervisor, containerPort: 8008, protocol: TCP}
+      # 가이드처럼 프로브는 랭크 하나가 아니라 supervisor 에 건다(전 랭크의 상태를 모은다).
+      - op: replace
+        path: /spec/template/spec/containers/0/startupProbe/httpGet
+        value: {path: /health, port: supervisor}
+      - op: replace
+        path: /spec/template/spec/containers/0/livenessProbe/httpGet
+        value: {path: /health, port: supervisor}
+      - op: replace
+        path: /spec/template/spec/containers/0/readinessProbe/httpGet
+        value: {path: /readyz, port: supervisor}

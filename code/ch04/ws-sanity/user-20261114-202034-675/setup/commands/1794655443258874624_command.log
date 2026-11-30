@@ -1,0 +1,97 @@
+---> will execute: "kubectl --kubeconfig ./code/ch04/ws-sanity/user-20261114-202034-675/environment/context.ctx --context default --namespace llm-d-bench exec access-to-harness-data-workload-pvc -- bash -c '
+set -e
+set -o pipefail
+cd /requests/inference-perf-1794655386-ko4ck3_1
+
+# A crashed attempt can leave a corrupt archive; trust it only if it verifies.
+if [ -f workspace.tar.zst ] && zstd -t workspace.tar.zst 2>/dev/null; then
+    exit 0
+fi
+rm -f workspace.tar.zst
+
+# Ahead of mktemp, whose temp files would otherwise read as content.
+if [ -z "$(find . -mindepth 1 -type f \( -name '"'"'benchmark_report*.yaml'"'"' -o -name '"'"'run_metadata.yaml'"'"' -o -name '"'"'experiment-summary.yaml'"'"' -o -name '"'"'workspace.tar.zst'"'"' \) -prune -o -print -quit)" ]; then
+    exit 0
+fi
+
+# A newline splits one skip-list entry into two bogus patterns, so the keeper is
+# archived instead of left plain. --null is not the fix: under it GNU tar honours
+# only the list'"'"'s first pattern, leaking every keeper after it.
+#
+# A backslash is refused for a subtler reason. `tar tf` escapes 161 of 255 byte
+# values (measured), and an escaped name matches no file, so the loop skips it
+# harmlessly -- unless a second real file'"'"'s literal name equals that rendering, which
+# the loop would then delete with its bytes in no archive. Every escape tar emits
+# contains a backslash, so refusing backslashes makes that collision unreachable.
+# Do not relax this without re-deriving that.
+if find . -mindepth 1 \( -name '"'"'*
+*'"'"' -o -name '"'"'*\\*'"'"' \) -print -quit | grep -q .; then
+    echo '"'"'refusing to compress: a file name contains a newline or backslash'"'"' >&2
+    exit 3
+fi
+
+# cgroup-aware thread count: see _CGROUP_ZSTD_THREADS.
+q=; p=
+if [ -r /sys/fs/cgroup/cpu.max ]; then
+    read -r q p < /sys/fs/cgroup/cpu.max
+elif [ -r /sys/fs/cgroup/cpu/cpu.cfs_quota_us ]; then
+    q=$(cat /sys/fs/cgroup/cpu/cpu.cfs_quota_us)
+    p=$(cat /sys/fs/cgroup/cpu/cpu.cfs_period_us)
+fi
+# Both numeric and a positive period, or fall back to 0 (= all cores). An
+# unexpected cgroup format must not divide by zero: that would abort the
+# whole script.
+threads=0
+case "$q$p" in
+    *[!0-9]* | '"'"''"'"') ;;
+    *) if [ "$q" -gt 0 ] && [ "$p" -gt 0 ]; then
+           threads=$(( (q + p - 1) / p ))
+       fi ;;
+esac
+
+
+# In the results dir, not /tmp: the pod'"'"'s /tmp is small, the tar is multi-GB.
+pack=$(mktemp ./.pack.XXXXXX.tar)
+list=$(mktemp ./.list.XXXXXX)
+skip=$(mktemp ./.list.XXXXXX)
+trap '"'"'rm -f -- "$pack" "$list" "$skip"'"'"' EXIT
+
+# --no-wildcards, or --exclude-from reads a keeper holding '"'"'['"'"' as a glob and
+# archives it instead. Not --null: under it GNU tar honours only the list'"'"'s *first*
+# pattern, silently leaking every keeper after it.
+# -print, not GNU find'"'"'s -printf '"'"'./%f\n'"'"': at -maxdepth 1 under '"'"'.'"'"' they emit the
+# same '"'"'./name'"'"' lines, and -print also works on BSD find (macOS test runs).
+find . -mindepth 1 -maxdepth 1 -type f \( -name '"'"'benchmark_report*.yaml'"'"' -o -name '"'"'run_metadata.yaml'"'"' -o -name '"'"'experiment-summary.yaml'"'"' -o -name '"'"'workspace.tar.zst'"'"' \
+    -o -name '"'"'.pack.*'"'"' -o -name '"'"'.list.*'"'"' \) -print > "$skip"
+
+# --exclude=workspace.tar.zst as well as the skip list: the list is a snapshot taken above,
+# so a concurrent run creating the archive between then and now would make it a member
+# of its own pack -- and the delete loop, trusting the verified member list, would then
+# remove the archive holding everything. The temp files need no live exclude; they exist
+# before the snapshot.
+tar cf "$pack" --anchored --no-wildcards --exclude='"'"'./workspace.tar.zst'"'"' \
+    --exclude-from="$skip" .
+zstd -10 -T"$threads" -q -f -o workspace.tar.zst "$pack"
+zstd -t workspace.tar.zst
+
+# The delete list, so a failure reading it must abort rather than delete nothing.
+zstd -dc workspace.tar.zst | tar tf - > "$list"
+[ -s "$list" ]
+
+# IFS= : the default strips trailing space, resolving '"'"'run_metadata.yaml '"'"' to the
+# keeper '"'"'run_metadata.yaml'"'"' and deleting bytes held nowhere else.
+while IFS= read -r member; do
+    if [ -f "$member" ]; then
+        rm -f -- "$member"
+    fi
+done < "$list"
+
+sed -e '"'"'s#^\./##'"'"' -e '"'"'s#/.*##'"'"' "$list" | sort -u | while IFS= read -r top; do
+    # '"'"'..'"'"' as well as '"'"'.'"'"': a member named ../x would resolve $top to the parent,
+    # which on a PVC holds every other result set. tar rooted at '"'"'.'"'"' cannot emit one,
+    # so this only closes the gap if that ever stops being true.
+    if [ -n "$top" ] && [ "$top" != '"'"'.'"'"' ] && [ "$top" != '"'"'..'"'"' ]; then
+        rm -rf -- "./$top"
+    fi
+done
+'"

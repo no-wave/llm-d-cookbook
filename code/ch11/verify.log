@@ -1,0 +1,20 @@
+render: OK
+All commands and output from this session will be recorded in container logs, including credentials and sensitive information passed through the command prompt.
+If you don't see a command prompt, try pressing enter.
+pod "render-check" deleted from llm-d-p2p-kv-cache-sharing namespace
+All commands and output from this session will be recorded in container logs, including credentials and sensitive information passed through the command prompt.
+If you don't see a command prompt, try pressing enter.
+router: HTTP 200
+pod "curl-test" deleted from llm-d-p2p-kv-cache-sharing namespace
+All commands and output from this session will be recorded in container logs, including credentials and sensitive information passed through the command prompt.
+If you don't see a command prompt, try pressing enter.
+source 10.42.0.145: HTTP 200 0.219527s
+consumer 10.42.0.146: HTTP 200 0.310479s
+pod "p2p-pull-test" deleted from llm-d-p2p-kv-cache-sharing namespace
+consumer external_prefix_cache_hits_total: 0 -> 2880
+2026-11-15 14:27:47 NIXL INFO    _api.py:407 Backend UCX was instantiated
+2026-11-15 14:27:47 NIXL INFO    _api.py:285 Initialized NIXL agent: 69755652-2a85-4954-95f7-f1e11ed7d159
+(EngineCore pid=1025) INFO 11-15 14:27:47 [nixl.py:109] NixlTransport 69755652-2a85-4954-95f7-f1e11ed7d159: registered 19200 blocks
+(APIServer pid=1) INFO 11-15 14:27:47 [nixl_utils.py:32] Setting UCX_RCACHE_MAX_UNRELEASED to '1024' to avoid a rare memory leak in UCX when using NIXL.
+(APIServer pid=1) INFO 11-15 14:27:47 [nixl_utils.py:72] NIXL is available
+epp log lines mentioning subscriptions: 2

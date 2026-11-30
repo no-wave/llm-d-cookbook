@@ -1,0 +1,20 @@
+# 16장 — 비교군: 우아한 종료 설정을 모두 걷어 낸다(쿠버네티스 기본값으로 되돌림).
+# preStop 없음, --shutdown-timeout 없음(SIGTERM 즉시 진행 중 요청 중단), 유예 30초.
+# test 연산이 args/6 이 --shutdown-timeout=45 인지 먼저 확인하므로 가이드 args 가 바뀌면 빌드가 실패한다.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../graceful
+patches:
+  - target: {kind: Deployment}
+    patch: |-
+      - op: test
+        path: /spec/template/spec/containers/0/args/6
+        value: --shutdown-timeout=45
+      - op: remove
+        path: /spec/template/spec/containers/0/args/6
+      - op: remove
+        path: /spec/template/spec/containers/0/lifecycle
+      - op: replace
+        path: /spec/template/spec/terminationGracePeriodSeconds
+        value: 30

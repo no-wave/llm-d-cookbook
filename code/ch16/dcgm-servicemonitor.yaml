@@ -1,0 +1,15 @@
+# 16장 — GPU Operator 가 띄운 DCGM 익스포터(:9400)를 Prometheus 가 긁게 한다.
+# GPU Operator 차트를 다시 설치하지 않으려고 ServiceMonitor 만 따로 둔다.
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: nvidia-dcgm-exporter
+  namespace: gpu-operator
+spec:
+  selector:
+    matchLabels:
+      app: nvidia-dcgm-exporter
+  endpoints:
+    - port: gpu-metrics
+      path: /metrics
+      interval: 15s

@@ -1,0 +1,6 @@
+     32 200
+variant: ep4  pod: wide-ep-gpu-vllm-decode-64bcfdc8fd-pjmql
+port 8000 engine 0: 9 requests
+port 8001 engine 1: 8 requests
+port 8002 engine 2: 8 requests
+port 8003 engine 3: 7 requests

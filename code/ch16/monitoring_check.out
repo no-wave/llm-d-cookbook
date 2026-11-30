@@ -1,0 +1,19 @@
+$ cat monitoring-versions.txt
+llmd kube-prometheus-stack-93.3.0 app v0.95.2
+
+# 실험 직전(05:44) 스크레이프 대상: count by(namespace, job) (up == 1)
+gpu-operator      nvidia-dcgm-exporter       1
+llm-d-ops         optimized-baseline-epp     1
+llm-d-ops         llm-d-ops/decode           2
+llm-d-monitoring  (스택 자체 7개 job)        ...
+
+# 로드된 EPP 경보 그룹
+epp.availability  EPPHighErrorRatio EPPCriticalErrorRatio
+                  EPPNoReadyEndpoints EPPMetricsAbsent
+epp.selfhealth    EPPDataLayerPollErrors
+                  EPPDataLayerExtractErrors EPPExtProcStreamErrors
+
+# 05:39~08:15 의 ALERTS{alertname=~"EPP.*"}
+EPPNoReadyEndpoints  pending 05:40:45  firing 05:42:45~05:43:30
+EPPMetricsAbsent     pending 07:31~08:14 (사건마다 잠깐)
+EPPMetricsAbsent     firing  08:14:45 (teardown 뒤)

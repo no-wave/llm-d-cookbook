@@ -1,0 +1,46 @@
+file: notebooks/11_P2P_KV_Cache_Sharing.ipynb
+cwd: .
+timeout: 900
+cells:
+- md: |
+    # 11장 피어 간 접두사 캐시 공유
+    배포·검증·보정·벤치(GPU 4장, 호스트 메모리 600 GiB 이상)는 RUN_GPU=1 일 때만 code/ch11/run.sh 로 다시 돌린다. 기본값에서는 저장된 기록으로 표와 그래프를 다시 만든다.
+- md: '## 11.3 끌어오기와 재계산의 손익분기 대역폭'
+- code: |
+    b_kv, r_prefill = 262144, 13143      # 토큰당 KV 바이트, 5장 보정 프리필 속도(tok/s)
+    print(f"B_net > {b_kv * r_prefill / 1e9:.1f} GB/s")
+- md: '## 11.6 배포와 검증, 손익분기 보정'
+- code: |
+    %%bash
+    if [ "${RUN_GPU:-0}" = 1 ]; then code/ch11/run.sh deploy p2p; code/ch11/run.sh verify | tee code/ch11/verify.log; code/ch11/run.sh calibrate; fi
+    grep -vE 'All commands|If you|deleted|^$' code/ch11/verify.log
+- code: |
+    %%bash
+    sed -n '/tokens  recompute/,/MIN_CACHED/p' code/ch11/calibrate.out | head -8
+- md: '## 11.7 계층형 접두사 캐시 대비 실측'
+- code: |
+    %%bash
+    if [ "${RUN_GPU:-0}" = 1 ]; then code/ch11/run.sh bench p2p; code/ch11/run.sh bench nopull; fi
+    MPLBACKEND=Agg python3 code/compare.py --out figures/nb/ch11_knee.png "H200x4 native-cpu (ch10)=code/ch10/native-cpu/results" \
+      "H200x4 token-aware no pull=code/ch11/nopull/results" "H200x4 token-aware + P2P=code/ch11/p2p/results" | sed -n '/no pull/,$p'
+- code: |
+    from IPython.display import Image
+    Image("figures/nb/ch11_knee.png", width=720)
+- code: |
+    %%bash
+    for v in ch10/native-cpu ch11/nopull ch11/p2p; do echo "# $v"; python3 code/goodput.py code/$v/results/per_request.csv | sed -n '4,10p'; done
+- code: |
+    # 벤치 뒤 누적 지표(파드 두 개 합). 벤치 전 스냅숏(metrics_*_0.txt)은 모두 0 이다.
+    import re
+    def tot(f):
+        t = {}
+        for k, v in re.findall(r"^(vllm:[a-z_]+)(?:\{[^}]*\})? (\S+)", open(f).read(), re.M):
+            t[k] = t.get(k, 0) + float(v)
+        t["pulls"] = sum(int(x) for x in re.findall(r"^sidecar P2P pulls: (\d+)", open(f).read(), re.M))
+        return t
+    for v in ("nopull", "p2p"):
+        d = tot(f"code/ch11/metrics_{v}.txt")
+        print(f"{v:7} HBM hit {d['vllm:prefix_cache_hits_total']/d['vllm:prefix_cache_queries_total']:.1%}  "
+              f"CPU-tier hit {d['vllm:external_prefix_cache_hits_total']/d['vllm:external_prefix_cache_queries_total']:.1%}  "
+              f"load {d['vllm:kv_offload_load_bytes_total']/1e12:.2f} TB  store {d['vllm:kv_offload_store_bytes_total']/1e12:.2f} TB  "
+              f"preempt {d['vllm:num_preemptions_total']:.0f}  pulls {d['pulls']}")

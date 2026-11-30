@@ -1,0 +1,12 @@
+# 14장 비교군 — 확장 쪽 안정화 창만 0초(쿠버네티스 HPA 기본값)로 줄인다. 축소 창 300초와 나머지는 guide 와 같다.
+# 상한이 GPU 수(4)로 묶여 있어 과잉 확장의 폭은 3 레플리카를 넘지 못한다.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../guide
+patches:
+  - target: {kind: ScaledObject, name: optimized-baseline-keda-epp}
+    patch: |-
+      - op: replace
+        path: /spec/advanced/horizontalPodAutoscalerConfig/behavior/scaleUp/stabilizationWindowSeconds
+        value: 0

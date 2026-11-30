@@ -1,0 +1,203 @@
+kind: benchmark-report
+results:
+  session_performance:
+    sessions:
+      events_cancelled_per_session:
+        max: 763.0
+        mean: 245.16666666666666
+        min: 19.0
+        p0p1: 19.025
+        p1: 19.25
+        p10: 21.5
+        p25: 32.5
+        p5: 20.25
+        p50: 127.0
+        p75: 357.25
+        p90: 587.0
+        p95: 675.0
+        p99: 745.4000000000001
+        p99p9: 761.2400000000004
+        units: count
+      events_per_session:
+        max: 764.0
+        mean: 246.5
+        min: 20.0
+        p0p1: 20.025
+        p1: 20.25
+        p10: 22.5
+        p25: 33.5
+        p5: 21.25
+        p50: 129.0
+        p75: 358.75
+        p90: 588.0
+        p95: 676.0
+        p99: 746.4000000000001
+        p99p9: 762.2400000000004
+        units: count
+      failed: 6
+      input_tokens_per_session:
+        max: 523297.0
+        mean: 168116.33333333334
+        min: 0.0
+        p0p1: 0.0
+        p1: 0.0
+        p10: 0.0
+        p25: 0.0
+        p5: 0.0
+        p50: 0.0
+        p75: 364050.75
+        p90: 504349.0
+        p95: 513823.0
+        p99: 521402.2
+        p99p9: 523107.52
+        units: count
+      output_tokens_per_session:
+        max: 4141.0
+        mean: 788.3333333333334
+        min: 0.0
+        p0p1: 0.0
+        p1: 0.0
+        p10: 0.0
+        p25: 0.0
+        p5: 0.0
+        p50: 0.0
+        p75: 441.75
+        p90: 2365.0
+        p95: 3253.0
+        p99: 3963.4000000000005
+        p99p9: 4123.240000000003
+        units: count
+      session_duration:
+        max: 1086.341544866562
+        mean: 299.0376127560933
+        min: 2.3330698013305664
+        p0p1: 3.1109085190296173
+        p1: 10.111456978321076
+        p10: 80.11694157123566
+        p25: 158.04509675502777
+        p5: 41.22500568628311
+        p50: 176.1043643951416
+        p75: 195.01383525133133
+        p90: 640.8915323019028
+        p95: 863.6165385842323
+        p99: 1041.7965436100963
+        p99p9: 1081.8870447409163
+        units: s
+      session_rate:
+        mean: 0.005519909939602625
+        units: queries/s
+      succeeded: 0
+      total: 6
+      total_events: 1479
+      total_events_cancelled: 1471
+      total_events_completed: 2
+run:
+  cid: 2586d3e7-ea64-543c-8ae6-65b4a017792f
+  description: inference-perf-1794703440-wrknqp
+  eid: 9bab9bd9-71dd-50b8-bd0b-dc7c14ed03b0
+  pid: 22e7aaa1-2f0e-43fb-9f94-1fef984d263b
+  time:
+    duration: PT3997.130138364S
+    end: '2026-11-15T01:52:34Z'
+    start: '2026-11-15T00:45:57Z'
+  uid: 35450247-ec37-4e43-8d6e-dd4fd6684102
+  user: namespace=llm-d-bench
+scenario:
+  load:
+    metadata:
+      cfg_id: 340ce9b13c324ddc57ad1832bd449a50f3b273639e8d041532b748f5034ae65d
+      schema_version: 0.0.1
+    native:
+      args:
+        workload: weka_conc128.yaml
+      config:
+        api:
+          headers:
+            x-llm-d-inference-objective: agentic-sessions
+          session_id_header_key: x-llm-d-inference-fairness-id
+          streaming: true
+          type: chat
+        data:
+          type: weka_trace_replay
+          weka_trace_replay:
+            bad_tool_call_handling: use_recorded
+            default_block_size: 64
+            hf_dataset_path: semianalysisai/cc-traces-weka-with-subagents-051926
+            num_dataset_entries: 200
+            predecessor_wait_timeout_sec: 0
+            skip_invalid_files: true
+            static_model_name: Qwen/Qwen3-30B-A3B-Instruct-2507
+            trace_idle_gap_cap_seconds: 1.0
+            use_static_model: true
+        load:
+          base_seed: 42
+          request_timeout: 3600
+          stages:
+          - concurrent_sessions: 128
+            num_sessions: 200
+            timeout: 3600
+          type: trace_session_replay
+          worker_max_concurrency: 10000
+        report:
+          request_lifecycle:
+            per_request: true
+            per_stage: true
+            summary: true
+        server:
+          base_url: http://turn-priority-fairness-epp.llm-d-turn-priority.svc.cluster.local:80
+          ignore_eos: true
+          model_name: Qwen/Qwen3-30B-A3B-Instruct-2507
+          type: vllm
+        storage:
+          local_storage:
+            path: /requests/inference-perf-1794703440-wrknqp_1
+        tokenizer:
+          pretrained_model_name_or_path: Qwen/Qwen3-30B-A3B-Instruct-2507
+    standardized:
+      input_seq_len:
+        distribution: other
+        value: 168116.33333333334
+      multi_turn:
+        enabled: true
+      parallelism: 1
+      source: unknown
+      stage: 0
+      tool: inference-perf
+      tool_version: v0.7.0
+  stack:
+  - metadata:
+      cfg_id: 16c0d563b61c6a0a42e93b5b09a5994db4ab86017d1944d93c85c2dd9f95e420
+      label: ''
+      schema_version: 0.0.1
+    native:
+      args: {}
+      envars: {}
+    standardized:
+      accelerator:
+        count: 1
+        model: ''
+        parallelism:
+          dp: 1
+          dp_local: 1
+          ep: 1
+          pp: 1
+          tp: 1
+          workers: 1
+      kind: inference_engine
+      model:
+        name: Qwen/Qwen3-30B-A3B-Instruct-2507
+      replicas: 1
+      role: decode
+      tool: ''
+      tool_version: '//:'
+  - metadata:
+      cfg_id: 44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a
+      label: Inference Scheduler (EPP)
+      schema_version: 0.0.1
+    native:
+      config: {}
+    standardized:
+      kind: generic
+      tool: inference_scheduler
+      tool_version: ''
+version: 0.2.1

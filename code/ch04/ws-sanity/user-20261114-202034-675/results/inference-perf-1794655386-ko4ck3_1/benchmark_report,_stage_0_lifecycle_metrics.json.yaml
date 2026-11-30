@@ -1,0 +1,245 @@
+metadata:
+  eid: inference-perf-1794655386-ko4ck3
+metrics:
+  latency:
+    inter_token_latency:
+      max: 0.021607148984912783
+      mean: 0.011155537129961436
+      min: 0.0
+      p0p1: 0.0
+      p1: 0.0
+      p10: 0.0
+      p25: 0.0
+      p5: 0.0
+      p50: 0.02002203301526606
+      p75: 0.020346773526398465
+      p90: 0.02069158901576884
+      p95: 0.02085863052343484
+      p99: 0.021136656031012536
+      p99p9: 0.021581147555261852
+      units: s/token
+    normalized_time_per_output_token:
+      max: 0.025457050317682597
+      mean: 0.0232959309775159
+      min: 0.021016588745941776
+      p0p1: 0.02102656347103743
+      p1: 0.021116335996898307
+      p10: 0.021651206032477027
+      p25: 0.022425515395993408
+      p5: 0.021365988690911372
+      p50: 0.02353560428753823
+      p75: 0.024060436339628802
+      p90: 0.024778998976322134
+      p95: 0.024964595956512785
+      p99: 0.025347530491430743
+      p99p9: 0.025446098335057413
+      units: s/token
+    request_latency:
+      max: 1.5896246759803034
+      mean: 1.1659558838951247
+      min: 0.8346793369855732
+      p0p1: 0.835848029387591
+      p1: 0.8463662610057509
+      p10: 0.9431316258793231
+      p25: 1.0195348714769352
+      p5: 0.9048733300936874
+      p50: 1.1399903460114729
+      p75: 1.2775519767601509
+      p90: 1.4538918819918762
+      p95: 1.4646798948815558
+      p99: 1.5534149100055221
+      p99p9: 1.5860036993828257
+      units: s
+    time_per_output_token:
+      max: 0.020982241423917004
+      mean: 0.01948162854996369
+      min: 0.018057513773636593
+      p0p1: 0.018060257623032167
+      p1: 0.018084952267592328
+      p10: 0.018268399926698275
+      p25: 0.018951052133216406
+      p5: 0.01818226541581341
+      p50: 0.01978733316369409
+      p75: 0.01992163178281596
+      p90: 0.020388366340264596
+      p95: 0.020420092074952552
+      p99: 0.02082316163528357
+      p99p9: 0.020966333445053664
+      units: s/token
+    time_to_first_token:
+      max: 0.20801554899662733
+      mean: 0.20369867022964172
+      min: 0.20179549098247662
+      p0p1: 0.20179978327342543
+      p1: 0.20183841389196458
+      p10: 0.20256116788950748
+      p25: 0.20305497347726487
+      p5: 0.20218152579618617
+      p50: 0.2036530064942781
+      p75: 0.20400377151963767
+      p90: 0.20447868842165917
+      p95: 0.20540552489983382
+      p99: 0.20731181788956746
+      p99p9: 0.20794517588592135
+      units: s
+  requests:
+    failures: 0
+    input_length:
+      mean: 0.0
+      units: count
+    output_length:
+      max: 71.0
+      mean: 50.46666666666667
+      min: 35.0
+      p0p1: 35.087
+      p1: 35.87
+      p10: 38.0
+      p25: 41.25
+      p5: 38.0
+      p50: 48.5
+      p75: 59.0
+      p90: 65.2
+      p95: 67.0
+      p99: 69.84
+      p99p9: 70.88400000000001
+      units: count
+    total: 30
+  throughput:
+    output_tokens_per_sec: 50.15399566893308
+    requests_per_sec: 0.9938044055931257
+    total_tokens_per_sec: 317.75239528164207
+  time:
+    duration: 28.862685230036732
+scenario:
+  host:
+    accelerator: []
+    type: []
+  load:
+    args:
+      api:
+        headers: null
+        response_format: null
+        session_id_header_key: null
+        session_token_header_key: null
+        slo_tpot_header: null
+        slo_ttft_header: null
+        slo_unit: null
+        streaming: true
+        type: completion
+      circuit_breakers: null
+      data:
+        conversation_replay: null
+        corpus_file_path: null
+        input_distribution:
+          max: 512
+          mean: 384.0
+          min: 256
+          skew: 0.0
+          std_dev: 10.0
+          total_count: 100
+          type: normal
+          variance: null
+        multimodal: null
+        otel_trace_replay: null
+        output_distribution:
+          max: 100
+          mean: 50.0
+          min: 10
+          skew: 0.0
+          std_dev: 10.0
+          total_count: 100
+          type: normal
+          variance: null
+        path: null
+        shared_prefix: null
+        synthetic_agentic: null
+        trace: null
+        type: random
+        use_chat_template: false
+        visionarena: null
+        weka_trace_replay: null
+      load:
+        base_seed: 1794655388222
+        circuit_breakers: []
+        interval: 1.0
+        lora_traffic_split: null
+        num_workers: 1
+        request_retries: 0
+        request_retry_backoff_sec: 0.5
+        request_timeout: 30.0
+        stage_teardown_grace_seconds: 120.0
+        stages:
+        - concurrency_level: null
+          duration: 30
+          num_requests: null
+          rate: 1.0
+        sweep: null
+        trace: null
+        type: constant
+        worker_max_concurrency: 100
+        worker_max_tcp_connections: 2500
+      metrics: null
+      report:
+        goodput: null
+        prometheus:
+          per_stage: false
+          summary: true
+        request_lifecycle:
+          max_error_messages: 100
+          per_adapter: true
+          per_adapter_stage: false
+          per_request: true
+          per_request_fields:
+            computed_metrics: false
+            info: true
+            request: true
+            response: true
+            response_chunks: true
+          per_stage: true
+          percentiles:
+          - 0.1
+          - 1.0
+          - 5.0
+          - 10.0
+          - 25.0
+          - 50.0
+          - 75.0
+          - 90.0
+          - 95.0
+          - 99.0
+          - 99.9
+          summary: true
+          use_server_output_tokens: false
+        session_lifecycle:
+          per_session: false
+          per_stage: true
+          summary: true
+      server:
+        api_key: null
+        base_url: http://sim-router-epp.llm-d-sim.svc.cluster.local:80
+        cert_path: null
+        ignore_eos: true
+        key_path: null
+        model_name: Qwen/Qwen3-32B
+        type: vllm
+      storage:
+        google_cloud_storage: null
+        local_storage:
+          path: /requests/inference-perf-1794655386-ko4ck3_1
+          report_file_prefix: null
+        simple_storage_service: null
+      tokenizer:
+        load_timeout: 300.0
+        pretrained_model_name_or_path: Qwen/Qwen3-32B
+        token: null
+        trust_remote_code: null
+    metadata:
+      stage: 0
+    name: inference-perf
+  model:
+    name: Qwen/Qwen3-32B
+  platform:
+    engine: []
+    metadata:
+      inferenceScheduler: {}
+version: '0.1'

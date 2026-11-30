@@ -1,0 +1,1 @@
+---> will execute: "kubectl --kubeconfig ./code/ch04/ws-sanity/user-20261114-202034-675/environment/context.ctx --context default apply -f ./code/ch04/ws-sanity/user-20261114-202034-675/setup/yamls/preprocesses-configmap-llm-d-bench.yaml"

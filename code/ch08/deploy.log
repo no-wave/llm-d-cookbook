@@ -1,0 +1,36 @@
+namespace/llm-d-flow-control created
+secret/llm-d-hf-token created
+Release "flow-control" does not exist. Installing it now.
+Pulled: ghcr.io/llm-d/charts/llm-d-router-standalone:v1.0.0
+Digest: sha256:c1d1af55382ef1097188d188070385c6de02b771f34681678e658a59e975024c
+NAME: flow-control
+LAST DEPLOYED: Sun Nov 15 06:05:58 2026
+NAMESPACE: llm-d-flow-control
+STATUS: deployed
+REVISION: 1
+TEST SUITE: None
+deployment.apps/flow-control-epp restarted
+Waiting for deployment "flow-control-epp" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "flow-control-epp" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "flow-control-epp" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "flow-control-epp" rollout to finish: 0 of 1 updated replicas are available...
+deployment "flow-control-epp" successfully rolled out
+serviceaccount/flow-control-nvidia-gpu-vllm-sa created
+deployment.apps/flow-control-nvidia-gpu-vllm-decode created
+deployment.apps/flow-control-nvidia-gpu-vllm-decode condition met
+NAME                                                      READY   STATUS    RESTARTS   AGE     IP           NODE   NOMINATED NODE   READINESS GATES
+pod/flow-control-epp-9c4d576ff-mbtsw                      2/2     Running   0          3m32s   10.42.0.69   user   <none>           <none>
+pod/flow-control-nvidia-gpu-vllm-decode-7fbdc976d-87q7f   1/1     Running   0          3m30s   10.42.0.70   user   <none>           <none>
+pod/flow-control-nvidia-gpu-vllm-decode-7fbdc976d-9zsf5   1/1     Running   0          3m30s   10.42.0.71   user   <none>           <none>
+
+NAME                                                     AGE
+inferencepool.inference.networking.k8s.io/flow-control   4m10s
+clusterrole.rbac.authorization.k8s.io/flow-control-metrics-reader created
+clusterrolebinding.rbac.authorization.k8s.io/flow-control-metrics-reader created
+resource mapping not found for name: "premium-traffic" namespace: "" from "./code/ch08/../../vendor/llm-d/guides/flow-control/objectives.yaml": no matches for kind "InferenceObjective" in version "llm-d.ai/v1alpha2"
+ensure CRDs are installed first
+resource mapping not found for name: "standard-traffic" namespace: "" from "./code/ch08/../../vendor/llm-d/guides/flow-control/objectives.yaml": no matches for kind "InferenceObjective" in version "llm-d.ai/v1alpha2"
+ensure CRDs are installed first
+resource mapping not found for name: "best-effort-traffic" namespace: "" from "./code/ch08/../../vendor/llm-d/guides/flow-control/objectives.yaml": no matches for kind "InferenceObjective" in version "llm-d.ai/v1alpha2"
+ensure CRDs are installed first
+rc=1

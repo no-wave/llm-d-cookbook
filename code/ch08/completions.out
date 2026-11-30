@@ -1,0 +1,8 @@
+tenants-on             tenant-a  http200= 1817  full= 1817  cut=   0
+tenants-on             tenant-b  http200=  253  full=  253  cut=   0
+tenants-on150          tenant-a  http200= 1815  full= 1815  cut=   0
+tenants-on150          tenant-b  http200=  316  full=  316  cut=   0
+tenants-on150-evict    tenant-a  http200= 1816  full= 1816  cut=   0
+tenants-on150-evict    tenant-b  http200=  819  full=   51  cut= 768
+tenants-off            tenant-a  http200= 1818  full= 1818  cut=   0
+tenants-off            tenant-b  http200=  442  full=  442  cut=   0

@@ -1,0 +1,28 @@
+# 14장 — optimized-baseline 의 GPU vLLM 오버레이를 TP1 레플리카 하나로 시작하게 바꾼다.
+# Qwen3-32B-FP8 가중치는 호스트 캐시에서 32 GiB 라 H200 한 장(141 GB)에 들어간다. TP1 이면 1→4 레플리카로 넓게 확장된다.
+# replicas 는 시작값일 뿐이다. ScaledObject 를 만든 뒤에는 KEDA 가 만든 HPA 가 이 값을 소유한다.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../../vendor/llm-d/guides/optimized-baseline/modelserver/gpu/vllm/base
+components:
+  - ../../components/qwen3-32b-fp8
+  - ../../components/host-model-cache
+patches:
+  - target: {kind: Deployment}
+    patch: |-
+      - op: replace
+        path: /spec/replicas
+        value: 1
+      - op: test
+        path: /spec/template/spec/containers/0/args/2
+        value: --tensor-parallel-size=2
+      - op: replace
+        path: /spec/template/spec/containers/0/args/2
+        value: --tensor-parallel-size=1
+      - op: replace
+        path: /spec/template/spec/containers/0/resources/limits/nvidia.com~1gpu
+        value: 1
+      - op: replace
+        path: /spec/template/spec/containers/0/resources/requests/nvidia.com~1gpu
+        value: 1

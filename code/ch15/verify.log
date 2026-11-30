@@ -1,0 +1,42 @@
+NAME                                                                  READY   STATUS    RESTARTS   AGE
+pod/async-multitenant-optimized-baseline-nvidia-gpu-vllm-decod92x4m   1/1     Running   0          3m31s
+pod/async-multitenant-optimized-baseline-nvidia-gpu-vllm-decodzzlkv   1/1     Running   0          3m31s
+pod/batch-gateway-apiserver-67cb5c5484-z78df                          1/1     Running   0          3m19s
+pod/batch-gateway-gc-794b8b68b4-7k6ng                                 1/1     Running   0          3m19s
+pod/batch-gateway-processor-0                                         1/1     Running   0          3m19s
+pod/llm-d-async-cbbf4bbdc-p5jpn                                       1/1     Running   0          3m1s
+pod/llm-d-router-epp-67dc898569-dmtwh                                 2/2     Running   0          3m32s
+pod/postgresql-7f6d98c75f-tvt2b                                       1/1     Running   0          3m30s
+pod/redis-79fb7d6c79-g5scp                                            1/1     Running   0          3m30s
+
+NAME                                      STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/batch-gateway-pvc   Bound    pvc-e244b273-d7b3-4885-88f0-8acfe6f3345c   20Gi       RWO            local-path     <unset>                 3m30s
+persistentvolumeclaim/postgres-data       Bound    pvc-faf16290-3042-4418-b7f3-8f03e2c49e1a   5Gi        RWO            local-path     <unset>                 3m30s
+
+NAME                                                     AGE
+inferencepool.inference.networking.k8s.io/llm-d-router   4m11s
+
+NAME                                               INFERENCE POOLS   PRIORITY   AGE
+inferenceobjective.llm-d.ai/overflow-async                           -5         4m13s
+inferenceobjective.llm-d.ai/overflow-batch                           -10        4m13s
+inferenceobjective.llm-d.ai/overflow-interactive                     10         4m13s
+inferenceobjective.llm-d.ai/reserved-async                           60         4m13s
+inferenceobjective.llm-d.ai/reserved-batch                           30         4m13s
+inferenceobjective.llm-d.ai/reserved-interactive                     100        4m13s
+        - --transport=redis-sortedset
+        - --transport-config
+jsonl 3 -> /tmp/tmp.UPdJCixLkE/batch_input.jsonl
+file=file_3ae2d856-5edf-414a-8eee-651446cef46e batch=batch_8cfd3d82-8071-420d-b926-a61f409f17d4
+{"status":"validating","request_counts":{"total":0,"completed":0,"failed":0}}
+{"status":"in_progress","request_counts":{"total":3,"completed":0,"failed":0}}
+{"status":"completed","request_counts":{"total":3,"completed":3,"failed":0}}
+{"id":"batch_req_df92bd08-7932-5c9c-9e29-250efd5064d0","custom_id":"req-00000","response":{"status_code":200,"request_id":"batch_req_df92bd08-7932-5c9c-9e29-250efd5064d0","body":{"choices":[{"finish_reason":"length","index":0,"logprobs":null,"prompt_logprobs":null,"prompt_token_ids":null,"routed_experts":null,"stop_reason":null,"text":" node decode token decode token node token decode token node t
+1
+{"id":"verify-1794836178","status_code":200,"payload":"{\"id\":\"cmpl-bd02a223-ec90-4a2c-ae74-dd381055fd78\",\"object\":\"text_completion\",\"created\":1794836179,\"model\":\"Qwen/Qwen3-32B-FP8\",\"choices\":[{\"index\":0,\"text\":\" article in 300 words: https://www.bbc.co.uk/news/uk-england-london-53490854\\n\\nThe article from the BBC discusses the impact of the UK government's decision to cut 
+All commands and output from this session will be recorded in container logs, including credentials and sensitive information passed through the command prompt.
+If you don't see a command prompt, try pressing enter.
+warning: couldn't attach to pod/fc-metrics-6579, falling back to streaming logs: Internal error occurred: Internal error occurred: error attaching to container: failed to load task: no running task found: task b0846ec4691101acf946c081e8bca3f87b9f9007242e39948e5c37c62acb524d not found
+llm_d_epp_flow_control_request_queue_duration_seconds_count{fairness_id="batch",inference_pool="llm-d-router",model_name="Qwen/Qwen3-32B-FP8",outcome="Dispatched",priority="30",target_model_name="Qwen/Qwen3-32B-FP8"} 1
+llm_d_epp_flow_control_request_queue_duration_seconds_count{fairness_id="batch-team",inference_pool="llm-d-router",model_name="Qwen/Qwen3-32B-FP8",outcome="Dispatched",priority="-10",target_model_name="Qwen/Qwen3-32B-FP8"} 3
+llm_d_epp_flow_control_request_queue_duration_seconds_count{fairness_id="batch",inference_pool="llm-d-router",model_name="Qwen/Qwen3-32B-FP8",outcome="Dispatched",priority="30",target_model_name="Qwen/Qwen3-32B-FP8"} 1
+llm_d_epp_flow_control_request_queue_duration_seconds_count{fairness_id="batch-team",inference_pool="llm-d-router",model_name="Qwen/Qwen3-32B-FP8",outcome="Dispatched",priority="-10",target_model_name="Qwen/Qwen3-32B-FP8"} 3

@@ -1,0 +1,19 @@
+# 10장 — tiered-prefix-cache 의 LMCache 커넥터(텐서 병렬 랭크마다 CPU 100 GiB) + 책 공용 모델(FP8)·모델 캐시.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../../vendor/llm-d/guides/tiered-prefix-cache/modelserver/gpu/vllm/lmcache-connector/cpu/base
+components:
+  - ../../components/qwen3-32b-fp8
+  - ../../components/host-model-cache
+# 가이드는 메모리 요청을 500Gi 로 두지만 레플리카 둘이면 노드 메모리(1 TiB)를 넘어 스케줄되지 않는다.
+# LMCache CPU 계층은 랭크당 100 GiB × TP2 = 200 GiB 이므로 요청·한도를 300Gi 로 줄인다.
+patches:
+  - target: {kind: Deployment}
+    patch: |-
+      - op: replace
+        path: /spec/template/spec/containers/0/resources/requests/memory
+        value: 300Gi
+      - op: replace
+        path: /spec/template/spec/containers/0/resources/limits/memory
+        value: 300Gi
