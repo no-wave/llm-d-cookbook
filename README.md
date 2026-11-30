@@ -115,3 +115,7 @@ vendor/           (git 에 없음) setup/03 이 llm-d·llm-d-benchmark·llm-d-ro
 - **원시 벤치 작업 공간**(`ws-*/…/workspace.tar.zst`, 장마다 0.3~0.8GB)은 용량 때문에 넣지 않았습니다. 요청별 CSV와 BR v0.2 결과는 들어 있습니다. `code/post.sh`로 요청별 CSV를 다시 만드는 셀은 `RUN_GPU=1`일 때만 돕니다.
 - 13장 `ep4`·`tp4-probe`는 요청별 CSV가 남지 않아, 굿풋을 저장된 단계별 SLO 충족률에서 계산했습니다(오차 0.01 req/s 안쪽).
 - 노트북 출력 중 굿풋 줄은 굿풋 분모를 고친 뒤 새 계산값으로 바꾼 것입니다. 실험 클러스터를 지운 뒤라 노트북 전체를 다시 실행하지는 않았습니다.
+
+## 라이선스
+
+[Apache License 2.0](LICENSE). `setup/03_llmd_prereqs.sh`가 받는 llm-d, llm-d-router, llm-d-benchmark는 각 저장소의 라이선스를 따릅니다.
