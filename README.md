@@ -1,4 +1,4 @@
-# llm-d Cookbook
+# llm-d로 구축하는 분산 LLM 추론 서빙 with 쿠버네티스
 
 「llm-d로 구축하는 분산 LLM 추론 서빙」의 실행 튜토리얼과 Jupyter 노트북입니다.
 llm-d v1.0의 검증 경로(well-lit path)를 GPU 서버 한 대 위의 쿠버네티스에 하나씩 올립니다.
