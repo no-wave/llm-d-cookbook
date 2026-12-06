@@ -1,5 +1,9 @@
 # llm-d로 구축하는 분산 LLM 추론 서빙 with 쿠버네티스
 
+
+<img src="https://github.com/no-wave/llm-d-cookbook/blob/main/llm-d_Book.png" width="500" height="707"/>
+
+
 「llm-d로 구축하는 분산 LLM 추론 서빙 with 쿠버테니스」의 실행 튜토리얼과 Jupyter 노트북입니다.
 llm-d v1.0의 검증 경로(well-lit path)를 GPU 서버 한 대 위의 쿠버네티스에 하나씩 올립니다.
 같은 워크로드로 벤치마크를 돌려 Prism에 공개된 H100×8 결과와 견줍니다.
